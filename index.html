@@ -13,15 +13,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://robertjin.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/amatic-sc-latin-700-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/nunito-latin-wght-normal.woff2" crossorigin />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Yueshan Jin","alternateName":"Robert Jin","url":"https://robertjin.com/",
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-BpemFQzz.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-B-uT1o_t.css">
+  <script type="module" crossorigin src="/assets/index-CLuOuxdH.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-g--xnX03.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -56,7 +56,7 @@
       </div>
     </div>
     <div class="intro-foot">
-      <span class="desk">WASD or arrows to fly &nbsp; · &nbsp; Pull back to climb</span><span class="mob">Pull back to climb</span>
+      <span class="desk">WASD or arrows to fly &nbsp; · &nbsp; Pull back to climb &nbsp; · &nbsp; L to land</span><span class="mob">Pull back to climb</span>
       <svg class="route" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
         <path d="M3 35C94 35 192 10 230 27C282 51 282 2 255 10C210 23 320 51 394 17" />
         <circle cx="3" cy="35" r="2.5"/><circle cx="394" cy="17" r="3"/>
@@ -85,7 +85,15 @@
     </nav>
   </header>
 
-  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>M</kbd> map</div>
+  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>L</kbd> land · <kbd>M</kbd> map</div>
+
+  <!-- Landing guidance -->
+  <div class="flight" id="flight" hidden>
+    <span class="f-kicker">Final approach</span>
+    <span class="f-glide"><i></i></span>
+    <span class="f-text"></span>
+    <span class="f-act"><kbd>Space</kbd> go around</span>
+  </div>
 
   <!-- Proximity prompt -->
   <button class="prompt" id="prompt" hidden>
@@ -124,8 +132,11 @@
       <button class="panel-close" aria-label="Close">×</button>
       <p class="menu-kicker">Places</p>
       <ol class="menu-list" id="menu-places"></ol>
-      <p class="menu-kicker">The archipelago</p>
+      <button class="menu-land" data-action="land">Land at the airfield <span>L</span></button>
+      <p class="menu-kicker">The archipelago <span id="menu-stamps"></span></p>
       <ul class="menu-cities" id="menu-cities"></ul>
+      <p class="menu-kicker">Logbook</p>
+      <ul class="menu-log" id="menu-log"></ul>
       <p class="menu-foot">Choose a place and the plane flies itself there. Touch any control to take over.</p>
     </div>
   </div>

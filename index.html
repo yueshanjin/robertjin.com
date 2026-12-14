@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Robert Jin</title>
+  <meta name="description" content="Robert (Yueshan) Jin. Carnegie Mellon mathematics, research, aviation, photography and the cities in between, as a small world you can fly through." />
+  <meta name="theme-color" content="#efe4cf" />
+  <meta property="og:title" content="Robert Jin" />
+  <meta property="og:description" content="A small world you can fly through: research, aviation, photography and cities." />
+  <meta property="og:image" content="https://robertjin.com/og.jpg" />
+  <meta property="og:url" content="https://robertjin.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://robertjin.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Yueshan Jin","alternateName":"Robert Jin","url":"https://robertjin.com/",
+   "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
+   "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
+  </script>
+  <script type="module" crossorigin src="/assets/index-bD4fVe4m.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DMqkzGVD.css">
+</head>
+<body>
+  <a class="skip" href="#lite">Skip to content</a>
+
+  <!-- The 3D world -->
+  <div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Loader / title card -->
+  <section id="intro" class="intro" aria-label="Welcome">
+    <div class="intro-inner">
+      <div class="intro-seal" data-seal></div>
+      <p class="intro-kicker">robertjin.com</p>
+      <h1 class="intro-title">Robert <em>Jin</em></h1>
+      <p class="intro-sub">Mathematics, research, aviation, photography<br />and the cities in between.</p>
+      <div class="intro-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <p class="intro-status">Preparing the islands</p>
+      <div class="intro-actions">
+        <button class="btn btn-gold" id="takeoff" disabled>Take off</button>
+        <button class="btn btn-ghost" id="to-lite">Read the page instead</button>
+      </div>
+      <p class="intro-hint"><span class="desk">Arrows or WASD to fly · Enter to open · M for the map</span><span class="mob">Drag the stick to fly · tap a card to open</span></p>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header class="hud-top" hidden>
+    <button class="brand" data-go="about" aria-label="Robert Jin, about">
+      <span class="brand-seal" data-seal></span>
+      <span class="brand-text"><span class="bt-name">Robert Jin</span><span class="bt-sub">Explore by air</span></span>
+    </button>
+    <nav class="hud-actions" aria-label="World controls">
+      <a class="chip chip-link" href="https://academics.robertjin.com/" target="_blank" rel="noopener">Academics <span aria-hidden="true">↗</span></a>
+      <a class="chip chip-link" href="https://atlas.robertjin.com/" target="_blank" rel="noopener">Atlas <span aria-hidden="true">↗</span></a>
+      <button class="chip" id="btn-map" aria-label="Places (M)">Places</button>
+      <button class="chip icon" id="btn-mood" aria-label="Time of day (N)" title="Golden hour / blue hour (N)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <button class="chip icon" id="btn-sound" aria-label="Sound off" title="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>
+      </button>
+      <button class="chip" id="btn-lite">Read</button>
+    </nav>
+  </header>
+
+  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↑</kbd><kbd>↓</kbd> climb / dive · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>M</kbd> map</div>
+
+  <!-- Proximity prompt -->
+  <button class="prompt" id="prompt" hidden>
+    <span class="p-kicker"></span>
+    <span class="p-title"></span>
+    <span class="p-act"><kbd>Enter</kbd> open</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="timer" id="timer" hidden></div>
+
+  <!-- In-world labels -->
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- Minimap -->
+  <div class="minimap" hidden><canvas id="minimap" width="300" height="300" aria-label="Map"></canvas></div>
+
+  <!-- Touch controls -->
+  <div class="touch" hidden>
+    <div class="stick" aria-label="Flight stick"><i></i></div>
+    <div class="throttle">
+      <button data-throttle="1" aria-label="Faster">+</button>
+      <button data-throttle="-1" aria-label="Slower">−</button>
+    </div>
+  </div>
+
+  <!-- Content panel -->
+  <aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panel-title" tabindex="-1">
+    <button class="panel-close" aria-label="Close">×</button>
+    <div class="panel-body"></div>
+  </aside>
+
+  <!-- Places menu -->
+  <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Places">
+    <div class="menu-inner">
+      <button class="panel-close" aria-label="Close">×</button>
+      <p class="menu-kicker">Places</p>
+      <ol class="menu-list" id="menu-places"></ol>
+      <p class="menu-kicker">The archipelago</p>
+      <ul class="menu-cities" id="menu-cities"></ul>
+      <p class="menu-foot">Choose a place and the plane flies itself there. Touch any control to take over.</p>
+    </div>
+  </div>
+
+  <!-- The readable page: fallback for small or low-power devices, and for anyone who prefers reading. -->
+  <main id="lite" class="lite" tabindex="-1"></main>
+
+  <noscript><style>.intro{display:none}</style><p style="padding:2rem;font-family:Georgia,serif">Robert Jin · <a href="https://academics.robertjin.com/">Academics</a> · <a href="https://atlas.robertjin.com/">Photographs</a> · robertjin@cmu.edu</p></noscript>
+</body>
+</html>

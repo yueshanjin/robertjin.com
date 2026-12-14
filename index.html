@@ -13,38 +13,55 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://robertjin.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Yueshan Jin","alternateName":"Robert Jin","url":"https://robertjin.com/",
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-bD4fVe4m.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DMqkzGVD.css">
+  <script type="module" crossorigin src="/assets/index-BpemFQzz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B-uT1o_t.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
 
   <!-- The 3D world -->
-  <div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+  <div id="stage" aria-hidden="true"><canvas id="gl" tabindex="-1"></canvas></div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Loader / title card -->
   <section id="intro" class="intro" aria-label="Welcome">
-    <div class="intro-inner">
+    <nav class="intro-nav" aria-label="External sites">
       <div class="intro-seal" data-seal></div>
-      <p class="intro-kicker">robertjin.com</p>
-      <h1 class="intro-title">Robert <em>Jin</em></h1>
+      <a href="https://academics.robertjin.com/" target="_blank" rel="noopener">Academics <span>↗</span></a>
+      <a href="https://atlas.robertjin.com/" target="_blank" rel="noopener">Atlas <span>↗</span></a>
+      <button id="intro-mood" aria-label="Change time of day" title="Change time of day (N)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg>
+      </button>
+    </nav>
+    <div class="intro-inner">
+      <h1 class="intro-title">Robert Jin</h1>
       <p class="intro-sub">Mathematics, research, aviation, photography<br />and the cities in between.</p>
-      <div class="intro-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-      <p class="intro-status">Preparing the islands</p>
       <div class="intro-actions">
-        <button class="btn btn-gold" id="takeoff" disabled>Take off</button>
-        <button class="btn btn-ghost" id="to-lite">Read the page instead</button>
+        <button class="btn" id="takeoff" disabled>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.8 13 3 19v3l11-3-.2 7-4 2v1.8L16 29l6.2.8V28l-4-2-.2-7 11 3v-3l-10.8-6C18 9 18.5 2 16 2s-2 7-2.2 11Z"/></svg>
+          Take off
+        </button>
+        <button id="to-lite">Read instead</button>
       </div>
-      <p class="intro-hint"><span class="desk">Arrows or WASD to fly · Enter to open · M for the map</span><span class="mob">Drag the stick to fly · tap a card to open</span></p>
+      <div class="intro-loader">
+        <div class="intro-progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="intro-status">Preparing the islands</p>
+      </div>
+    </div>
+    <div class="intro-foot">
+      <span class="desk">WASD or arrows to fly &nbsp; · &nbsp; Pull back to climb</span><span class="mob">Pull back to climb</span>
+      <svg class="route" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 35C94 35 192 10 230 27C282 51 282 2 255 10C210 23 320 51 394 17" />
+        <circle cx="3" cy="35" r="2.5"/><circle cx="394" cy="17" r="3"/>
+      </svg>
+      <span>747-8  &nbsp; / &nbsp; 13 cities</span>
     </div>
   </section>
 
@@ -68,7 +85,7 @@
     </nav>
   </header>
 
-  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↑</kbd><kbd>↓</kbd> climb / dive · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>M</kbd> map</div>
+  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>M</kbd> map</div>
 
   <!-- Proximity prompt -->
   <button class="prompt" id="prompt" hidden>
@@ -96,7 +113,7 @@
   </div>
 
   <!-- Content panel -->
-  <aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panel-title" tabindex="-1">
+  <aside class="panel" id="panel" inert aria-hidden="true" aria-labelledby="panel-title" tabindex="-1">
     <button class="panel-close" aria-label="Close">×</button>
     <div class="panel-body"></div>
   </aside>

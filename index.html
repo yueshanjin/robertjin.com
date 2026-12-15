@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-DyZSgmZ3.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Bf1_TwIn.css">
+  <script type="module" crossorigin src="/assets/index-Bm9r4xLy.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-kbKIqtUU.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -79,13 +79,14 @@
 
   <!-- HUD -->
   <header class="hud-top" hidden>
-    <button class="brand" data-go="about" aria-label="Robert Jin, about">
+    <button class="brand" id="btn-home" type="button" aria-label="Back to the start" title="Back to the start">
       <span class="brand-seal" data-seal></span>
       <span class="brand-text"><span class="bt-name">Robert Jin</span><span class="bt-sub">Explore by air</span></span>
     </button>
     <nav class="hud-actions" aria-label="World controls">
       <a class="chip chip-link" href="https://academics.robertjin.com/" target="_blank" rel="noopener">Academics <span aria-hidden="true">↗</span></a>
       <a class="chip chip-link" href="https://atlas.robertjin.com/" target="_blank" rel="noopener">Atlas <span aria-hidden="true">↗</span></a>
+      <button class="chip" id="btn-switch" aria-label="Switch vehicle (V)" aria-expanded="false" aria-controls="switcher">Vehicles</button>
       <button class="chip" id="btn-map" aria-label="Places (M)">Places</button>
       <button class="chip icon" id="btn-mood" aria-label="Time of day (N)" title="Golden hour / blue hour (N)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -99,6 +100,12 @@
       <button class="chip" id="btn-lite">Read</button>
     </nav>
   </header>
+  <div class="switcher" id="switcher" role="dialog" aria-label="Switch vehicle" hidden>
+    <div class="sw-head"><p class="sw-title">Switch vehicle</p><button class="sw-close" type="button" aria-label="Close">×</button></div>
+    <p class="sw-label">Aircraft</p><div class="picker-row" data-sw="fly" role="list"></div>
+    <p class="sw-label">Cars</p><div class="picker-row" data-sw="drive" role="list"></div>
+    <p class="sw-label">Boats</p><div class="picker-row" data-sw="sail" role="list"></div>
+  </div>
 
   <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>L</kbd> land · <kbd>M</kbd> map</div>
 

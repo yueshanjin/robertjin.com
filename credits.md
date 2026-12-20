@@ -60,4 +60,6 @@ Scale, articulation, geometry optimization and thumbnails were adapted for the s
 
 The Maybach edition now uses the source FBX, its original exterior and interior geometry, and the supplied DDS images converted for the browser.
 
+The Airbus BWB edition uses an obsidian paint finish and animates the eight fans from the source geometry.
+
 The Maybach mesh uses [Draco](https://github.com/google/draco), [Apache 2.0 license](./fleet/draco/LICENSE.txt).

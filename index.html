@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-D22060Dt.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DBRxvCBn.css">
+  <script type="module" crossorigin src="/assets/index-CLrJVDzD.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CY_SZUBL.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -109,8 +109,13 @@
     <p class="sw-label">Boats</p><div class="picker-row" data-sw="sail" role="list"></div>
   </div>
 
-  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>L</kbd> land · <kbd>G</kbd> gear · <kbd>T</kbd> taxi · <kbd>M</kbd> map</div>
+  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>L</kbd> land · <kbd>G</kbd> gear · <kbd>T</kbd> stand · <kbd>R</kbd> runway · <kbd>M</kbd> map</div>
 
+  <div id="ground-actions" role="group" aria-label="Ground controls" hidden>
+    <button id="to-stand" type="button"><kbd>T</kbd> Taxi to stand</button>
+    <button id="to-runway" type="button"><kbd>R</kbd> Taxi to runway</button>
+    <button id="depart" type="button"><kbd>Enter</kbd> Take off</button>
+  </div>
   <!-- Landing guidance -->
   <div class="flight" id="flight" hidden>
     <span class="f-kicker">Final approach</span>

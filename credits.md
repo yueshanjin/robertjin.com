@@ -28,7 +28,7 @@ The edited GLB models and vehicle thumbnails below retain their original [CC BY 
 - Air China · based on [Boeing 747-8i](https://sketchfab.com/3d-models/boeing-747-8i-cd1977bedc32412fa1ce2cda23520b84) by [AF267](https://sketchfab.com/jsong.js.us).
 - Cathay Pacific · based on [Cathay Pacific Airbus A350-1041](https://sketchfab.com/3d-models/cathay-pacific-airbus-a350-1041-09293a29a52846b9ae07048d6e588480) by [car66254](https://sketchfab.com/car66254).
 - Airbus demonstrator · based on [A350 V3](https://sketchfab.com/3d-models/a350-v3-674d4d95a43e40ac809a36724d3ba308) by [Newbie99999993](https://sketchfab.com/Newbie99999993).
-- Maybach · based on [Mercedes-Benz W222 S650 Maybach](https://sketchfab.com/3d-models/mercedes-benz-w222-s650-maybach-826120c1976947b6ad308dafb92ef41d) by [DR1KING100K](https://sketchfab.com/DR1KING100K). Materials retuned for the browser.
+- Maybach · based on [Mercedes-Benz W222 S650 Maybach](https://sketchfab.com/3d-models/mercedes-benz-w222-s650-maybach-826120c1976947b6ad308dafb92ef41d) by [DR1KING100K](https://sketchfab.com/DR1KING100K). This edition uses the original FBX mesh and UVs, with materials retuned for the browser.
 
 The site uses the following two editions with additional authorization. The adapted assets remain under the source models’ [CC BY-NC-SA 4.0 licence](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 

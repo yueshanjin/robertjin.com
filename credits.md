@@ -58,8 +58,8 @@ Scale, articulation, geometry optimization and thumbnails were adapted for the s
 - Rb19 Oracle · [Oracle Red Bull F1 Car RB19 2023](https://sketchfab.com/3d-models/oracle-red-bull-f1-car-rb19-2023-e4afe46f3aab4b23a418da06fc163821) by [Redgrund](https://sketchfab.com/redgrund) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/).
 - Rb19 Vecarz · [Redbull RB19 Oracle | www.vecarz.com](https://sketchfab.com/3d-models/redbull-rb19-oracle-wwwvecarzcom-9789fd7386ee4924bf8e7ed54577f8cf) by [vecarz](https://sketchfab.com/heynic) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) · Additional permission.
 
-The Maybach edition now uses the source FBX, its original exterior and interior geometry, and the supplied DDS images converted for the browser.
+Both imported Maybach editions share the original FBX exterior and interior geometry and the supplied DDS textures. The 2020 S 650 edition adds its own 3D grille, bonnet ornament and three-band headlamps based on the [2020 Mercedes-Maybach brochure](https://www.mbusa.com/content/dam/mb-nafta/us/brochures/pdf/MY20_S-Class_Maybach_WebPDF_011320_Optimized.pdf#page=4).
 
-The Airbus BWB edition uses an obsidian paint finish and animates the eight fans from the source geometry.
+The Airbus BWB edition uses the blue, white and green ZEROe concept scheme and animates the eight fans from the source geometry.
 
 The Maybach mesh uses [Draco](https://github.com/google/draco), [Apache 2.0 license](./fleet/draco/LICENSE.txt).

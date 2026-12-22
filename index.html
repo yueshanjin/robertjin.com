@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-BPqrFtf-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BK3N4a8f.css">
+  <script type="module" crossorigin src="/assets/index-CQr_CLi2.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D8zCaIUq.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -115,6 +115,17 @@
     <button id="to-stand" type="button"><kbd>T</kbd> Taxi to stand</button>
     <button id="to-runway" type="button"><kbd>R</kbd> Taxi to runway</button>
     <button id="depart" type="button"><kbd>Enter</kbd> Take off</button>
+  </div>
+  <button type="button" class="reheat" id="reheat" aria-pressed="false" aria-keyshortcuts="F" hidden>
+    <kbd>F</kbd> Afterburner <span>Off</span>
+  </button>
+  <div class="speedometer" id="speedometer" aria-label="Ground speed" hidden>
+    <svg viewBox="0 0 120 85" aria-hidden="true">
+      <path d="M11 73A51 51 0 1 1 109 73" pathLength="100"/>
+      <path d="M11 73A51 51 0 1 1 109 73" pathLength="100" class="speed-arc"/>
+      <path d="M19 71A43 43 0 1 1 101 71" pathLength="100" class="speed-ticks"/>
+    </svg>
+    <strong>0</strong><small>km/h</small>
   </div>
   <!-- Landing guidance -->
   <div class="flight" id="flight" hidden>

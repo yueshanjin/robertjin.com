@@ -63,3 +63,54 @@ Both imported Maybach editions share the original FBX exterior and interior geom
 The Airbus BWB edition uses the blue, white and green ZEROe concept scheme and animates the eight fans from the source geometry.
 
 The Maybach mesh uses [Draco](https://github.com/google/draco), [Apache 2.0 license](./fleet/draco/LICENSE.txt).
+
+## Second vehicle collection
+
+The following noncommercial adaptations and their previews retain the licences shown below. Changes include mesh cleanup and compression, texture and paint adjustments, lights, moving wheels, rotors, flaps and landing gear.
+
+### Aircraft and hover carrier
+
+- [Airbus A380 - 841 Lufthansa 100th Year](https://sketchfab.com/models/0de836a0d2b04fdf92f0d56c7886c82b) by [Nobilis 2](https://sketchfab.com/nobilishornet2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Airbus A380-841 Lufthansa](https://sketchfab.com/3d-models/airbus-a380-841-lufthansa-edbffac71f88480c82f5690b777e7416) by [Nobilis 2](https://sketchfab.com/nobilishornet2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Airbus-A380](https://sketchfab.com/3d-models/airbus-a380-49687e726121405d96c7d5be03b5673a) by [davidmarton1987](https://sketchfab.com/davidmarton1987) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Boeing 747 830İ Lufthansa](https://sketchfab.com/3d-models/boeing-747-830i-lufthansa-934101c4f36b4ecab6242a13507954a8) by [Nobilis 2](https://sketchfab.com/nobilishornet2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Boeing 747-830İ Lufthansa 100th Year](https://sketchfab.com/models/df2aa3fd3af94f55af798816c3a0f0ae) by [Nobilis 2](https://sketchfab.com/nobilishornet2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Lockheed Martin SR72 Darkstar · TopGun: Maverick](https://sketchfab.com/3d-models/lockheed-martin-sr72-darkstar-topgun-maverick-3578c297f98e403aa4c079e0c884953b) by [Cem Gürbüz](https://sketchfab.com/cemgurbuz) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Lufthansa Airbus A340-600](https://sketchfab.com/models/499ae6227c734f59a54c101a537ca6c7) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [The X Bow Hover Craft Carrier](https://sketchfab.com/3d-models/the-x-bow-hover-craft-carrier-1946896a3022464f971d774c0454d4ca) by [VertaScan](https://sketchfab.com/VertaScan) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [a380 qatar](https://sketchfab.com/3d-models/a380-qatar-86850d84a09e467084a90d5661d88e6e) by [zairiqzairiq](https://sketchfab.com/zairiqzairiq) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [airbus a340](https://sketchfab.com/3d-models/airbus-a340-fc8be80c20224f799429a2dd49847e14) by [zairiqzairiq](https://sketchfab.com/zairiqzairiq) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [airbus a340-200 klm](https://sketchfab.com/3d-models/airbus-a340-200-klm-1f6aa1430f2a4358866a780d1672c346) by [zairiqzairiq](https://sketchfab.com/zairiqzairiq) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Road and racing cars
+
+- [2016 Bugatti Chiron](https://sketchfab.com/3d-models/2016-bugatti-chiron-065129f73f2849029909d8beeea760ff) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2017 Bugatti Chiron](https://sketchfab.com/models/fcb1596fcbd844369d4571c7c6377460) by [OUTPISTON](https://sketchfab.com/outpiston) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2018 mercedes-benz s63 amg coupe](https://sketchfab.com/3d-models/2018-mercedes-benz-s63-amg-coupe-b6305dd644f6464ea51232b45329d7d9) by [007](https://sketchfab.com/tangwang920) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2020 Mercedes-Benz AMG GT3](https://sketchfab.com/3d-models/2020-mercedes-benz-amg-gt3-758daf8084624e8faefa509e845607bd) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2021 Bugatti Chiron Pur Sport](https://sketchfab.com/3d-models/2021-bugatti-chiron-pur-sport-f791c209b88249e9856a552672b64fea) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2021 Bugatti Chiron Pur Sport Grand Prix Edition](https://sketchfab.com/3d-models/2021-bugatti-chiron-pur-sport-grand-prix-edition-e84e004668784b86b826baead4f50d97) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2021 Cadillac escalade premium luxury](https://sketchfab.com/models/3a63c01d768840aaacbd22cfc5885583) by [Es-star kings](https://sketchfab.com/KINGSLEY_king) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2021 Mercedes-Benz AMG GT Black Series](https://sketchfab.com/3d-models/2021-mercedes-benz-amg-gt-black-series-df992f65277e4865a2531408a6f7c096) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2021 Mercedes-Benz S-Class Maybach](https://sketchfab.com/3d-models/2021-mercedes-benz-s-class-maybach-53c739ff5512413e8d6c373c65b95047) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- [2021 cadillac escalade premium](https://sketchfab.com/3d-models/2021-cadillac-escalade-premium-68aeb9f47afd44158e9cdddc38cc1ca2) by [007](https://sketchfab.com/tangwang920) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2022 Bugatti Chiron Profilee](https://sketchfab.com/3d-models/2022-bugatti-chiron-profilee-b28d46d8d28649729b81472969e35397) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2022 Bugatti Chiron Super Sport](https://sketchfab.com/3d-models/2022-bugatti-chiron-super-sport-6a7520f6853f433eb200ed10fef96f94) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2023 Bugatti Chiron Profilee](https://sketchfab.com/3d-models/2023-bugatti-chiron-profilee-6da5092ee455446cb050e4c6b4a3ac05) by [DisneyCars](https://sketchfab.com/supercarmodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2026 Audi R26](https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2026 Mercedes W17](https://sketchfab.com/3d-models/2026-mercedes-w17-b806f1e70aa343219e7158169549b97b) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [2026 Redbull RB22](https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Bugatti Chiron 3D Model](https://sketchfab.com/3d-models/bugatti-chiron-3d-model-7e22b98c801f4acb8bead55ecaeb0f71) by [TechFusion](https://sketchfab.com/ha1525207) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Bugatti Chiron Mansory](https://sketchfab.com/models/1bad4302097e41dc9b9e04794dd20108) by [VTX](https://sketchfab.com/VTX_car) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [Cadillac Escalade 2021](https://sketchfab.com/3d-models/cadillac-escalade-2021-22e8707798f54d00904805482f771a65) by [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Free Lamborghini Revuelto](https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3) by [ALIEEEN](https://sketchfab.com/ALIEEEN) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Lamborghini Countach LPI 800-4](https://sketchfab.com/models/73af43bab25c41d88b80b88ee651b7c8) by [VTX](https://sketchfab.com/VTX_car) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [Lamborghini Countach LPI 800-4](https://sketchfab.com/models/c2e38c488f02448e91bdf2c507ecf78a) by [VTX](https://sketchfab.com/VTX_car) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [Lamborghini Fenomeno 2026](https://sketchfab.com/models/e0cba33b773c4ce58fce3ae67421e62d) by [VTX](https://sketchfab.com/VTX_car) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [2024 Lamborghini Revuelto](https://sketchfab.com/3d-models/2024-lamborghini-revuelto-9128ccf717f641b9bcdaa5f06a613f01) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Mercedes-Benz AMG ONE](https://sketchfab.com/3d-models/mercedes-benz-amg-one-026d65d979174b4d8c71cad156282cf5) by [DRIVER-FIRE](https://sketchfab.com/DRIVER-FIRE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Mercedes-Benz S-Class Maybach](https://sketchfab.com/models/9c8dd357d9c149bcbe799c0f3b9b3a10) by [Belmihoub](https://sketchfab.com/belmihoubm1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Mercedes-Benz s63 Coupe Brabus 800](https://sketchfab.com/3d-models/mercedes-benz-s63-coupe-brabus-800-1b79ffa597de49d188537b3f40aa8b50) by [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Mersedes- Benz Maybach GLS 600](https://sketchfab.com/3d-models/mersedes-benz-maybach-gls-600-34c4687ba8204efaa7551afea9f5689f) by [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Mersedes  Benz  Maybach  Gl S 600](https://sketchfab.com/3d-models/mersedes--benz--maybach--gl-s-600-eef6f8804ca04ca4bca0385abf2d056f) by [rexrain studio](https://sketchfab.com/akamujoshua) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Range Rover (L405)](https://sketchfab.com/3d-models/range-rover-l405-69710b943776432b9f7b9f75842c15ff) by [SLB](https://sketchfab.com/SLBofficial) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

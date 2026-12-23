@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-CGCiKRVD.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BcGXkIS6.css">
+  <script type="module" crossorigin src="/assets/index-BhxRVSkj.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-6v98OBFR.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -60,9 +60,9 @@
         <div class="picker-head"><button class="picker-back" type="button" aria-label="Back">←</button><p class="picker-title"></p><a class="edition-credits" href="/credits.md" target="_blank" rel="noopener" hidden>Model credits</a></div>
         <div class="picker-row" role="list"></div>
         <div id="power-picker" hidden>
-          <span>Take-off thrust</span>
-          <button type="button" data-power="0.8">80%</button>
-          <button type="button" data-power="0.9">90%</button>
+          <span>Throttle</span>
+          <button type="button" data-power="0.2">20%</button>
+          <button type="button" data-power="0.7">70%</button>
           <button type="button" data-power="1">100%</button>
         </div>
       </div>
@@ -136,12 +136,6 @@
     <button type="button" id="recover" title="Recover car (R)" aria-keyshortcuts="R">↻ Recover</button>
     <button type="button" id="assist" title="Cycle Spa assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
   </div>
-  <div id="runway-panel" hidden>
-    <div><strong id="rw-id"></strong><span id="rw-distance"></span></div>
-    <div class="roll-strip"><i></i></div>
-    <div><button type="button" id="power-cycle" aria-keyshortcuts="1 2 3"></button>
-      <button type="button" id="reject" aria-keyshortcuts="X">Abort · X</button></div>
-  </div>
   <!-- Landing guidance -->
   <div class="flight" id="flight" hidden>
     <span class="f-kicker">Final approach</span>
@@ -170,6 +164,10 @@
   <!-- Touch controls -->
   <div class="touch" hidden>
     <div class="stick" aria-label="Flight stick"><i></i></div>
+    <div class="throttle roll-controls" hidden>
+      <button id="roll-power" type="button" aria-label="Cycle thrust">100%</button>
+      <button id="roll-abort" type="button">Abort</button>
+    </div>
     <div class="throttle">
       <button data-throttle="1" aria-label="Faster">↑</button>
       <button data-throttle="-1" aria-label="Slower">↓</button>

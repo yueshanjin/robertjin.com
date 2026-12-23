@@ -119,3 +119,8 @@ The following noncommercial adaptations and their previews retain the licences s
 
 - [Yacht](https://sketchfab.com/3d-models/yacht-5d8bd8b42bbc4cb1ad42d5ae68a63794) by [Gman The Cruise Dude](https://sketchfab.com/gmanisdabossatbeastmode), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reoriented, rescaled, compressed and adjusted hull and glass materials.
 - [Celebrity Cruise](https://sketchfab.com/3d-models/celebrity-cruise-0a14e351a87c476b89b25cc343f924df) by [Gman The Cruise Dude](https://sketchfab.com/gmanisdabossatbeastmode), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Removed an off-ship reference figure, reoriented and compressed the mesh, adjusted surface materials and waterline.
+
+## Flight deck and radio
+
+- V1 from the supplied *Airbus V1 Callout* by FoxtrotYT. Radio heights from *Freakishly High Quality Boeing GPWS Callouts* by EASsirenVids 01.
+- English and Mandarin radio dialogue and the “Retard” cue were synthesized with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) using sherpa-onnx. The simulated airport and its procedures are for play only.

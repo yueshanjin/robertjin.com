@@ -114,3 +114,8 @@ The following noncommercial adaptations and their previews retain the licences s
 - [Mersedes- Benz Maybach GLS 600](https://sketchfab.com/3d-models/mersedes-benz-maybach-gls-600-34c4687ba8204efaa7551afea9f5689f) by [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Mersedes  Benz  Maybach  Gl S 600](https://sketchfab.com/3d-models/mersedes--benz--maybach--gl-s-600-eef6f8804ca04ca4bca0385abf2d056f) by [rexrain studio](https://sketchfab.com/akamujoshua) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Range Rover (L405)](https://sketchfab.com/3d-models/range-rover-l405-69710b943776432b9f7b9f75842c15ff) by [SLB](https://sketchfab.com/SLBofficial) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Harbour
+
+- [Yacht](https://sketchfab.com/3d-models/yacht-5d8bd8b42bbc4cb1ad42d5ae68a63794) by [Gman The Cruise Dude](https://sketchfab.com/gmanisdabossatbeastmode), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reoriented, rescaled, compressed and adjusted hull and glass materials.
+- [Celebrity Cruise](https://sketchfab.com/3d-models/celebrity-cruise-0a14e351a87c476b89b25cc343f924df) by [Gman The Cruise Dude](https://sketchfab.com/gmanisdabossatbeastmode), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Removed an off-ship reference figure, reoriented and compressed the mesh, adjusted surface materials and waterline.

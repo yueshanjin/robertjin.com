@@ -148,6 +148,6 @@ Gallery render only · [Rolls Royce BoatTail](https://sketchfab.com/3d-models/ro
 
 ## Terminal and vehicle previews
 
-- [low poly airport](https://sketchfab.com/3d-models/low-poly-airport-c90d33875c824a1884a1dc936db405a3) by [pilotcandle5470](https://sketchfab.com/runzew68), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The passenger hall and boarding bridges were extracted, scaled, reoriented and given new glazing.
+- [low poly airport](https://sketchfab.com/3d-models/low-poly-airport-c90d33875c824a1884a1dc936db405a3) by [pilotcandle5470](https://sketchfab.com/runzew68), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The passenger hall was extracted, scaled, reoriented and given new glazing. New jet bridges follow the stand positions.
 - The vehicle previews are renders of the models credited above. The Lufthansa A340 is fitted as a -300. The Airbus and fictional KLM versions are fitted as -600s.
 - McLaren and Rolls-Royce emblems from [Car Logos Dataset](https://github.com/filippofilip95/car-logos-dataset), sourced from Carlogos.org, cropped for the directory. The [Mercedes-AMG logo](https://www.mercedes-amg.com/amg-logo.svg) uses a dark fill for the light background. The Overture uses the [Boom mark](https://boomsupersonic.com/assets/svg/logo.svg) adapted to the fin. Trademarks belong to their respective owners.

@@ -211,11 +211,20 @@ Vehicle conversions include scale, materials, compression, wheel or aircraft con
 
 ## Apron services
 
-The following models were scaled, re-centred and compressed for instanced display. All three are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The following equipment was scaled, re-centred and compressed for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - [Airport Catering Truck](https://sketchfab.com/3d-models/airport-catering-truck-289f4e2cfa3f4722b0476b1fc37681d8) by spot1studios (https://sketchfab.com/spot1studios)
 - [Fuel Truck](https://sketchfab.com/3d-models/fuel-truck-443da3cd0f4547c980e52168bfbe7b76) by simonthedigger (https://sketchfab.com/abdullahjavedyo90)
 - [Lowpoly Cartoon Mobile Gangway](https://sketchfab.com/3d-models/lowpoly-cartoon-mobile-gangway-2a316532ba1e4fe79e2904ae3e3d5b89) by Lukman Adhitio (https://sketchfab.com/lukmanadhitio)
+
+- [Aerobridge](https://sketchfab.com/3d-models/aerobridge-7d132f9ad9444a4bac674ba8269de5cf) by [killer456](https://sketchfab.com/killer456), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Repainted and articulated as telescoping galleries, stairs and a swivelling cab.
+
+- [Airport Baggage Tractor & Cart – Free Sample](https://sketchfab.com/3d-models/airport-baggage-tractor-cart-free-sample-fe59d72c444c4812a48df894803185ec) by [PromptKettle](https://sketchfab.com/promptkettle). Simplified, with separate tractors and coupled trailers.
+- [Naftal truck Algeria](https://sketchfab.com/3d-models/naftal-truck-algeria-e4a31d45250a4922a8753c4f4b12c862) by [Belmihoub](https://sketchfab.com/belmihoubm1). Rescaled with reduced geometry and revised paint.
+
+The [Airport pushback tug](https://sketchfab.com/3d-models/airport-pushback-tug-d165180208494a90a604d3811c94a1a6) by [Pilot_WL](https://sketchfab.com/Pilot_WL) is used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Adaptations include the terminal livery, axle pivots and towbar animation.
+
+The [GameAsset – Airport Pushback](https://sketchfab.com/3d-models/gameasset-airport-pushback-b7fce88407db486fa9a082042424c15f) by [Loïc ALIX](https://sketchfab.com/loic.alix) is used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The towbarless variant uses one detail level, revised glazing and animated axles and wheel clamps.
 
 Formula 1 logo via [Simple Icons](https://simpleicons.org/icons/f1.svg).
 

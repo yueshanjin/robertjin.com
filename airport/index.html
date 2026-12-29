@@ -22,9 +22,10 @@ nav{display:flex;gap:22px;flex-wrap:wrap}footer{color:var(--muted);padding:28px 
 <header><strong>RJ &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
 <main>
 <section class="lead">
-<small class="date">2026.12.29 &nbsp; · &nbsp; 机场与飞行视角更新</small>
+<small class="date">2026.12.29 &nbsp; · &nbsp; 机场、视角与进近更新</small>
 <h1>从右舷看机场</h1>
 <p>选一架汉莎 A380，从 09R 向东滑行。右侧的两台发动机之间能看到一排机尾，沿着翼尖望过去，是 T1 卫星厅和塔台。</p>
+<nav style="margin-bottom:22px"><a href="#arrival">最新 · 自动进近</a><a href="#lights">跑道灯光</a><a href="#north">T2 机位</a><a href="#east">T3 天窗</a></nav>
 <figure><a href="notes/wing.jpg"><img src="notes/wing.jpg" width="1440" height="802" alt="汉莎 A380 从右前舷窗望向夜间的 T1"></a><figcaption>01 &nbsp; / &nbsp; 09R · 右前舷窗 &nbsp; · &nbsp; 本页图片均为浏览器实机截屏，点图可放大。</figcaption></figure>
 </section>
 <section class="pair">
@@ -38,7 +39,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}footer{color:var(--muted);padding:28px 
 </section>
 <section class="pair flip">
 <div><small>TERMINAL 2 &nbsp; / &nbsp; 北区</small>
-<h2>每侧五架，六排共三十架</h2>
+<h2 id="north">每侧五架，六排共三十架</h2>
 <p>调整主楼进深、指廊长度和角度，重排四条机坪滑行通道。西、中、东三条指廊各有两排，每排五个靠桥位。端厅另设 G15 和 G16，G16 供玩家使用，保留原有选机自由。</p>
 <p>北区停场机队为 <b>10 架 787、14 架 777、7 架 A350</b>。全场共 220 架静态飞机，使用原机库的六个机型系列、13 款涂装。国航、汉莎常规和百年涂装、国泰、新航、澳航等分布在不同机坪。玩家飞机的模型、贴图、比例和起落架均未改动。货运区沿用已有的 747 和 777 涂装。</p>
 <details><summary>查看机位间距和设计依据</summary>
@@ -66,7 +67,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}footer{color:var(--muted);padding:28px 
 <figure><a href="notes/after-night.jpg"><img loading="lazy" src="notes/after-night.jpg" width="1420" height="810" alt="T1 卫星厅幕墙灯光与机坪灯下的飞机"></a><figcaption>06 &nbsp; / &nbsp; T1 · 卫星厅夜景</figcaption></figure>
 </section>
 <section class="pair flip">
-<div><small>TERMINAL 3 &nbsp; / &nbsp; 东区</small><h2>从空中看橙红屋面</h2>
+<div><small>TERMINAL 3 &nbsp; / &nbsp; 东区</small><h2 id="east">从空中看橙红屋面</h2>
 <p>T3 的 C、D、E 三座大厅恢复橙红色金属屋面。C 和 E 的屋脊在凹口处分叉，D 厅沿中央拱顶逐渐收低。三座大厅都保留原来的机位和登机桥位置。</p>
 <p>参照<a href="https://www.palram.com/project/beijing-capital-international-airport/">首都机场 T3 的天窗</a>，每个采光罩向东南抬起，侧面可见拱形玻璃、窗框和收边。</p></div>
 <figure><a href="notes/after-roofs.jpg"><img loading="lazy" src="notes/after-roofs.jpg" width="1420" height="810" alt="T3C · 弧形前缘与侧翼"></a><figcaption>07 &nbsp; / &nbsp; T3C · 弧形前缘与侧翼</figcaption></figure>
@@ -90,6 +91,20 @@ nav{display:flex;gap:22px;flex-wrap:wrap}footer{color:var(--muted);padding:28px 
 <div><small>TOUCHDOWN &nbsp; / &nbsp; 道面</small><h2>从接地区到停机线</h2>
 <p>橡胶沉积集中在主轮接地区，沿着滑跑方向变淡。道面加入补铺、封缝和磨损的漆面。停机位的油迹、车轮转弯痕和排水口水渍分布在各自的作业位置，幕墙底部和屋面接缝保留了雨水冲刷的痕迹。</p></div>
 <figure><a href="notes/after-paint.jpg"><img loading="lazy" src="notes/after-paint.jpg" width="1420" height="810" alt="11L · 入口后的轮迹与滑行道出口"></a><figcaption>11 &nbsp; / &nbsp; 11L · 入口后的轮迹与滑行道出口</figcaption></figure>
+</section>
+<section class="pair" id="arrival">
+<div><small>FINAL APPROACH &nbsp; / &nbsp; 第二批</small><h2>提前减速，对正中线</h2>
+<p>飞行中按 <kbd>L</kbd> 请求辅助着陆，按 <kbd>Shift + L</kbd> 选择 18 / 36。引导会比较两端的距离、转弯量和切入角，已接近中线且高度合适时直接加入最后进近。</p>
+<p>截获后自动放下起落架，沿 3° 下滑，修正侧风漂移并在近地时减小下降率。手动操纵可修正航迹，按 <kbd>Space</kbd> 可中止进近。自动进近时隐藏空中的引导框。</p>
+<p>跑道左侧的四盏下滑灯，正常为两白两红。白灯更多表示偏高，红灯更多表示偏低。</p></div>
+<figure><a href="notes/ops-slope.jpg"><img loading="lazy" src="notes/ops-slope.jpg" width="1420" height="810" alt="11L 正常进近，左侧两白两红"></a><figcaption>12 &nbsp; / &nbsp; 11L · 下滑路径指示</figcaption></figure>
+</section>
+<section class="pair flip" id="lights">
+<div><small>LIGHTING &nbsp; / &nbsp; 第二批</small><h2>从等待点辨认跑道</h2>
+<p>222 处等待位置增加交替闪烁的黄色嵌入式警戒灯。白色进近闪光顺序指向入口，接地区灯只朝进近方向显示。雨天会衰减远处的灯光，湿道面保留近处反射。开启系统的减少动态效果后，警戒灯与顺序闪光改为稳定柔光。</p>
+<p>灯光设计参考 <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_1.html">FAA AIM 机场灯光说明</a>。模拟场景为滑行道和建筑留出空隙。</p>
+<nav><a href="/?fly&weather=rain">雨天 ↗</a><a href="/?fly&weather=midnight">午夜 ↗</a></nav></div>
+<figure><a href="notes/ops-hold.jpg"><img loading="lazy" src="notes/ops-hold.jpg" width="1420" height="810" alt="UT3 等待点和 11L 警戒灯"></a><figcaption>13 &nbsp; / &nbsp; UT3 · 11L 夜间等待点</figcaption></figure>
 </section>
 </main>
 <footer><span>RJ &nbsp; / &nbsp; AIRPORT</span><a href="/credits.md">模型与素材署名</a></footer>

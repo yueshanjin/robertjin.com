@@ -201,3 +201,21 @@ Vehicle conversions include scale, materials, compression, wheel or aircraft con
 - [Lamborghini Aventador SVJ - SC20 EDITION - SDC™️](https://sketchfab.com/3d-models/lamborghini-aventador-svj-sc20-edition-sdctm-f5200e2c564a4ebab12c7e0f606a1303) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae), [CC-BY-NC-ND-4.0](http://creativecommons.org/licenses/by-nc-nd/4.0/).
 - [Cruise Ship](https://sketchfab.com/3d-models/cruise-ship-bb782326932e4c179e34f3d6c8e36b86) by farhad.Guli (https://sketchfab.com/farhad.Guli), [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/).
 - [Disney Wish Cruise Ship](https://sketchfab.com/3d-models/disney-wish-cruise-ship-83b8669acb0040c69e536942d091a504) by Gman The Cruise Dude (https://sketchfab.com/gmanisdabossatbeastmode), [CC-BY-ND-4.0](http://creativecommons.org/licenses/by-nd/4.0/).
+
+
+## Apron services
+
+The following models were scaled, re-centred and compressed for instanced display. All three are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- [Airport Catering Truck](https://sketchfab.com/3d-models/airport-catering-truck-289f4e2cfa3f4722b0476b1fc37681d8) by spot1studios (https://sketchfab.com/spot1studios)
+- [Fuel Truck](https://sketchfab.com/3d-models/fuel-truck-443da3cd0f4547c980e52168bfbe7b76) by simonthedigger (https://sketchfab.com/abdullahjavedyo90)
+- [Lowpoly Cartoon Mobile Gangway](https://sketchfab.com/3d-models/lowpoly-cartoon-mobile-gangway-2a316532ba1e4fe79e2904ae3e3d5b89) by Lukman Adhitio (https://sketchfab.com/lukmanadhitio)
+
+Formula 1 logo via [Simple Icons](https://simpleicons.org/icons/f1.svg).
+
+## Ferrari models
+
+Both models by [vecarz](https://sketchfab.com/heynic) have been scaled, compressed and adapted with separate wheels and projected lamp guides.
+
+- [Daytona SP3](https://sketchfab.com/3d-models/ferrari-daytona-sp3-2022-wwwvecarzcom-ce0844ab396143f69628188fc39fa8bf) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [LaFerrari](https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) — the model and its adaptation are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

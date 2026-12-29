@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-DI1wqDw0.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CpPumn5z.css">
+  <script type="module" crossorigin src="/assets/index-B0615ef-.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DdNfk642.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -34,7 +34,7 @@
   <section id="intro" class="intro" aria-label="Welcome">
     <nav class="intro-nav" aria-label="External sites">
       <div class="intro-seal" data-seal></div>
-      <button id="intro-mood" aria-label="Change time of day" title="Change time of day (N)" disabled>
+      <button id="intro-mood" aria-label="Change time and weather" title="Change time and weather (N)" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg>
       </button>
     </nav>
@@ -59,7 +59,10 @@
       <div class="picker" id="picker" hidden>
         <div class="picker-head"><button class="picker-back" type="button" aria-label="Back">←</button><p class="picker-title"></p><a class="edition-credits" href="/credits.md" target="_blank" rel="noopener" hidden>Model credits</a></div>
         <div class="picker-row" role="list"></div>
-        <label id="race-pick" hidden><input type="checkbox" id="race-choice"> Multiplayer · Race friends at Spa</label>
+        <div id="course-pick" hidden>
+          <label class="course-select"><span>Circuit</span><select id="start-course" aria-label="Starting circuit"></select></label>
+          <label id="race-pick"><input type="checkbox" id="race-choice"> Multiplayer</label>
+        </div>
         <div id="power-picker" hidden>
           <span>Throttle</span>
           <button type="button" data-power="0">0%</button>
@@ -97,7 +100,7 @@
       </button>
       <button class="chip" id="btn-switch" aria-label="Switch vehicle (M)" aria-expanded="false" aria-controls="switcher">Vehicles</button>
       <button class="chip" id="btn-map" aria-label="Places">Places</button>
-      <button class="chip icon" id="btn-mood" aria-label="Time of day (N)" title="Golden hour / blue hour (N)">
+      <button class="chip icon" id="btn-mood" aria-label="Time and weather (N)" title="Daylight, rain, sunset and midnight (N)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
       </button>
       <button class="chip icon on" id="btn-petals" aria-label="Falling petals on" title="Falling petals">
@@ -152,10 +155,10 @@
     <strong>0</strong><small>km/h</small>
     <button type="button" id="race-button" aria-haspopup="dialog">Multiplayer</button>
     <button type="button" id="recover" title="Recover car (R)" aria-keyshortcuts="R">↻ Recover</button>
-    <button type="button" id="assist" title="Cycle Spa assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
+    <button type="button" id="assist" title="Cycle driving assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
   </div>
   <dialog id="race-panel" aria-labelledby="race-title">
-    <header><span class="race-flag" aria-hidden="true"></span> Spa-Francorchamps <span>7.004 km</span></header>
+    <header><span class="race-flag" aria-hidden="true"></span><span id="race-course">Spa-Francorchamps</span><span id="race-km">7.004 km</span></header>
     <h2 id="race-title">Multiplayer</h2>
     <form id="race-setup">
       <div class="race-pick"><img id="race-card" alt=""><div><small>Your car</small><b id="race-model"></b></div></div>
@@ -251,5 +254,6 @@
   <main id="lite" class="lite" tabindex="-1"></main>
 
   <noscript><style>.intro{display:none}</style><p style="padding:2rem;font-family:Georgia,serif">Robert Jin · <a href="https://academics.robertjin.com/">Academics</a> · <a href="https://atlas.robertjin.com/">Photographs</a> · robertjin@cmu.edu</p></noscript>
+  <aside id="map-credit" hidden><a href="/atlas/new-york/README.txt" target="_blank" rel="noopener">OpenFreeMap · OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></aside>
 </body>
 </html>

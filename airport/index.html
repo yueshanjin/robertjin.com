@@ -31,10 +31,10 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 <header><strong>RJ &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
 <main>
 <section class="lead" id="optics">
-<small class="date">2026.12.30 &nbsp; / &nbsp; RJ AIRPORT &nbsp; · &nbsp; 第三批</small>
+<small class="date">2026.12.30 &nbsp; / &nbsp; RJ AIRPORT &nbsp; · &nbsp; 第三、四批</small>
 <h1>从抬轮到接地</h1>
 <p>从国航 747 的侧面望向 T2，机身上还能看见一线天光，背光的发动机已经沉入夜色。拖动白线，看同一架飞机在同一时刻的变化。左侧是更新前，右侧是更新后。</p>
-<nav style="margin-bottom:22px"><a href="#handling">起飞和拉平</a><a href="#route">09L 航迹</a><a href="#gear">起落架对照</a><a href="#light">昼夜光影</a><a href="#follow">相机操作</a></nav>
+<nav style="margin-bottom:22px"><a href="#handling">起飞和拉平</a><a href="#route">09L 航迹</a><a href="#exit">滑回机位</a><a href="#gear">起落架对照</a><a href="#light">昼夜光影</a><a href="#follow">相机操作</a></nav>
 <figure class="diff">
 <div class="compare" style="--edge:48%"><img fetchpriority="high" src="notes/new-night.jpg" width="1440" height="802" alt="国航 747-8i · 午夜的 T2，更新后"><img fetchpriority="high" src="notes/old-night.jpg" width="1440" height="802" alt="国航 747-8i · 午夜的 T2，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="48" aria-label="国航 747-8i · 午夜的 T2，调整旧版图片可见比例"></div>
 <figcaption><a href="notes/old-night.jpg">更新前</a><span>国航 747-8i · 午夜的 T2</span><a href="notes/new-night.jpg">更新后</a></figcaption>
@@ -60,6 +60,24 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 </svg><figcaption>60 Hz &nbsp; / &nbsp; 09L 单次进近，北向上 &nbsp; · &nbsp; 灰色虚线为旧版，<span class="legend">橙色实线为新版</span>。累计转向按每帧航向变化的绝对值求和。</figcaption></figure>
 <p class="explain">按 <kbd>L</kbd> 比较附近的平行跑道，<kbd>Shift + L</kbd> 指定 18 / 36。过高或过快时会留出下降、减速的距离。落地停止后，按 <kbd>T</kbd> 滑向机位。</p>
 </section>
+<section id="exit">
+<small>2026.12.30 &nbsp; / &nbsp; 第四批 · 跑道脱离</small>
+<h2>从 09L 回到 G16</h2>
+<p>在 09L 的这次模拟里，国航 747 停稳后按 <kbd>T</kbd>，经 TC1 就能转进 G16。两条新画的 S 形引导线分别通向 T2 的 G16 和 T1 的 G06。过去要从远端折返的 2.86 公里滑行路程，这次约为 390 米。</p>
+<figure><svg class="chart" viewBox="0 0 650 284" role="img" aria-label="同一组模拟进近后，旧路线经 B 和 U1 折返，新路线经 TC1 直接前往 G16">
+<path d="M20 77H630M20 249H630M76 77V249M500 77V249" stroke="#2c4052" stroke-width="16" fill="none"/>
+<path d="M20 153H630" stroke="#374859" stroke-width="41"/>
+<path d="M20 153H630" stroke="#9caaba" stroke-dasharray="8 9"/>
+<g font-size="15"><text x="17" y="128">09L</text><text x="30" y="180">U1</text><text x="592" y="65">A</text><text x="592" y="236">B</text><text x="527" y="113">TC1</text><text x="463" y="25">G16</text></g>
+<polyline points="458.0,153.0 470.5,153.0 482.3,152.0 493.3,154.6 498.9,165.4 499.9,178.2 500.0,191.0 500.0,203.8 500.0,216.6 500.8,228.7 499.6,240.1 490.3,247.4 477.6,248.8 464.8,249.0 452.1,249.0 439.3,249.0 426.5,249.0 413.7,249.0 400.9,249.0 388.2,249.0 375.4,249.0 362.6,249.0 349.8,249.0 337.0,249.0 324.2,249.0 311.5,249.0 298.7,249.0 285.9,249.0 273.2,249.0 260.4,249.0 247.7,249.0 234.9,249.0 222.2,249.0 209.4,249.0 196.7,249.0 183.9,249.0 171.1,249.0 158.3,249.0 145.5,249.0 132.7,249.0 119.9,249.0 107.1,249.0 95.2,249.9 83.9,248.1 77.3,238.1 76.2,225.4 76.0,212.6 76.0,199.8 76.0,187.0 76.0,174.3 76.0,161.7 76.0,149.0 76.0,136.2 76.0,123.4 76.0,110.6 75.4,98.4 76.0,86.9 84.4,79.0 96.9,77.3 109.6,77.0 122.3,77.0 134.9,77.0 147.6,77.0 160.3,77.0 173.0,77.0 185.8,77.0 198.6,77.0 211.4,77.0 224.2,77.0 237.0,77.0 249.8,77.0 262.6,77.0 275.4,77.0 288.2,77.0 300.9,77.0 313.7,77.0 326.5,77.0 339.2,77.0 352.0,77.0 364.6,77.0 377.3,77.0 390.0,77.0 402.8,77.0 415.6,77.0 428.4,77.0 441.2,77.0 453.8,77.3 465.3,77.7 474.9,71.4 477.5,59.1 478.0,46.5 478.0,40.2" stroke="#b8bfce" stroke-dasharray="6 5" stroke-width="3" fill="none"/>
+<polyline points="458.0,153.0 470.5,153.0 482.3,154.0 493.3,151.4 498.9,140.6 499.8,127.9 500.0,115.2 500.5,104.2 499.2,93.1 494.2,84.0 487.2,75.6 480.8,66.6 478.4,54.4 478.0,41.8 478.0,41.8" stroke="#ffbc63" stroke-linecap="round" stroke-width="4" fill="none"/>
+<circle cx="458.0" cy="153" r="5" fill="#ffbc63"/>
+</svg><figcaption>09L &nbsp; / &nbsp; 俯视滑行轨迹 &nbsp; · &nbsp; 灰色虚线为旧版，<span class="legend">橙色实线为新版</span>。圆点为停稳后开始滑行的位置。</figcaption></figure>
+<p style="margin-top:20px">辅助着陆会根据接地点和速度判断能否赶上出口。余量不足时继续滑跑，另选前方出口。其他区域先在滑行道网络里选择机位，再计算轮迹并检查机翼净空，减少按下 <kbd>T</kbd> 后的等待。</p>
+<div class="duo">
+<figure><a href="notes/tc1-north.jpg"><img loading="lazy" src="notes/tc1-north.jpg" width="1440" height="802" alt="国航 747 经 TC1 向北转入 G16"></a><figcaption>TC1 北端 &nbsp; / &nbsp; 国航 747 · G16</figcaption></figure>
+<figure><a href="notes/tc1-sview.jpg"><img loading="lazy" src="notes/tc1-sview.jpg" width="1440" height="802" alt="新航 787 从 TC1 转向 G06"></a><figcaption>TC1 南端 &nbsp; / &nbsp; 新航 787 · G06</figcaption></figure>
+</div></section>
 <section id="gear"><small>LANDING GEAR &nbsp; / &nbsp; 收放机构</small><h2>翼根上方的杆件从哪里来？</h2>
 <p>747 的内侧撑杆跟着轮腿一起旋转，787 的侧撑杆上端离开了翼下固定点。现在 747 的撑杆绕下铰点折叠，787 的连杆跟随关节运动。两组画面都停在同一个收放位置，拖动白线可以看到原先穿出翼面的杆件。</p>
 <div class="duo"><figure class="diff">

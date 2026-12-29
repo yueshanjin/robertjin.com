@@ -234,3 +234,9 @@ Both models by [vecarz](https://sketchfab.com/heynic) have been scaled, compress
 
 - [Daytona SP3](https://sketchfab.com/3d-models/ferrari-daytona-sp3-2022-wwwvecarzcom-ce0844ab396143f69628188fc39fa8bf) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [LaFerrari](https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) — the model and its adaptation are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## RJ Airport · 2026-12-29
+
+- [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) and [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) from [Poly Haven, CC0](https://polyhaven.com/license). The scene uses WebP versions of the slab colour and OpenGL normal maps and the equirectangular sky. The grass and asphalt share the existing circuit textures.
+- The lounge and service-level surfaces use original AI-generated architectural reference textures. The [airport release notes](/airport/) show real-time browser captures.
+- The apron draws instances of the existing liveries listed above. Each model keeps its original attribution and license. Stand assignments, structures and lighting are part of the fictional RJ airfield.

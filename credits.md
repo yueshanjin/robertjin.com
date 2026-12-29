@@ -234,3 +234,9 @@ Both models by [vecarz](https://sketchfab.com/heynic) have been scaled, compress
 
 - [Daytona SP3](https://sketchfab.com/3d-models/ferrari-daytona-sp3-2022-wwwvecarzcom-ce0844ab396143f69628188fc39fa8bf) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [LaFerrari](https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) — the model and its adaptation are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## New York and the south-eastern circuits
+
+New York uses map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/). The [derived map database, source and conversion notes](/atlas/new-york/README.txt) are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Elevations were sampled and smoothed from [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), including terrain data courtesy of the U.S. Geological Survey. The outer coastline, individual landmarks and lighting are adaptations for the game.
+
+The six new circuit centrelines are projected and resampled from Tomislav Bacinger’s [F1 circuits](https://github.com/bacinger/f1-circuits) under the [MIT licence](/spa-license.txt). The game adjusts start positions, corner radii and track sections. Elevations, pit lanes, buildings, scenery and connecting roads are interpretations. Reference layouts include [Monaco](https://www.formula1.com/en/racing/2025/monaco), [Baku](https://www.formula1.com/en/racing/2025/azerbaijan), [Silverstone](https://www.formula1.com/en/racing/2025/great-britain), [Imola](https://www.formula1.com/en/racing/2025/emiliaromagna), [Yas Marina](https://www.formula1.com/en/racing/2025/united-arab-emirates) and [Spielberg](https://www.formula1.com/en/racing/2025/austria).

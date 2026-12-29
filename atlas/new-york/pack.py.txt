@@ -1,0 +1,140 @@
+"""Bake the local projection and binary mesh inputs from an OpenMapTiles extract.
+Usage: python scripts/pack-new-york.py INPUT_DIR
+INPUT_DIR holds the 56 gzipped z14 X-Y.pbf tiles, 4821..4827 by 6154..6161.
+Place Terrarium z12 PNGs, columns 1205-1206 and rows 1538-1540, named X-Y.png
+in a sibling directory called terrain.
+Dependencies: mapbox-vector-tile, numpy, pillow, shapely. Licence in public/atlas.
+"""
+import base64, gzip, math, struct, sys, zlib
+from itertools import groupby
+from pathlib import Path
+import numpy as np
+from mapbox_vector_tile import decode
+from PIL import Image, ImageDraw
+from shapely.geometry import shape
+
+source=Path(sys.argv[1])
+out=Path('public/atlas/new-york')
+out.mkdir(parents=True,exist_ok=True)
+pitch=40075016.686*math.cos(math.radians(40.747))/16384
+N=1024
+# Compact indexed ground textures. Streets and waterways share the projection
+# of the facades. No map labels, logos or point of interest metadata is used.
+rules={'motorway':(21,8),'trunk':(19,8),'primary':(17,8),'secondary':(14,8),
+       'tertiary':(11,9),'minor':(9,9),'service':(5,10),'path':(3,11),'rail':(4,12)}
+def point(lon,lat):
+    return (lon+180)/360*16384-4821,8192*(1-math.asinh(math.tan(math.radians(lat)))/math.pi)-6154
+special=[(*point(a,b),r/pitch) for a,b,r in [
+    (-74.0445,40.689249,40),(-74.013379,40.712744,37),
+    (-73.985664,40.748441,40),(-73.975403,40.751652,30)]]
+mask_all=np.zeros((128*8,128*7),dtype=np.uint8)
+
+def render(i,j):
+    tile=source/f'{4821+i}-{6154+j}.pbf'
+    layers=decode(gzip.decompress(tile.read_bytes()),default_options={'y_coord_down':True})
+    def feats(key):return layers.get(key,{}).get('features',[])
+    def parts(f,kind):
+        g=f['geometry']
+        if g['type']==kind:yield g['coordinates']
+        if g['type']=='Multi'+kind:yield from g['coordinates']
+    def scale(line):
+        return [(round(x*N/4096),round(z*N/4096)) for x,z in line]
+    def polygons(layer,pic,lookup):
+        draw=ImageDraw.Draw(pic)
+        for f in feats(layer):
+            color=lookup(f['properties'].get('class'))
+            if color is None:continue
+            for rings in parts(f,'Polygon'):
+                for k,r in enumerate(rings):
+                    draw.polygon(scale(r),fill=color if not k else 0)
+    tex=Image.new('L',(N,N),0)
+    polygons('park',tex,lambda k:1)
+    polygons('landuse',tex,lambda k:dict(pitch=3,playground=4,park=1,industrial=5,railway=5,recreation_ground=1).get(k))
+    polygons('landcover',tex,lambda k:dict(wood=2,grass=1,rock=6,sand=7,wetland=2).get(k))
+    water=Image.new('L',(N,N))
+    polygons('water',water,lambda k:1)
+    draw=ImageDraw.Draw(tex)
+    for layer in (0,1,2):
+        for f in feats('transportation'):
+            p=f['properties']
+            if p.get('brunnel') in ('bridge','tunnel') or p.get('class') not in rules:continue
+            width,color=rules[p['class']]
+            if layer==2 and color!=8:continue
+            for line in parts(f,'LineString'):
+                w=round(width*N/pitch)
+                draw.line(scale(line),fill=(13 if layer==0 else 14 if layer==2 else color),
+                          width=1 if layer==2 else w+3 if layer==0 else w,joint='curve')
+    # Shape only the outer limits of the extract into an archipelago.
+    # Manhattan, its parks, the harbour and tributaries use mapped shorelines.
+    u,v=np.meshgrid((np.arange(N)+.5)/N+i,(np.arange(N)+.5)/N+j)
+    d=(abs((u-3.5)/3.29)**4+abs((v-4)/3.81)**4)**.25
+    border=d+.012*np.sin(u*10+v*7)+.009*np.cos(v*19-u*4)
+    coast=border<1
+    a,b,_=special[0]
+    liberty=((u-a)**2+(v-b)**2)**.5
+    dry=(coast & (np.asarray(water)==0)) | (liberty<.036)
+    g=np.array(tex)
+    g[border>.962]=1
+    g[~dry]=255
+    detail=np.asarray(Image.fromarray(dry.astype('uint8')*255).resize((128,128),Image.Resampling.BOX))
+    mask_all[j*128:(j+1)*128,i*128:(i+1)*128]=detail>103
+
+    # Positions are quantised to the source vector extent. Keep podiums,
+    # setback floors and min heights when exterior parts describe a tower.
+    blocks=bytearray()
+    tot=0
+    # The custom bridge meshes already include these towers and anchorages.
+    bridge_parts={3173527080,12553639840,12556929472,8887590082,8887590022,2418485140,
+      3173520330,2782417742,12553540032,10175073802,12553540010,12553539982,
+      12553539990,10164340342,10164340352,10164340362,2411592910,10164871540,524889980}
+    for f in feats('building'):
+        if f.get('id') in bridge_parts:continue
+        p=f['properties']
+        if p.get('hide_3d'):continue
+        min_h=max(0,p.get('render_min_height',0))
+        h=p.get('render_height',0)
+        seed=f.get('id',0)%65521
+        for poly in parts(f,'Polygon'):
+            if len(poly[0])<4:continue
+            geom=shape({'type':'Polygon','coordinates':poly})
+            x,z=geom.centroid.coords[0]
+            if not (0<=x<4096 and 0<=z<4096):continue
+            m=i+x/4096;n=j+z/4096
+            if any((m-cx)**2+(n-cz)**2<r*r for cx,cz,r in special):continue
+            if not dry[int(z/4),int(x/4)] or border[int(z/4),int(x/4)]>.951:continue
+            ring=list(geom.simplify(1.5).exterior.coords)[:-1]
+            area=geom.area*(pitch/4096)**2
+            if len(ring)<3 or area<24:continue
+            if h<=4 and min_h==0 and area>90:h=6+(seed%4)*3.1
+            if h<=min_h:continue
+            blocks.extend(struct.pack('<HHHH',len(ring),round(min_h*10),round(h*10),seed))
+            for a,b in ring:blocks.extend(struct.pack('<hh',int(a),int(b)))
+            tot+=1
+    body=struct.pack('<I',tot)+g.tobytes()+blocks
+    (out/f'{i}-{j}.bin').write_bytes(zlib.compress(body,8))
+    return tot
+
+count=sum(render(i,j) for i in range(7) for j in range(8))
+mask=mask_all.tobytes()
+runs=','.join(str(len(list(g))) for k,g in groupby(mask))
+Path('src/world/nyShore.js').write_text(
+    '// Generated by scripts/pack-new-york.py. © OpenStreetMap contributors, ODbL 1.0.\n'
+    'export const nyShoreRuns=['+runs+']\n')
+print('building parts',count,'shore bytes',len(runs),'area km2',round(mask_all.sum()*(pitch/128)**2/1e6,2))
+print('ground',pitch*7,pitch*8, 'tile m',pitch)
+
+
+# 6 adjacent z12 Terrarium grids. Average 2x2 samples to avoid local spikes.
+grid=np.zeros((768,512))
+for x in range(2):
+    for y in range(3):
+        data=np.asarray(Image.open(source.parent/'terrain'/f'{x+1205}-{y+1538}.png'),dtype=float)
+        grid[y*256:y*256+256,x*256:x*256+256]=data[:,:,0]*256+data[:,:,1]+data[:,:,2]/256-32768
+region=grid[128:640,64:512].reshape((256,2,224,2)).mean((1,3))
+data=np.rint(np.clip(region*2,0,255)).astype(np.uint8)
+with Path('src/world/nyShore.js').open('a') as f:
+    f.write("export const nyRelief='"+base64.b64encode(data.tobytes()).decode('ascii')+"'\n")
+
+# Ship the editable derivation and coastline beside the compressed map.
+(out/'shore.txt').write_bytes(Path('src/world/nyShore.js').read_bytes())
+(out/'pack.py.txt').write_bytes(Path(__file__).read_bytes())

@@ -23,6 +23,10 @@ Copyright (c) 2025 Bruno Simon. [Folio 2025](https://github.com/brunosimon/folio
 
 The circuit centreline is adapted from Tomislav Bacinger’s [F1 circuits dataset](https://github.com/bacinger/f1-circuits) under the [MIT licence](/spa-license.txt). The approximate elevation profile uses the [2024 circuit plan](https://porsche-carrera-cup-france.fr/wp-content/uploads/2024/05/PCCF24_Plan_Spa-Francorchamps.pdf). The surrounding island is fictional.
 
+The sky and surface maps use [CC0 assets from Poly Haven](https://polyhaven.com/license). [Kloppenheim 03](https://polyhaven.com/a/kloppenheim_03) by Greg Zaal supplies the skyline and reflections. Pavement and gravel use [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) by Dimitrios Savva and [Floor Pebbles 01](https://polyhaven.com/a/floor_pebbles_01) by Rob Tuytel. The verges use [Grass Ground](https://polyhaven.com/a/grass_ground) by Charlotte Baglioni and [Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) by Rob Tuytel. Cuttings use [Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers.
+
+The tree atlas was generated for this project. The pit buildings, grandstands, crowd and night lighting are artistic interpretations.
+
 ## Downloadable vehicle editions
 
 The edited GLB models and vehicle thumbnails below retain their original [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/). Edits include fitting the models to the simulator, regrouping moving parts, and simplifying geometry for the browser.

@@ -1,0 +1,98 @@
+"""python3 scripts/pack-gp-settings.py GP/alignment.json TILE_PARENT OUTPUT
+Tile location TILE_PARENT/<id>/<x>-<y>.pbf, OpenFreeMap z14, gzipped.
+Compile cartographic features into an 8 m land-use grid, local building
+oriented rectangles and a list of lakes in metres east and south of centre.
+Requires numpy, mapbox-vector-tile, rasterio and shapely.
+"""
+import base64,gzip,itertools,json,math,sys
+from pathlib import Path
+from mapbox_vector_tile import decode
+import numpy as np
+from rasterio.features import rasterize
+from rasterio.transform import Affine
+from shapely import affinity
+from shapely.geometry import shape,box,Polygon
+from shapely.ops import unary_union,linemerge
+
+def export(name,f):
+    west,south,east,north=f['bbox']
+    lon,lat=(west+east)*.5,(south+north)*.5
+    cx=(lon+180)*16384/360
+    cy=8192*(1-math.asinh(math.tan(math.radians(lat)))/math.pi)
+    k=40075017*math.cos(math.radians(lat))/16384
+    limit=box(-2048,-2048,2048,2048)
+    water,land,footprints,banking=[],[],{},[]
+    for file in sorted((Path(sys.argv[2])/name).glob('*.pbf')):
+        x,y=map(int,file.stem.split('-'))
+        data=decode(gzip.decompress(file.read_bytes()),default_options={'y_coord_down':True})
+        def features(layer):
+            for rec in data.get(layer,{}).get('features',[]):
+                scale=k/data[layer]['extent']
+                p=rec['properties']
+                g=affinity.affine_transform(shape(rec['geometry']),[scale,0,0,scale,(x-cx)*k,(y-cy)*k])
+                yield p,g
+        for p,g in features('landcover'):
+            kind={'wood':1,'grass':2,'sand':3,'farmland':4,'wetland':2,'scrub':1}.get(p.get('class'))
+            if kind:land.append((g,kind))
+        for p,g in features('water'):
+            if p.get('class')!='swimming_pool' and g.area>800:water.append(g.buffer(0))
+        for p,g in features('transportation'):
+            w={'primary':9,'secondary':7,'tertiary':6,'path':1.8,'track':2.6,'service':3.4,'minor':4,'motorway':10,'trunk':8}.get(p.get('class'))
+            if w and p.get('brunnel')!='tunnel':
+                land.append((g.buffer(w,quad_segs=1),6 if w>=4 else 5))
+        for p,g in features('transportation_name'):
+            if name=='monza' and p.get('name')=='Sopraelevata Nord':
+                banking.extend(g.geoms if hasattr(g,'geoms') else [g])
+        for p,g in features('poi'):
+            if p.get('name')=='サーキットホイール':print('Suzuka wheel',g.centroid)
+        for p,g in features('building'):
+            if p.get('hide_3d') or p.get('render_min_height',0)>2:continue
+            for r in g.geoms if hasattr(g,'geoms') else [g]:
+                if r.area<36 or r.geom_type!='Polygon':continue
+                mx,my=r.centroid.coords[0]
+                if abs(mx)>1850 or abs(my)>1850 or math.hypot(mx,my)>2160:continue
+                key=(round(mx),round(my))
+                if key in footprints:continue
+                height=p.get('render_height') or 4
+                if r.area<105 and height<8 and math.hypot(mx,my)>1130:continue
+                rect=r.minimum_rotated_rectangle
+                if rect.geom_type!='Polygon':continue
+                a,b,c=rect.exterior.coords[:3]
+                w=math.dist(a,b)
+                d=math.dist(b,c)
+                if min(w,d)<3:continue
+                angle=round(100*math.atan2(a[1]-b[1],b[0]-a[0]))
+                footprints[key]=[round((a[0]+c[0])*.5),round((a[1]+c[1])*.5),round(w),round(d),angle,round(height)]
+    lakes=[]
+    for g in getattr(unary_union(water).intersection(limit),'geoms',[]):
+        if g.geom_type!='Polygon' or g.area<1850:continue
+        pts=[[round(x),round(y)] for x,y in g.simplify(3).exterior.coords[:-1]]
+        if len(pts)>2:lakes.append(pts)
+        land.append((g,7))
+        if math.hypot(g.centroid.x,g.centroid.y)<1100:print(name,'lake',np.round(g.bounds).astype(int),round(g.area))
+    for row in footprints.values():
+        x,y,w,d,angle,h=row
+        land.append((affinity.rotate(box(x-w/2-3,y-d/2-3,x+w/2+3,y+d/2+3),-angle*.01,use_radians=True),8))
+    data=rasterize(sorted(land,key=lambda p:p[1]),out_shape=(512,512),transform=Affine(8,0,-2048,0,8,-2048),dtype=np.uint8,all_touched=False)
+    # Two 4-bit fields: cover category and run length minus one.
+    encoded=bytearray()
+    for q,row in itertools.groupby(data.ravel().tolist()):
+        n=sum(1 for _ in row)
+        while n:
+            a=min(16,n)
+            encoded.append(q*16+a-1)
+            n-=a
+    spans=[]
+    for l in banking:
+        pts=[[round(x),round(y)] for x,y in l.simplify(2).coords]
+        if len(pts)>2:
+            spans.append(pts)
+            print('bank',pts[0],pts[-1],len(pts))
+    print(name,len(footprints),'footprints',len(lakes),'lakes',len(encoded),'bytes')
+    return dict(cover=base64.b64encode(encoded).decode('ascii'),blocks=list(footprints.values()),lakes=lakes,bank=spans)
+
+for name,feature in json.loads(Path(sys.argv[1]).read_text()).items():
+    result=export(name,feature)
+    dest=Path(sys.argv[3])/name
+    dest.mkdir(exist_ok=True,parents=True)
+    (dest/'land.json').write_text(json.dumps(result,separators=(',',':'))+'\n')

@@ -252,3 +252,9 @@ The six new circuit centrelines are projected and resampled from Tomislav Bacing
 [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/). The [derived databases and conversion notes](/atlas/deltas/README.txt) are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Terrain is sampled and smoothed from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) with elevation data courtesy of the U.S. Geological Survey.
 
 [Land-cover data](https://esa-worldcover.org/en/data-access) © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resampled for vegetation, relief and estimated development on unmapped plots.
+
+## World circuits and the Turini stage
+
+Monza, Suzuka, Interlagos and Mugello use [F1 circuits](https://github.com/bacinger/f1-circuits) by Tomislav Bacinger, adapted under the [MIT licence](/spa-license.txt). Their surroundings and the Nürburgring Nordschleife use [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/). [Derived databases, ODbL 1.0 and full credits](/atlas/racing/README.txt) include terrain credits for Mapzen, USGS, NASA/NGA and EU-DEM. T13 timing line cross-check © GeoBasis-DE / LVermGeoRP 2026, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [www.lvermgeo.rlp.de](https://www.lvermgeo.rlp.de), Daten bearbeitet.
+
+Le Mans and Col de Turini use adapted IGN France road, relief and building data from BD ORTHO®, BD TOPO® and RGE ALTI®, retrieved on 29 December 2026 through Géoplateforme under the [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).

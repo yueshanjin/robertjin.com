@@ -1,0 +1,281 @@
+{
+  "lapMetres": 20832,
+  "closedByLastToFirst": true,
+  "clockwise": true,
+  "sections": [
+    {
+      "name": "T13",
+      "index": 0,
+      "metres": 0.0,
+      "elevation": 611.3
+    },
+    {
+      "name": "Sabine-Schmitz-Kurve",
+      "index": 37,
+      "metres": 185.0,
+      "elevation": 616.8
+    },
+    {
+      "name": "Hatzenbogen",
+      "index": 60,
+      "metres": 300.0,
+      "elevation": 619.8
+    },
+    {
+      "name": "Hatzenbach",
+      "index": 154,
+      "metres": 770.1,
+      "elevation": 581.0
+    },
+    {
+      "name": "Hocheichen",
+      "index": 273,
+      "metres": 1365.1,
+      "elevation": 571.7
+    },
+    {
+      "name": "Quiddelbacher Höhe",
+      "index": 392,
+      "metres": 1960.2,
+      "elevation": 547.9
+    },
+    {
+      "name": "Flugplatz",
+      "index": 459,
+      "metres": 2295.2,
+      "elevation": 569.6
+    },
+    {
+      "name": "Schwedenkreuz",
+      "index": 599,
+      "metres": 2995.3,
+      "elevation": 569.0
+    },
+    {
+      "name": "Aremberg",
+      "index": 772,
+      "metres": 3860.4,
+      "elevation": 524.1
+    },
+    {
+      "name": "Fuchsröhre",
+      "index": 827,
+      "metres": 4135.4,
+      "elevation": 509.1
+    },
+    {
+      "name": "Adenauer Forst",
+      "index": 1000,
+      "metres": 5000.5,
+      "elevation": 466.8
+    },
+    {
+      "name": "Metzgesfeld",
+      "index": 1101,
+      "metres": 5505.5,
+      "elevation": 451.8
+    },
+    {
+      "name": "Kallenhard",
+      "index": 1243,
+      "metres": 6215.6,
+      "elevation": 447.1
+    },
+    {
+      "name": "Spiegelkurve",
+      "index": 1346,
+      "metres": 6730.6,
+      "elevation": 419.6
+    },
+    {
+      "name": "Dreifach-Rechts",
+      "index": 1384,
+      "metres": 6920.7,
+      "elevation": 400.7
+    },
+    {
+      "name": "Wehrseifen",
+      "index": 1452,
+      "metres": 7260.7,
+      "elevation": 369.3
+    },
+    {
+      "name": "Breidscheid",
+      "index": 1532,
+      "metres": 7660.7,
+      "elevation": 345.7
+    },
+    {
+      "name": "Exmühle",
+      "index": 1630,
+      "metres": 8150.8,
+      "elevation": 322.2
+    },
+    {
+      "name": "Lauda-Links",
+      "index": 1710,
+      "metres": 8550.8,
+      "elevation": 341.2
+    },
+    {
+      "name": "Bergwerk",
+      "index": 1782,
+      "metres": 8910.9,
+      "elevation": 349.4
+    },
+    {
+      "name": "Senkenlinks",
+      "index": 1863,
+      "metres": 9315.9,
+      "elevation": 383.4
+    },
+    {
+      "name": "Kesselchen",
+      "index": 1997,
+      "metres": 9986.0,
+      "elevation": 403.1
+    },
+    {
+      "name": "Mutkurve",
+      "index": 2155,
+      "metres": 10776.0,
+      "elevation": 471.3
+    },
+    {
+      "name": "Klostertal",
+      "index": 2231,
+      "metres": 11156.1,
+      "elevation": 508.3
+    },
+    {
+      "name": "Steilstrecke",
+      "index": 2301,
+      "metres": 11506.1,
+      "elevation": 529.5
+    },
+    {
+      "name": "Karussell",
+      "index": 2407,
+      "metres": 12036.2,
+      "elevation": 538.5
+    },
+    {
+      "name": "Hohe Acht",
+      "index": 2438,
+      "metres": 12191.2,
+      "elevation": 542.3
+    },
+    {
+      "name": "Hedwigshöhe",
+      "index": 2662,
+      "metres": 13311.3,
+      "elevation": 610.1
+    },
+    {
+      "name": "Wippermann",
+      "index": 2694,
+      "metres": 13471.3,
+      "elevation": 601.5
+    },
+    {
+      "name": "Eschbach",
+      "index": 2757,
+      "metres": 13786.3,
+      "elevation": 579.7
+    },
+    {
+      "name": "Brünnchen",
+      "index": 2842,
+      "metres": 14211.4,
+      "elevation": 547.9
+    },
+    {
+      "name": "Eiskurve",
+      "index": 2939,
+      "metres": 14696.4,
+      "elevation": 540.2
+    },
+    {
+      "name": "Pflanzgarten",
+      "index": 2976,
+      "metres": 14881.4,
+      "elevation": 547.0
+    },
+    {
+      "name": "Sprunghügel",
+      "index": 3129,
+      "metres": 15646.5,
+      "elevation": 533.7
+    },
+    {
+      "name": "Stefan-Bellof-S",
+      "index": 3182,
+      "metres": 15911.5,
+      "elevation": 524.0
+    },
+    {
+      "name": "Schwalbenschwanz",
+      "index": 3269,
+      "metres": 16346.6,
+      "elevation": 515.1
+    },
+    {
+      "name": "Mini-Karussell",
+      "index": 3368,
+      "metres": 16841.6,
+      "elevation": 528.3
+    },
+    {
+      "name": "Galgenkopf",
+      "index": 3444,
+      "metres": 17221.7,
+      "elevation": 539.1
+    },
+    {
+      "name": "Döttinger Höhe",
+      "index": 3583,
+      "metres": 17916.7,
+      "elevation": 545.5
+    },
+    {
+      "name": "Antoniusbuche",
+      "index": 3836,
+      "metres": 19181.8,
+      "elevation": 553.2
+    },
+    {
+      "name": "Tiergarten",
+      "index": 4017,
+      "metres": 20086.9,
+      "elevation": 574.0
+    },
+    {
+      "name": "Hohenrain",
+      "index": 4075,
+      "metres": 20377.0,
+      "elevation": 586.9
+    }
+  ],
+  "bridges": [
+    [
+      31,
+      37
+    ],
+    [
+      379,
+      392
+    ],
+    [
+      1605,
+      1609
+    ],
+    [
+      3583,
+      3588
+    ],
+    [
+      4153,
+      4157
+    ]
+  ]
+}

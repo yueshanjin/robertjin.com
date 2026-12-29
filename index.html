@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-BH1tGrlZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-iVqgkUG_.css">
+  <script type="module" crossorigin src="/assets/index-BjzUymTE.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D96YChHC.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -59,6 +59,7 @@
       <div class="picker" id="picker" hidden>
         <div class="picker-head"><button class="picker-back" type="button" aria-label="Back">←</button><p class="picker-title"></p><a class="edition-credits" href="/credits.md" target="_blank" rel="noopener" hidden>Model credits</a></div>
         <div class="picker-row" role="list"></div>
+        <label id="race-pick" hidden><input type="checkbox" id="race-choice"> Multiplayer · Race friends at Spa</label>
         <div id="power-picker" hidden>
           <span>Throttle</span>
           <button type="button" data-power="0">0%</button>
@@ -137,9 +138,40 @@
       <path d="M19 71A43 43 0 1 1 101 71" pathLength="100" class="speed-ticks"/>
     </svg>
     <strong>0</strong><small>km/h</small>
+    <button type="button" id="race-button" aria-haspopup="dialog">Multiplayer</button>
     <button type="button" id="recover" title="Recover car (R)" aria-keyshortcuts="R">↻ Recover</button>
     <button type="button" id="assist" title="Cycle Spa assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
   </div>
+  <dialog id="race-panel" aria-labelledby="race-title">
+    <header><span class="race-flag" aria-hidden="true"></span> Spa-Francorchamps <span>7.004 km</span></header>
+    <h2 id="race-title">Multiplayer</h2>
+    <form id="race-setup">
+      <div class="race-pick"><img id="race-card" alt=""><div><small>Your car</small><b id="race-model"></b></div></div>
+      <label>Driver name<input id="race-name" autocomplete="off" maxlength="16" placeholder="Driver"></label>
+      <button type="button" id="race-create" class="race-primary">Create room</button>
+      <label for="race-code">Have an invite?</label>
+      <div class="race-pair"><input id="race-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="Room code"><button id="race-join">Join</button></div>
+    </form>
+    <section id="race-session" hidden>
+      <div id="race-invite">
+        <div class="race-pair"><b id="race-key"></b><button id="race-copy">Copy invite</button></div>
+        <small id="race-net"></small>
+      </div>
+      <div class="race-pair"><b id="race-count"></b><div class="race-length">Laps <button data-laps="1">1</button><button data-laps="3">3</button><button data-laps="5">5</button></div></div>
+      <ol id="race-roster"></ol>
+      <button id="race-action" class="race-primary"></button>
+    </section>
+    <div id="race-exit" hidden><button id="race-retire" class="race-primary">Leave race</button></div>
+    <p id="race-status" role="status"></p>
+    <button type="button" id="race-close">Back to solo</button>
+  </dialog>
+  <aside id="race-hud" hidden>
+    <div><b id="race-place"></b><time id="race-clock"></time></div>
+    <strong id="race-lap"></strong>
+    <ol id="race-order"></ol>
+    <small id="race-grace"></small>
+  </aside>
+  <div id="race-lights" role="status" hidden><i></i><i></i><i></i><i></i><i></i></div>
   <!-- Landing guidance -->
   <div class="flight" id="flight" hidden>
     <span class="f-kicker">Final approach</span>

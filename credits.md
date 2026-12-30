@@ -241,6 +241,10 @@ Both models by [vecarz](https://sketchfab.com/heynic) have been scaled, compress
 - The lounge and service-level surfaces use original AI-generated architectural reference textures. The [airport release notes](/airport/) show real-time browser captures.
 - The apron draws instances of the existing liveries listed above. Each model keeps its original attribution and license. Stand assignments, structures and lighting are part of the fictional RJ airfield.
 
+## Race grids and replay cars
+
+The Formula and GT fields use [Oracle Red Bull F1 Car RB19 2023](https://sketchfab.com/3d-models/oracle-red-bull-f1-car-rb19-2023-e4afe46f3aab4b23a418da06fc163821) by [Redgrund](https://sketchfab.com/redgrund) and [Free Lamborghini Revuelto](https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3) by [ALIEEEN](https://sketchfab.com/ALIEEEN). Both adaptations retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The racing versions simplify the meshes at three distances, adjust wheel placement and add team colours, race numbers and lights. The GT also carries a rear wing.
+
 ## New York and the south-eastern circuits
 
 New York uses map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/). The [derived map database, source and conversion notes](/atlas/new-york/README.txt) are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Elevations were sampled and smoothed from [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), including terrain data courtesy of the U.S. Geological Survey. The outer coastline, individual landmarks and lighting are adaptations for the game.

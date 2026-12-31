@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>第一次飞行 · RJ Airport 飞行教程</title>
+<style>
+:root{--ink:#132f49;--dim:#53677a;--paper:#fbfaf6;--gold:#ffda8c;--line:#d9dedc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC",sans-serif}
+a{color:inherit;text-underline-offset:4px}header,footer{background:#102b46;color:white}
+.wrap{max-width:1100px;padding-inline:clamp(20px,5vw,64px);margin:auto}
+nav,footer .wrap,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding-block:22px;border-bottom:1px solid #ffffff35;font-size:14px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}.brand,small,.eyebrow,dt{font:750 12px/1.45 ui-monospace,monospace;letter-spacing:.12em}
+.hero{display:grid;align-items:center;gap:32px;grid-template-columns:1fr 1.1fr;padding-block:42px}
+.eyebrow{color:var(--gold);margin:0}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.045em;line-height:1.25;margin:12px 0}
+.hero p:last-child{color:#d6e4f3;max-width:26em;margin-bottom:0}
+img{width:100%;display:block;aspect-ratio:1440/802;border-radius:12px;object-fit:cover}
+.controls{padding-top:30px}.modes{display:flex;padding:4px;background:#e8ecee;border-radius:30px}
+button,.fly{font:750 15px/1.35 system-ui,sans-serif;color:var(--ink);border:0;cursor:pointer;border-radius:23px;padding:10px 20px;background:none}
+button[aria-pressed=true]{background:var(--ink);color:white}.fly{background:var(--gold);padding:13px 21px;text-decoration:none}
+#desc{color:var(--dim);margin:14px 0 26px;max-width:48em}
+section{padding-block:34px 39px;border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:26px}
+small{color:#936111}h2{font-size:26px;margin:0 0 14px;line-height:1.4;letter-spacing:-.03em}
+ol{padding-left:22px;margin:0}li{padding-left:6px;margin:0 0 10px}li::marker{font-weight:700;color:#936111}
+kbd{font:700 14px/1.4 ui-monospace,monospace;background:white;border:1px solid #c7d0d8;border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+figure{margin:24px 0 0}figcaption{font-size:14px;color:var(--dim);margin-top:7px}
+aside{font-size:15px;color:#364d62;border-left:3px solid #ddac5d;padding-left:15px;margin-top:21px}
+dl{margin:0;display:grid;grid-template-columns:minmax(115px,auto) 1fr;gap:14px 24px}
+dt{margin-top:5px;font-size:14px;letter-spacing:.01em}dd{margin:0}
+footer .wrap{padding-block:27px}footer a{font-size:14px}
+@media(max-width:720px){
+.hero,section{grid-template-columns:1fr;gap:14px;padding-block:25px}
+.hero p:last-child{margin-top:10px}section{gap:8px}h2{font-size:22px}
+.modes{width:100%}.modes button{flex:1;padding-inline:8px}
+.controls{gap:12px}.fly{font-size:14px}dl{grid-template-columns:96px 1fr;gap:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a class="brand" href="/?fly">RJ / EXPLORE BY AIR</a><a href="/airport/">机场更新日志 ↗</a></nav>
+<div class="hero"><div><p class="eyebrow">FLIGHT SCHOOL &nbsp; / &nbsp; 01</p>
+<h1>第一次飞行</h1><p>从 09L 起飞，试一次轻转弯，换到左座看仪表，再回到跑道。下面以游戏中的国航 747-8 为例，换机型后请看画面上的速度提示。</p></div>
+<img src="notes/wings-lift-new.jpg" alt="国航 747-8 雨天离地，翼尖凝结与发动机水雾分离"></div>
+</div></header>
+<main class="wrap">
+<div class="controls">
+<div class="modes" role="group" aria-label="选择飞行模式">
+<button data-mode="easy" aria-pressed="true">Easy</button><button data-mode="medium" aria-pressed="false">Medium</button><button data-mode="hard" aria-pressed="false">Hard</button>
+</div><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div>
+<p id="desc" aria-live="polite"></p>
+<section><small>01 &nbsp; PREPARE</small><div>
+<h2>选一架飞机，认清四个读数</h2>
+<ol>
+<li>点上方练习入口，保持 <b>Flight tutorial</b> 勾选。先选位置，再选 <b>747-8 → Air China</b>，选好涂装就会进入场景。第一次建议从 <b>Runway 09L</b> 开始。</li>
+<li>左上角的 <b>THR</b> 是油门百分比，<b>KT</b> 是游戏中的速度（节），<b>PITCH</b> 是机头俯仰角，<b>FT AFE</b> 是相对机场标高的高度（英尺）。</li>
+<li>点喇叭打开声音。教程会跟着操作前进。用 Back 和 Next 翻页，点 Live 回到当前步骤。关闭后按 <kbd>I</kbd>，选 Start tutorial 重新打开。</li>
+</ol>
+<aside>想从廊桥开始，可以改选 Stand。Easy 的位置菜单在选择 0% 后出现。停稳时按 <kbd>J</kbd> 接上或撤回可用的廊桥，按 <kbd>K</kbd> 启动发动机，等启动完成再按 <kbd>R</kbd> 推出并滑向跑道。途中先别打方向，等飞机对正。<kbd>Shift</kbd> + <kbd>R</kbd> 可从机位滑向交叉跑道。</aside>
+</div></section>
+<section><small>02 &nbsp; DEPARTURE</small><div>
+<h2>沿中线加速，看到 Rotate 再抬头</h2>
+<ol>
+<li data-for="easy">在跑道上按 <kbd>3</kbd> 选 100% 推力，按 <kbd>Enter</kbd> 开始滑跑。<kbd>1</kbd> 是 20%，<kbd>2</kbd> 是 70%。</li>
+<li data-for="medium">按 <kbd>Enter</kbd> 启动辅助起飞。观察 THR 逐渐升高。试着按住 <kbd>W</kbd> 或 <kbd>S</kbd> 接管油门，松开片刻后辅助会重新参与调节。</li>
+<li data-for="hard">按 <kbd>Enter</kbd> 进入起飞准备，速度应保持为零。按住 <kbd>W</kbd> 推到 100%，松手确认 THR 不变。已对正时也可直接按 W 开始滑跑。<kbd>S</kbd> 收油，<kbd>A</kbd> 微减，<kbd>D</kbd> 微增。</li>
+<li>看速度逐渐接近本机型的抬轮速度。747-8 的提示值是 <b>164 kt</b>。需要取消起飞时，在抬头前按 <kbd>X</kbd> 中止。</li>
+<li data-for="easy">出现 Rotate 时按住 <kbd>↓</kbd> 或 <kbd>S</kbd>，等飞机离地并开始上升。错过提示太久会自动中止起飞。</li>
+<li data-for="medium">到提示速度后，轻按 <kbd>↓</kbd> 抬头。也可以让辅助完成抬轮和初始爬升。<kbd>↑</kbd> 用来压低机头。</li>
+<li data-for="hard">到提示速度后按住 <kbd>↓</kbd>，接近 +7° 时松开。只加油门会继续在地面滑跑。观察高度持续增加后再收轮。</li>
+<li>按 <kbd>G</kbd> 收起起落架。确认高度仍在上升。留足高度再转弯。</li>
+</ol>
+<figure><img src="notes/school-climb.jpg" loading="lazy" alt="从 Follow 视角观察离地后的仪表与引导"><figcaption>跟随视角下同时观察速度、俯仰和机场相对高度。</figcaption></figure>
+</div></section>
+<section><small>03 &nbsp; HAND FLYING</small><div>
+<h2>轻转弯，换到驾驶舱</h2>
+<ol>
+<li>短按 <kbd>→</kbd> 向右转，松手等机翼回平。再试 <kbd>←</kbd>。先小幅修正，观察航向变化。</li>
+<li data-for="easy"><kbd>↓</kbd> 爬升，<kbd>↑</kbd> 下降。试一下 <kbd>E</kbd> 加速和 <kbd>Q</kbd> 减速。W/S 和 A/D 也能控制上下与左右。</li>
+<li data-for="medium hard">用方向键单独调姿态。按住 W/S 每秒改变约 24 个油门百分点，A/D 每秒约 6 个百分点。试着把推力减到 60%，观察速度如何逐渐变化。</li>
+<li data-for="hard">松开俯仰键后，机头姿态会稳定在新的角度。收轮后先试着用 <kbd>↑</kbd> 把俯仰调到约 +1°，再根据高度趋势微调。低速时要及时增加推力。</li>
+<li>按 <kbd>V</kbd> 再连续按两次 <kbd>1</kbd> 进入驾驶舱。拖动环顾，滚轮缩放，按住 Shift 精调，双击回正。V 后选 0 回到 Follow，1 是塔台，2 是机鼻，3–4 是起落架，5–10 是左右舷窗。</li>
+<li>按 <kbd>N</kbd> 切换白天、雨天、晚霞和夜间。<kbd>Shift</kbd> + <kbd>N</kbd> 切换湿机坪。<kbd>H</kbd> 隐藏界面，再按一次恢复。</li>
+</ol>
+<figure><img src="notes/school-deck.jpg" loading="lazy" alt="在国航 747-8 左座观察地平仪和航向"><figcaption>左座主飞行显示器显示姿态，旁边的导航显示器给出航向和位置。</figcaption></figure>
+</div></section>
+<section><small>04 &nbsp; ARRIVAL</small><div>
+<h2>进近、拉平、接地</h2>
+<ol data-for="easy medium">
+<li>按 <kbd>L</kbd> 请求引导返场。<kbd>Shift</kbd> + <kbd>L</kbd> 选择 18 / 36。让操纵回中，观察飞机转入最后进近。</li>
+<li>看起落架放下，留意接近跑道时的高度报数。引导会处理减速和拉平。想再飞一次，在引导进近中按 <kbd>Space</kbd> 复飞。</li>
+<li>主轮接地后等前轮落下，等飞机减速，再使用地面按钮。</li>
+</ol>
+<ol data-for="hard">
+<li>先练最后一段。在选机页选 <b>Hard → Runway 09L → Start on final</b>，再选国航 747-8。进入时已放轮，约 340 ft、161 kt、40% 油门。按 G 会收轮。</li>
+<li>短按 <kbd>S</kbd>，先试约 30% 油门，用 A/D 微调。逐渐接近提示的 <b>152 kt</b>。看 On path、High 和 Low 用小幅俯仰修正下滑。低了就少下降一些，高了就稍压机头。</li>
+<li>这次练习可在约 60 ft 开始收油到零。接近 30 ft 时短按 <kbd>↓</kbd>，向 +2° 左右轻轻带起机头，让下降率减小。拉得太多会重新爬升。</li>
+<li>接地后确认油门归零，按住 <kbd>Space</kbd> 刹车，用 <kbd>←</kbd> 和 <kbd>→</kbd> 保持在跑道上，直到速度归零。</li>
+</ol>
+<aside data-for="hard">从自由飞行返回时，按 <kbd>L</kbd> 查看跑道、航向和参考速度，Shift + L 可选交叉跑道。自行转入进近，提前收油，检查起落架，未放轮时按 G。需要复飞就加推力、抬头并确认正爬升。Hard 不会自动截获下滑道。</aside>
+<figure><img src="notes/school-flare.jpg" loading="lazy" alt="09L 跑道入口上空手动拉平"><figcaption>手动进近时注意跑道位置和高度变化。速度参考值随游戏机型变化。</figcaption></figure>
+</div></section>
+<section><small>05 &nbsp; AT THE GATE</small><div>
+<h2>滑回机位，回看刚才的着陆</h2>
+<ol>
+<li>停稳后按 <kbd>T</kbd> 滑回机位。想手动接管就给方向输入。停好后按 <kbd>K</kbd> 关车，按 <kbd>J</kbd> 操作廊桥。</li>
+<li data-for="easy">手动滑行时，用 W 前进、S 刹车、Q 倒车，A/D 转向。</li>
+<li data-for="medium hard">手动滑行时，小幅加油门，用左右箭头转向，Space 刹车。油门归零后可按 Q 倒车。使用 T 或 R 前先收油到零。</li>
+<li>按 <kbd>B</kbd> 进入最近两分钟的回放。按 Space 暂停，左右箭头跳 5 秒，按住 Shift 改为 1 秒。上下箭头调播放速度，V 换镜头。B 或 Esc 回到实时飞行。</li>
+</ol>
+</div></section>
+<section><small>06 &nbsp; QUICK REFERENCE</small><div>
+<h2>更多操作</h2>
+<dl>
+<dt>I</dt><dd>打开帮助、重开教程。停稳后可在这里换模式。浏览器会记住你选的模式。</dd>
+<dt>M / Shift + V</dt><dd>打开载具列表，或在停稳时切换下一架飞机。</dd>
+<dt>C / Enter</dt><dd>切换飞机和汽车。靠近可进入的地点时，按 Enter 打开介绍。</dd>
+<dt>F</dt><dd>协和式和 Overture 在起飞或手飞阶段可切换加力。</dd>
+<dt>小地图</dt><dd>点开地图，选择跑道或机位重新开始。左上角站标带你回到首页。</dd>
+<dt>触屏</dt><dd>左摇杆向下拉起、向上压低，左右转向。右侧上下按钮增减推力，Gear 收放起落架。独立油门模式下用 Brake 刹车。点相机换视角或进入回放，双指缩放。</dd>
+<dt>垂直起降</dt><dd>垂直起降机保留独立操作。W/S 前后，A/D 平移，左右键转向，E/Q 升降，L 降落。</dd>
+</dl>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="/airport/#school">查看本次更新</a><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div></footer>
+<script>
+const descriptions={
+ easy:'Easy 保留原来的操作。选好起飞推力后，按提示拉杆，返场可以用 L 引导。',
+ medium:'Medium 把油门和俯仰分开。松开对应按键后，系统会逐渐辅助控制推力和姿态。',
+ hard:'Hard 使用独立油门和手动俯仰。起飞加速、抬轮、减速和拉平都由你负责。'
+}
+function select(mode){
+ if(!Object.hasOwn(descriptions,mode))mode='easy'
+ const name=mode[0].toUpperCase()+mode.slice(1)
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+ document.querySelectorAll('[data-for]').forEach(b=>b.hidden=!b.dataset.for.split(' ').includes(mode))
+ document.getElementById('desc').textContent=descriptions[mode]
+ document.querySelectorAll('a.fly').forEach(b=>{b.href='/?fly&lesson&flightMode='+mode;b.textContent='进入 '+name+' 练习 ↗'})
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode))
+select(new URLSearchParams(location.search).get('mode'))
+</script>
+</body></html>

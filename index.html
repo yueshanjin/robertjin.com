@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-Dp4m7LWG.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-vwyxT5cN.css">
+  <script type="module" crossorigin src="/assets/index-DfFqTzGc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-C-4O2Sdn.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -63,6 +63,7 @@
           <label class="course-select"><span>Circuit</span><select id="start-course" aria-label="Starting circuit"></select></label>
           <label id="race-pick"><input type="checkbox" id="race-choice"> Multiplayer</label>
         </div>
+        <div id="flight-options" hidden></div>
         <div id="power-picker" hidden>
           <span>Throttle</span>
           <button type="button" data-power="0">0%</button>
@@ -70,6 +71,7 @@
           <button type="button" data-power="0.7">70%</button>
           <button type="button" data-power="1">100%</button>
           <label hidden>Location <select id="start-location"></select></label>
+          <label id="practice-final" hidden><input type="checkbox"> Start on final</label>
         </div>
       </div>
       <div class="intro-loader">
@@ -78,7 +80,7 @@
       </div>
     </div>
     <div class="intro-foot">
-      <span class="desk">WASD or arrows to fly or drive &nbsp; · &nbsp; L to land &nbsp; · &nbsp; C to swap</span><span class="mob">Pull back to climb</span>
+      <span class="desk">Arrows to steer &nbsp; · &nbsp; I for controls &nbsp; · &nbsp; V for cameras</span><span class="mob">Pull back to climb</span>
       <svg class="route" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
         <path d="M3 35C94 35 192 10 230 27C282 51 282 2 255 10C210 23 320 51 394 17" />
         <circle cx="3" cy="35" r="2.5"/><circle cx="394" cy="17" r="3"/>
@@ -124,6 +126,7 @@
   </section>
   <div class="help" id="help" role="dialog" aria-label="Controls" hidden>
     <div class="sw-head"><p class="sw-title help-title">Controls</p><button class="sw-close" type="button" aria-label="Close">×</button></div>
+    <div id="flight-help" hidden></div>
     <dl></dl>
     <p class="help-foot">Press <kbd>I</kbd> again to hide · <a href="/airport/" target="_blank" rel="noopener">Airport updates</a></p>
   </div>
@@ -189,6 +192,16 @@
   </aside>
   <div id="race-lights" role="status" hidden><i></i><i></i><i></i><i></i><i></i></div>
   <!-- Landing guidance -->
+  <aside id="pilot-card" aria-label="Flight instruments" hidden>
+    <div class="pilot-head"><strong id="pilot-mode"></strong><span id="pilot-cue"></span></div>
+    <div class="pilot-values"><span>THR<b></b></span><span>KT<b></b></span><span>PITCH<b></b></span><span>FT AFE<b></b></span></div>
+    <div class="lever-rail"><i id="lever-fill"></i></div>
+    <section id="lesson" aria-label="Flight tutorial" hidden>
+      <div class="lesson-bar">Flight tutorial <span id="lesson-count"></span><button id="end-lesson" aria-label="End tutorial">×</button></div>
+      <div aria-live="polite"><h2 id="lesson-title"></h2><p id="lesson-task"></p></div>
+      <div class="lesson-actions"><button id="lesson-prev">← Back</button><button id="lesson-resume" hidden>Live</button><button id="lesson-next">Next →</button></div>
+    </section>
+  </aside>
   <div class="flight" id="flight" hidden>
     <span class="f-kicker">Final approach</span>
     <span class="f-glide"><i></i></span>
@@ -216,6 +229,7 @@
   <!-- Touch controls -->
   <div class="touch" hidden>
     <div class="stick" aria-label="Flight stick"><i></i></div>
+    <button id="manual-brake" type="button" hidden>Brake</button>
     <div class="throttle roll-controls" hidden>
       <button id="roll-power" type="button" aria-label="Cycle thrust">100%</button>
       <button id="roll-abort" type="button">Abort</button>

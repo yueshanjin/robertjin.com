@@ -1,0 +1,301 @@
+"""Bake mapped cities, including the additional grids in *-sites.json. See public/atlas/deltas/README.txt.
+python scripts/pack-deltas.py INPUT_DIR [CITY ...]
+Needs mapbox-vector-tile, NumPy, Pillow and Shapely. Each city input directory
+contains z14 X-Y.pbf files and a cropped WorldCover cover.png. The shared
+terrain directory holds Terrarium X-Y.png files at z12.
+"""
+from pathlib import Path
+from itertools import groupby
+from concurrent.futures import ProcessPoolExecutor
+import base64,gzip,json,math,random,struct,sys,zlib
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+from mapbox_vector_tile import decode
+from shapely.geometry import Polygon
+from shapely.strtree import STRtree
+
+CONFIG={
+ 'shanghai':(13717,6692,8,9,31.21,2360,-480),
+ 'hong-kong':(13385,7147,7,7,22.30,1130,2870),
+ 'guangzhou':(13344,7105,10,8,23.13,-1640,2470)}
+N=1024
+roads={'motorway':(20,8),'trunk':(18,8),'primary':(16,8),'secondary':(14,8),
+       'tertiary':(11,9),'minor':(8,9),'service':(5,10),'path':(3,11),
+       'rail':(4,12),'track':(3,11),'transit':(4,12)}
+def parts(f,kind):
+    g=f['geometry']
+    if g['type']==kind:yield g['coordinates']
+    if g['type']=='Multi'+kind:yield from g['coordinates']
+def line(arr):return [(round(x/4),round(y/4)) for x,y in arr]
+
+def bake(city):
+    sites=json.loads(Path('scripts',city+'-sites.json').read_text())
+    regional=city not in CONFIG
+    if regional:
+        west,north,cols,rows,lat,datum=sites['grid']
+    else:
+        west,north,cols,rows,lat,cx,cz=CONFIG[city]
+    pitch=40075016.686*math.cos(math.radians(lat))/16384
+    base=Path(sys.argv[1])
+    source=base/city
+    out=Path('public/atlas')/('cities' if regional else 'deltas')/city
+    out.mkdir(parents=True,exist_ok=True)
+    cover=Image.open(source/'cover.png')
+    mask=np.zeros((rows*128,cols*128),dtype=np.uint8)
+    def geo(a,b):
+        return ((a+180)/360*16384-west,8192*(1-math.asinh(math.tan(math.radians(b)))/math.pi)-north)
+    special=[(*geo(a,b),r/pitch) for a,b,r in sites['exclude']]
+    def tile(i,j):
+        seed=(west+i)*65536+north+j
+        rng=random.Random(seed)
+        raw=gzip.decompress((source/f'{west+i}-{north+j}.pbf').read_bytes())
+        layers=decode(raw,default_options={'y_coord_down':True})
+        def feats(k):return layers.get(k,{}).get('features',[])
+        def polygons(layer,dest,styles):
+            draw=ImageDraw.Draw(dest)
+            for f in feats(layer):
+                style=styles(f['properties'].get('class'))
+                if style is None:continue
+                for rings in parts(f,'Polygon'):
+                    for a,pts in enumerate(rings):
+                        if len(pts)>2:draw.polygon(line(pts),fill=style if not a else 0)
+        a=cover.width/cols;b=cover.height/rows
+        lc=np.asarray(cover.resize((N,N),Image.Resampling.NEAREST,box=(i*a,j*b,(i+1)*a,(j+1)*b)))
+        tex=Image.fromarray(np.select([lc==10,(lc==30)|(lc==40)|(lc==90)],[2,1],0).astype('uint8'))
+        polygons('park',tex,lambda k:1)
+        polygons('landuse',tex,lambda k:dict(pitch=3,playground=4,park=1,industrial=5,railway=5,recreation_ground=1,commercial=15,retail=16).get(k))
+        polygons('landcover',tex,lambda k:dict(wood=2,grass=1,rock=6,sand=7,wetland=2).get(k))
+        water=Image.new('L',(N,N))
+        polygons('water',water,lambda k:1)
+        river=ImageDraw.Draw(water)
+        for f in feats('waterway'):
+            if f['properties'].get('class') not in ('river','canal') or f['properties'].get('brunnel')=='tunnel':continue
+            for seg in parts(f,'LineString'):river.line(line(seg),fill=1,width=3)
+        draw=ImageDraw.Draw(tex)
+        highways=[]
+        axes=bytearray()
+        bearings={}
+        for f in feats('transportation'):
+            p=f['properties']
+            if p.get('class') not in roads or p.get('brunnel')=='tunnel':continue
+            width,color=roads[p['class']]
+            for seg in parts(f,'LineString'):
+                pts=line(seg)
+                if color<=10 and len(seg)>1:
+                    axes.extend(struct.pack('<HH',len(seg),width))
+                    for x,z in seg:axes.extend(struct.pack('<hh',round(x),round(z)))
+                highways.append((pts,max(1,round(width*N/pitch)),color))
+                if color>9:continue
+                for (x,y),(xx,yy) in zip(pts,pts[1:]):
+                    length=math.hypot(x-xx,y-yy)
+                    if length<6:continue
+                    angle=math.atan2(yy-y,xx-x)
+                    for m in range(0,int(length),37):
+                        key=(int((x+(xx-x)*m/length)//72),int((y+(yy-y)*m/length)//72))
+                        if length>bearings.get(key,(0,0))[0]:bearings[key]=(length,angle)
+        for phase in range(3):
+            for pts,w,c in highways:
+                if phase==2 and c!=8:continue
+                draw.line(pts,fill=(13,c,14)[phase],width=(w+3,w,1)[phase],joint='curve')
+        # Keep real water channels inside the island. Only feather the outer rim.
+        u=(np.arange(N,dtype=np.float32)+.5)/N+i
+        v=(np.arange(N,dtype=np.float32)[:,None]+.5)/N+j
+        edge=((abs((u-cols*.5)/(cols*.5-.16)))**6+(abs((v-rows*.5)/(rows*.5-.16)))**6)**(1/6)
+        edge+=.009*np.sin(11*u+5*v)+.008*np.cos(23*v-4*u)
+        dry=(np.asarray(water)==0)&(edge<1)
+        g=np.array(tex)
+        g[edge>.968]=1
+        g[~dry]=255
+        small=Image.fromarray(dry.astype('uint8')*255).resize((128,128),Image.Resampling.BOX)
+        mask[128*j:128*(j+1),128*i:128*(i+1)]=np.asarray(small)>108
+        blocked=Image.fromarray((~((lc==50)&np.isin(g,[0,15,16])&(edge<.953))).astype('uint8'))
+        pen=ImageDraw.Draw(blocked)
+        cuts=[(x-i,z-j,r) for x,z,r in special if i-.3<x<i+1.3 and j-.3<z<j+1.3]
+        for x,z,r in cuts:
+            pad=r*N+6
+            pen.ellipse((x*N-pad,z*N-pad,x*N+pad,z*N+pad),fill=1)
+        blocks=bytearray()
+        footprint=Image.new('L',(N,N))
+        walls=ImageDraw.Draw(footprint)
+        def emit(pts,lo,h,seed):
+            if lo<3.8:walls.polygon(line(pts),fill=1)
+            blocks.extend(struct.pack('<HHHH',len(pts),round(lo*10),round(h*10),seed%65521))
+            for x,y in pts:blocks.extend(struct.pack('<hh',round(x),round(y)))
+        mapped=0
+        base_parts=[]
+        supports=[]
+        hidden=[]
+        parents=[]
+        high_parts=[]
+        for f in feats('building'):
+            p=f['properties']
+            if p.get('hide_3d'):
+                for pts in parts(f,'Polygon'):
+                    if pts and len(pts[0])>3:
+                        g0=Polygon(pts[0])
+                        if not g0.is_empty:
+                            hidden.append(g0)
+                            parents.append(p.get('render_height',0))
+                continue
+            lo=max(0,p.get('render_min_height',0))
+            for pts in parts(f,'Polygon'):
+                if not pts or len(pts[0])<4:continue
+                geom=Polygon(pts[0])
+                if geom.is_empty or geom.area*(pitch/4096)**2<22:continue
+                x,z=geom.centroid.coords[0]
+                pen.polygon(line(pts[0]),fill=1)
+                if not(0<=x<4096 and 0<=z<4096):continue
+                if edge[int(z/4),int(x/4)]>.963 or not dry[int(z/4),int(x/4)]:continue
+                if any((x/4096-a)**2+(z/4096-b)**2<r*r for a,b,r in cuts):continue
+                poly=geom.simplify(1.42)
+                if poly.is_empty or poly.geom_type!='Polygon':continue
+                ring=list(poly.exterior.coords)[:-1]
+                if len(ring)<3:continue
+                seed=(f.get('id',1)+int(x)*17+int(z)*29)%65521
+                h=p.get('render_height',0)
+                if h<=4 and lo==0 and 90<geom.area*(pitch/4096)**2<8500:
+                    # Small terraces with missing levels only. Never lift
+                    # a low plaza, pier or the entire podium of a station.
+                    h=6.4+3.2*(seed%5)
+                if round(h*10)<=round(lo*10):continue
+                if lo>=8:
+                    high_parts.append((lo,h,seed,ring,poly))
+                else:
+                    emit(ring,lo,h,seed)
+                    mapped+=1
+                    base_parts.append(poly)
+                    supports.append(h)
+        if high_parts:
+            tree=STRtree(base_parts)
+            parentsIndex=STRtree(hidden)
+            upper=[]
+            # Some tiled parents have hide_3d set, but their only remaining
+            # piece is a rooftop at full height. Rebuild the missing shell
+            # only where its footprint actually belongs to this roof.
+            for lo,h,seed,ring,poly in sorted(high_parts,key=lambda x:x[0]):
+                outline=poly.buffer(2.3)
+                attached=any(supports[t]+1.5>=lo and outline.intersects(base_parts[t]) for t in tree.query(outline))
+                if not attached:
+                    attached=any(b+1.5>=lo and outline.intersects(a) for a,b in upper)
+                if not attached:
+                    bodies=[t for t in parentsIndex.query(outline) if parents[t]+1.5>=lo and poly.contains(hidden[t].centroid)]
+                    if not bodies:continue
+                    shell=min((hidden[t] for t in bodies),key=lambda g:abs(g.area-poly.area))
+                    shell=shell.simplify(1.42)
+                    if shell.geom_type!='Polygon' or shell.is_empty:continue
+                    if shell.area>poly.area*4 or shell.area<poly.area*.15:continue
+                    if any((shell.centroid.x/4096-a)**2+(shell.centroid.y/4096-b)**2<r*r for a,b,r in cuts):continue
+                    emit(list(shell.exterior.coords)[:-1],0,lo,seed)
+                    upper.append((shell,lo))
+                    mapped+=1
+                emit(ring,lo,h,seed)
+                upper.append((poly,h))
+                mapped+=1
+        # Satellite class 50 gives built areas, not surveyed footprints.
+        # Fill only the vacant interiors of those plots. Follow nearby street
+        # bearings and reject overlapping buildings, parks and carriageways.
+        extra=0
+        if city in ('beijing','chengdu','guangzhou','shanghai'):
+            mask2=np.array(blocked.filter(ImageFilter.MaxFilter(5)))
+            origins=[(x,z) for z in range(16,N-15,15) for x in range(16,N-15,15)]
+            rng.shuffle(origins)
+            for x,z in origins:
+                x+=rng.randint(-3,3);z+=rng.randint(-3,3)
+                if mask2[z,x]:continue
+                key=(x//72,z//72)
+                bearing=bearings.get(key)
+                if not bearing:continue
+                theta=bearing[1]
+                w=rng.randrange(5,12);d=rng.randrange(3,7)
+                rx,rz=math.cos(theta),math.sin(theta)
+                pts=[(x+a*rx-b*rz,z+a*rz+b*rx) for a,b in [(-w,-d),(w,-d),(w,d),(-w,d)]]
+                x0=math.floor(min(p[0] for p in pts));x1=math.ceil(max(p[0] for p in pts))
+                z0=math.floor(min(p[1] for p in pts));z1=math.ceil(max(p[1] for p in pts))
+                if x0<2 or z0<2 or x1>=N-2 or z1>=N-2 or mask2[z0:z1+1,x0:x1+1].any():continue
+                mask2[z0-2:z1+3,x0-2:x1+3]=1
+                h=3.13*(2+((x//96+3*(z//96)+i*17+j*13)%6)+rng.randrange(3))
+                emit([(a*4,b*4) for a,b in pts],0,h,rng.randrange(65521))
+                extra+=1
+        # A two-texel margin prevents trunks sprouting inside a facade.
+        near=np.asarray(footprint.filter(ImageFilter.MaxFilter(5)))!=0
+        g[near & (g==13)]=17
+        g[near & ((g==1)|(g==2))]=18
+        g[near & ((g==0)|(g==15)|(g==16))]=19
+        raw=struct.pack('<I',mapped+extra)+g.tobytes()+blocks+axes+struct.pack('<I',len(axes))
+        (out/f'{i}-{j}.bin').write_bytes(zlib.compress(raw,7))
+        return mapped,extra
+    counts=[tile(i,j) for i in range(cols) for j in range(rows)]
+    # 64 samples of terrain per z14 tile. Keep mountain profiles, reduce
+    # radar noise in flat districts and modestly smooth steep gradients.
+    grid=np.zeros((64*rows,64*cols))
+    cache={}
+    for i in range(cols):
+        for j in range(rows):
+            x,y=i+west,j+north
+            key=(x//4,y//4)
+            if key not in cache:
+                dem=np.asarray(Image.open(base/'terrain'/f'{x//4}-{y//4}.png'),dtype=float)
+                cache[key]=dem[:,:,0]*256+dem[:,:,1]+dem[:,:,2]/256-32768
+            u,v=x%4*64,y%4*64
+            grid[j*64:j*64+64,i*64:i*64+64]=cache[key][v:v+64,u:u+64]
+    if regional:
+        # Inland rivers share sea level in the simulation. Remove the
+        # basin elevation before quantisation, keeping the surrounding hills.
+        grid=np.maximum(0,grid-datum)
+    samples=64 if city=='hong-kong' else 32
+    if samples==32:grid=grid.reshape(rows*32,2,cols*32,2).mean((1,3))
+    if regional or city=='hong-kong':
+        # Return lower harbour districts to ground level without flattening
+        # Victoria Peak. Filter the building returns only inside urban blocks.
+        size=(cols*samples,rows*samples)
+        built=Image.fromarray(np.where(np.asarray(cover)==50,255,0).astype('uint8'))
+        weights=np.asarray(built.resize(size,Image.Resampling.BOX).filter(ImageFilter.GaussianBlur(1.5)))
+        weight=np.clip(weights.astype(float)/118,0,1)
+        low=Image.fromarray(np.clip(grid,0,255).astype('uint8'))
+        floor=np.asarray(low.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(1.7)),dtype=float)
+        if regional:
+            # Remove roof returns without cutting steps down steep streets.
+            smooth=np.asarray(low.filter(ImageFilter.GaussianBlur(1.2)),dtype=float)
+            urban=np.minimum(grid,2+floor*.62+smooth*.38)
+        else:
+            urban=np.minimum(grid,4+floor*.57+np.minimum(grid,75)*.15)
+        # Ridge-top terraces also register as built-up. Fade the canopy
+        # removal below the saddle to avoid drilling pits into the Peak.
+        keep=np.clip((grid-84)/94,0,1)
+        weight*=1-keep*keep*(3-2*keep)
+        grid=urban*weight+grid*(1-weight)
+    # Compand in metres so the shoreline retains sub-metre precision.
+    data=np.rint(np.clip(np.sqrt(np.maximum(grid,0))*9,0,255)).astype(np.uint8)
+    runs=','.join(str(len(list(k))) for v,k in groupby(mask.tobytes()))
+    cfg=dict(id=city,cols=cols,rows=rows,westTile=west,northTile=north,step=pitch*.1,samples=samples)
+    stats=dict(surveyed=sum(n for n,_ in counts),context=sum(n for _,n in counts),
+               dryKm2=round(mask.sum()*(pitch/128)**2/1e6,2),widthKm=round(cols*pitch/1e3,2),heightKm=round(rows*pitch/1e3,2))
+    if regional:
+        # The world atlas places these independent of their geographic
+        # grid. Relocating an island must never require rebaking its tiles.
+        target=Path('src/world/atlas')
+        target.mkdir(exist_ok=True)
+        meta=dict(config=cfg,runs=[int(n) for n in runs.split(',')],relief=base64.b64encode(data.tobytes()).decode('ascii'))
+        text=json.dumps(meta,separators=(',',':'))+'\n'
+        (target/(city+'.json')).write_text(text)
+        (out/'shore.json').write_text(text)
+    else:
+        cfg=dict(id=city,x=cx,z=cz,**{k:v for k,v in cfg.items() if k!='id'})
+        name=city.replace('-','')
+        text='// Generated by scripts/pack-deltas.py. © OpenStreetMap contributors, ODbL 1.0.\n'
+        text+='export default {config:'+json.dumps(cfg)+',runs:['+runs+'],relief:"'+base64.b64encode(data.tobytes()).decode('ascii')+'"}\n'
+        Path('src/world/'+name+'Shore.js').write_text(text)
+        (out/'shore.txt').write_text(text)
+    (out/'counts.json').write_text(json.dumps(stats,indent=2)+'\n')
+    (out/'sites.json').write_text(json.dumps(sites,indent=2)+'\n')
+    print(city,stats,'bytes',sum(p.stat().st_size for p in out.glob('*.bin')),flush=True)
+
+if __name__=='__main__':
+    out=Path('public/atlas/deltas')
+    out.mkdir(exist_ok=True,parents=True)
+    targets=sys.argv[2:] or list(CONFIG)
+    for area in set('deltas' if c in CONFIG else 'cities' for c in targets):
+        out=Path('public/atlas')/area
+        out.mkdir(exist_ok=True,parents=True)
+        (out/'pack.py.txt').write_bytes(Path(__file__).read_bytes())
+    with ProcessPoolExecutor(max_workers=3) as pool:list(pool.map(bake,targets))

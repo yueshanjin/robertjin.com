@@ -1,0 +1,22 @@
+import rasterio,math,json
+from pathlib import Path
+import numpy as np
+from rasterio.windows import from_bounds
+from PIL import Image
+base=Path(__file__).parent
+for c,(a,b,d,e) in json.loads((base/'regions.json').read_text()).items():
+ tag={'chicago': 'N39W090', 'pittsburgh': 'N39W081', 'beijing': 'N39E114', 'chengdu': 'N30E102', 'seoul': 'N36E126', 'tokyo': 'N33E138', 'san-francisco': 'N36W123', 'los-angeles': 'N33W120', 'san-juan': 'N18W069'}[c]
+ file=base/'data'/c/'cover.png'
+ file.parent.mkdir(parents=True,exist_ok=True)
+ if file.exists():continue
+ url=f'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tag}_Map.tif'
+ lon=lambda x:x/16384*360-180
+ lat=lambda y:math.degrees(math.atan(math.sinh(math.pi*(1-y/8192))))
+ try:
+  with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MAX_RETRY='3',GDAL_HTTP_TIMEOUT='20'):
+   with rasterio.open(url) as src:
+    print(c,src.width,src.bounds,flush=True)
+    piece=src.read(1,window=from_bounds(lon(a),lat(e+1),lon(b+1),lat(d),src.transform))
+    Image.fromarray(piece).save(file)
+    print(c,piece.shape,np.unique(piece,return_counts=True),flush=True)
+ except Exception as err:raise RuntimeError(c) from err

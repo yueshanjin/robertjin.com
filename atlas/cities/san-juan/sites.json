@@ -1,0 +1,17 @@
+{
+  "grid": [5181,7335,6,5,18.46,0],
+  "exclude": [
+    [-66.12422484,18.47084233,111],
+    [-66.11758523,18.46523831,41]
+  ],
+  "views": {
+    "isleta": [-66.1152,18.465,-2.06,84,176,2.5],
+    "sentry": [-66.1241,18.4708,-2.11,8.74,27.3,3.02],
+    "lantern": [-66.123614,18.471053,-0.702,5.3,8.8,4.53],
+    "san-francisco-street": [-66.1175,18.465256,-1.361,2.106,2.96,2.21],
+    "old-port": [-66.1136,18.4616,0.18,28,79,2.15],
+    "lagoon": [-66.081,18.456,2.87,39,98,4],
+    "atlantic": [-66.116,18.4693,-2.96,25,83,3.55]
+  },
+  "names": ["Isleta de San Juan","San Felipe del Morro","El Morro lighthouse","Calle de San Francisco","Bahía de San Juan","Laguna del Condado","Atlantic ramparts"]
+}

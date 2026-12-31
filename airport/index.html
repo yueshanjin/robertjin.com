@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>群岛飞行图 · RJ Airport 更新日志</title>
-<meta name="description" content="可飞行面积扩大到原来的 10 倍。七组外岛、分层世界地图、机场起点与进近能见度更新。">
+<title>起飞改平与航线选择 · RJ Airport 更新日志</title>
+<meta name="description" content="普通离场沿当前航向逐渐改平。世界地图可选沿航线飞行或直接传送到目的地上空。">
 <style>
 :root{color-scheme:dark;--paper:#f6f1e8;--ink:#0d1924;--muted:#b0bfc8;--gold:#efbf71}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
@@ -36,20 +36,33 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 </style>
 <header><strong>RJ &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
 <main>
-<section id="archipelago" class="lead">
+<section id="route-choice" class="lead">
+<small class="date">2026.12.31 &nbsp; / &nbsp; 第二十七批 &nbsp; · &nbsp; DEPARTURE &amp; NAVIGATION</small>
+<h1>直飞离场，自选航线</h1>
+<p>从 09L 抬轮，看到高度持续增加后松开俯仰键，按 <kbd>G</kbd> 收轮。Easy 和 Medium 会沿起飞航向继续爬升，接近跑道上方约 <b>500 英尺</b> 时逐渐放平机头。短按方向键可以修正航向，松开后沿新航向飞行。Hard 的俯仰、油门和转向仍由你掌握。</p>
+<nav><a href="/?fly">开始飞行 ↗</a><a href="tutorial.html">飞行教程</a><a href="#archipelago">上一批 · 群岛飞行图</a></nav>
+<div class="duo">
+<figure><a href="notes/rj27-destination.png"><img width="1440" height="900" src="notes/rj27-destination.png" alt="在世界地图选择东京，查看方位、距离和两种前往方式"></a><figcaption>从 09L 看东京，方位 048°，直线距离 71.4 海里。点 Explore viewpoints 可先看城市观景点。</figcaption></figure>
+<figure><a href="notes/rj27-arrival.png"><img width="1440" height="900" src="notes/rj27-arrival.png" alt="国航 747-8 在 Hard 模式下传送至东京上空"></a><figcaption>传送到东京上空后，仍是原来的国航 747-8，起落架已收好，操纵权在你手里。</figcaption></figure>
+</div>
+<p style="margin-top:24px">点开小地图切到 <b>World</b>，选一个地名，或在空白处单击放置航点。也可以从 <b>Places</b> 选择目的地。选择时飞行暂停，按 <kbd>Esc</kbd> 或点 × 取消。</p>
+<p><b>Fly this route</b> 从当前位置飞过去。Easy 和 Medium 可以沿航线引导，给方向、俯仰或油门输入即可接管。Hard 只显示路线、目标方位和剩余距离。点距离旁的 × 可以取消航线。</p>
+<p><b>Teleport</b> 直接到目的地上空。系统先检查地形、楼顶和前方的飞行空间。若数据加载失败或高度不足，飞机留在原处。机场的跑道和机位仍在 <b>Airport</b> 中直接选择。</p>
+</section>
+<section id="archipelago">
 <small class="date">2026.12.31 &nbsp; / &nbsp; 第二十六批 &nbsp; · &nbsp; THE OUTER ISLANDS</small>
-<h1>群岛飞行图</h1>
+<h2>群岛飞行图</h2>
 <p>从 RJ 机场往西飞，穿过外海，看看能否在海岬上找到那座红白灯塔。往南飞，海岸线后面是一道道赭色台地。七组外岛把可飞行范围扩到了原来的 <b>10 倍面积</b>。按模拟器里的比例，从地图一端到另一端约 291 公里，原有 13 座城市、机场和飞机都保持原来的比例。</p>
 <nav><a href="/?fly">开始飞行 ↗</a><a href="tutorial.html">飞行教程</a><a href="#flight-systems">上一批 · 从滑行到接地</a></nav>
 <div class="duo">
-<figure><a href="notes/rj26-world.png"><img width="716" height="802" src="notes/rj26-world.png" alt="七组外岛环绕中央群岛的世界图"></a><figcaption>World　·　点 Inner islands 展开内圈，再点 City islands 看城市，或点 Race coast 查看赛道。三角标记代表地区，金色飞机是你当前的位置。</figcaption></figure>
+<figure><a href="notes/rj26-world.png"><img width="716" height="802" src="notes/rj26-world.png" alt="七组外岛环绕中央群岛的世界图"></a><figcaption>World　·　点 Inner islands 展开内圈，用放大镜查找城市，或点 Race coast 查看赛道。三角标记代表地区，金色飞机是你当前的位置。</figcaption></figure>
 <figure><a href="notes/rj26-airport.png"><img width="716" height="802" src="notes/rj26-airport.png" alt="RJ 机场四座航站楼、跑道方向与可选机位"></a><figcaption>Airport　·　点蓝色跑道号可直接对正起飞。点 T1、T2、T3 或 T5 放大停机坪，再选金色机位冷启动。用 Find 可直接查找 20 个跑道端和 34 个机位。</figcaption></figure>
 </div>
 <div class="duo">
 <figure><a href="notes/rj26-lamplight.jpg"><img loading="lazy" width="1920" height="1080" src="notes/rj26-lamplight.jpg" alt="国航 747-8 掠过红白相间的灯塔"></a><figcaption>Lamplight Point　·　沿西部海岸绕过灯塔，向南寻找 Sea Glass Atoll 的潟湖。</figcaption></figure>
 <figure><a href="notes/rj26-saffron.jpg"><img loading="lazy" width="1920" height="1080" src="notes/rj26-saffron.jpg" alt="国航 747-8 飞越暖色峡谷和台地"></a><figcaption>Saffron Tablelands　·　沿谷地转向东侧的 Ashfall Caldera，再往北飞向 Looking Glass Bay、Petrel Sound 和 Whitecap Divide。飞过全部七个地区标记可解锁 Offshore explorer。</figcaption></figure>
 </div>
-<p style="margin-top:24px">点开小地图，拖动平移，滚轮或双指缩放。用四角图标回到全图，准星回到自己的飞机。鼠标指向地区时，下方显示方位和直线距离。Easy 和 Medium 可选目的地引导飞行，Hard 保留手动操控，点外岛标记先看航拍、方位和距离，点 Show on map 回到当地地图。</p>
+<p style="margin-top:24px">点开小地图，拖动平移，滚轮或双指缩放。用四角图标回到全图，准星回到自己的飞机。鼠标指向地区时，下方显示方位和直线距离。点外岛标记，再选 Location details 可以看航拍和距离，点 Show on map 回到当地地图。</p>
 <p>进近时，近处的跑道入口、中线和灯带更清晰，雨天和远景仍有雾。选机和飞行中的 Vehicles 都把 Sci-fi 放到了最后。独立飞行站的新图标把白色飞机和金色数字 1 合在一起。</p>
 </section>
 <section id="flight-systems">

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="World GP by Robert Jin. Drive a time trial, line up on a 20-car grid or race with friends across 14 courses.">
+  <title>World GP · Robert Jin</title>
+  <link rel="canonical" href="https://worldgp.robertjin.com/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="World GP">
+  <meta property="og:description" content="From Spa to the streets of Monaco. Pick a car and take the grid.">
+  <meta property="og:image" content="https://robertjin.com/worldgp/art/gp.webp">
+  <link rel="preload" href="art/gp.webp" as="image">
+  <link rel="stylesheet" href="grid.css">
+  <script type="module" src="grid.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="race" viewBox="0 0 24 24"><path d="M3 21 7 3h15l-3 13H4"/><path stroke="none" fill="currentColor" d="M7 3h5l-1 4.4H6Zm4 4.4h5l-1 4.3h-5Zm6-4.4h5l-1 4.4h-5ZM5 11.7h5l-1 4.3H4Zm10 0h5L19 16h-5Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.4"/><path d="M9 2h6M12 2v3m6 2 2-2m-8 5v4l3 2"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.8"/><path d="M2 20q0-5.5 7-5.5t7 5.5M16 4.5a3.6 3.6 0 0 1 0 7M18 15q4 .7 4 5"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15H5a4 4 0 1 1 1-7 6 6 0 0 1 12 1 3.2 3.2 0 1 1 0 6h-3M11 13l-2 4m-3 1-1.5 3M14 18l-2 4m7-4-1.4 3"/></symbol>
+    <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 16h20M6 16a6 6 0 0 1 12 0M1 11l2 1M5 6l2 2m5-5v3m7 0-2 2m4 4 2-1M5 20h14"/></symbol>
+    <symbol id="night" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 10.5 11ZM17 3v6m-3-3h6"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2M9.6 9h.2m4.4 0h.2M19 9h.2M5 12h.2m4.4 0h.2m4.4 0h.2m4.4 0h.2M8 15.5h8"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="start" viewBox="0 0 30 24"><path stroke-width="3" d="m2 4 8 8-8 8m9-16 8 8-8 8m9-16 8 8-8 8"/></symbol>
+  </svg>
+  <main id="hub">
+    <div id="panorama" aria-hidden="true"><img src="art/gp.webp" fetchpriority="high" alt=""></div>
+    <header>
+      <img class="word" src="wordmark.svg" alt="World GP">
+      <nav aria-label="Race mode">
+        <button data-mode="gp" aria-pressed="true"><svg><use href="#race"/></svg>Grand Prix</button>
+        <button data-mode="trial"><svg><use href="#clock"/></svg>Time Trial</button>
+        <button data-mode="multi"><svg><use href="#people"/></svg>Multiplayer</button>
+      </nav>
+      <div class="tools">
+        <button data-page="controls" aria-label="Controls" title="Controls"><svg><use href="#keys"/></svg></button>
+        <button id="fullscreen" aria-label="Toggle full screen" title="Full screen"><svg><use href="#full"/></svg></button>
+        <a href="https://robertjin.com/" title="Return to Robert Jin" aria-label="Robert Jin homepage">Robert Jin<svg><use href="#exit"/></svg></a>
+      </div>
+    </header>
+    <section id="event" aria-live="polite">
+      <div id="local"><span class="stripes"></span><span id="kind">Single player</span></div>
+      <h1 id="headline">Grand Prix</h1>
+      <p id="summary">Preparing the grid…</p>
+      <div class="actions">
+        <button id="launch" class="launch" disabled><span>Start race</span><svg><use href="#start"/></svg></button>
+        <button id="configure" data-page="setup"><svg><use href="#tune"/></svg>Race setup</button>
+      </div>
+      <div id="training" hidden>
+        <button id="learn"><svg><use href="#arrow"/></svg>Driving tutorial</button>
+        <button id="skipIntro">Skip</button>
+      </div>
+    </section>
+    <section id="paddock" aria-label="Race selection">
+      <button id="vehicle" data-page="garage">
+        <span class="caption">Garage <svg><use href="#arrow"/></svg></span>
+        <span class="name" id="car"></span>
+        <span class="note" id="model"></span><img id="carPic" alt="">
+      </button>
+      <button id="venue" data-page="circuits">
+        <span class="caption">Circuit <svg><use href="#arrow"/></svg></span>
+        <span class="name" id="track"></span><span class="note" id="distance"></span><span id="map"></span>
+      </button>
+      <div id="conditions"><span class="caption" id="weatherTitle">Conditions</span><div id="weather" role="group" aria-label="Conditions"></div></div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="heading">
+    <section class="panel">
+      <div class="bar"><button id="previous" aria-label="Back"><svg><use href="#back"/></svg></button><h2 id="heading"></h2>
+      <button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+      <div id="detail"></div>
+    </section>
+  </dialog>
+  <div id="loading" role="status" hidden>
+    <img class="word" src="wordmark.svg" alt="World GP">
+    <h2 id="loadingLabel"></h2><div class="meter"></div><p id="loadingText"></p>
+    <button id="cancel">Back to menu</button>
+  </div>
+  <noscript>Enable JavaScript to race. <a href="https://robertjin.com/">Robert Jin</a></noscript>
+</body>
+</html>

@@ -1,0 +1,383 @@
+import {initialState, gameLink, conditions, formats, options, circuitType} from './session.js'
+
+const $=id=>document.getElementById(id)
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
+const hub=$('hub'),editor=$('editor'),detail=$('detail')
+const production=location.hostname==='worldgp.robertjin.com'||location.hostname.endsWith('.github.io')
+const game=production?'https://robertjin.com':location.origin
+const pref='worldgp.v1'
+const lessonKey='worldgp.driving.v1'
+let learnt=!!stored(lessonKey),teaching=false
+function dismissTutorial(){
+  learnt=true
+  $('training').hidden=true
+  try{localStorage.setItem(lessonKey,'seen')}catch{}
+}
+function stored(key){
+  try{return localStorage.getItem(key)}catch{return null}
+}
+async function load(url){
+  const r=await fetch(url)
+  if(!r.ok)throw Error('Missing '+url)
+  return r.json()
+}
+function button(text,action,label){
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=text
+  b.onclick=action
+  if(label)b.setAttribute('aria-label',label)
+  return b
+}
+const selected=(b,isSelected)=>b.setAttribute('aria-pressed',isSelected)
+const distinct=a=>Array.from(new Set(a))
+function route(venue){
+  const map=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  map.setAttribute('viewBox','0 0 200 130')
+  map.setAttribute('aria-hidden','true')
+  map.classList.add('path')
+  const line=document.createElementNS(map.namespaceURI,'path')
+  line.setAttribute('d',venue.path)
+  map.append(line)
+  const start=document.createElementNS(map.namespaceURI,'circle')
+  const [x,y]=venue.path.slice(1).split('L')[0].split(' ')
+  start.setAttribute('cx',x)
+  start.setAttribute('cy',y)
+  start.setAttribute('r','5.7')
+  map.append(start)
+  return map
+}
+
+let cars,tracks,chosen,state,track,mode,page,invitation,active,timeout
+let panelReturn=null
+const remember=()=>{
+  try{localStorage.setItem(pref,JSON.stringify(state))}catch{}
+  // Keep a bookmarked setup in sync when the driver changes its car or course.
+  const url=new URL(location.href)
+  for(const [field,value] of Object.entries(state)){
+    const key=field==='size'?'grid':field
+    if(url.searchParams.has(key))url.searchParams.set(key,value)
+  }
+  if(url.href!==location.href)history.replaceState(history.state,'',url)
+}
+function update(changes={}){
+  Object.assign(state,changes)
+  chosen=cars.find(c=>c.id===state.car)
+  track=tracks.find(c=>c.id===state.circuit)
+  if(chosen.key!=='f1'&&state.view==='onboard')state.view='cockpit'
+  if(mode!==state.mode){
+    mode=state.mode
+    const wrap=$('panorama')
+    if(!wrap.lastElementChild.src.endsWith('/'+mode+'.webp')){
+      const img=new Image()
+      img.alt=''
+      img.onload=()=>{
+        if(mode!==state.mode||!img.src.endsWith('/'+mode+'.webp'))return
+        wrap.replaceChildren(img)
+        img.classList.add('reveal')
+      }
+      img.src='art/'+mode+'.webp'
+    }
+  }
+  for(const b of document.querySelectorAll('[data-mode]'))selected(b,b.dataset.mode===mode)
+  const online=mode==='multi',solo=mode==='trial',stage=track.open
+  const field=online?'2–6 drivers':stage?'Timed stage':state.size+' cars'
+  $('training').hidden=online||learnt
+  $('kind').textContent=online?'Private room':solo?'Solo session':stage?'Point to point':'Single player'
+  $('headline').textContent=circuitType(state,track)
+  $('summary').textContent=[
+    online?invitation?'Invite · '+invitation:field:solo?stage?'One run':'Flying laps':field,
+    !online&&!solo&&!stage&&state.laps+(state.laps===1?' lap':' laps'),
+    online?'Host sets distance':!solo&&!stage?options.difficulty[state.difficulty]:options.view[state.view]
+  ].filter(Boolean).join('   /   ')
+  $('launch').firstElementChild.textContent=online?'Open lobby':solo?'Start session':stage?'Start stage':'Start race'
+  $('car').textContent=chosen.name
+  $('model').textContent=chosen.sub
+  $('carPic').src=chosen.photo
+  $('track').textContent=track.name
+  $('distance').textContent=track.country+'   /   '+track.km.toFixed(3)+' km'
+  $('map').replaceChildren(route(track))
+  for(const b of $('weather').children)selected(b,b.value===state.weather)
+  $('launch').disabled=false
+  remember()
+}
+
+function closeEditor(){
+  editor.close()
+  page=null
+  if(panelReturn?.isConnected)panelReturn.focus({preventScroll:true})
+}
+function header(text,prev){
+  $('heading').textContent=text
+  $('previous').hidden=!prev
+  $('previous').onclick=prev||null
+  detail.replaceChildren()
+  detail.className=page
+  detail.scrollTop=0
+}
+function back(){
+  if(!$('previous').hidden)$('previous').click()
+  else closeEditor()
+}
+function makeGrid(className){
+  const box=document.createElement('div')
+  box.className=className
+  detail.append(box)
+  return box
+}
+function focusCurrent(){
+  const b=detail.querySelector('[aria-pressed=true]')||detail.querySelector('button')
+  if(b){
+    b.focus({preventScroll:true})
+    b.scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+}
+function garage(make,line){
+  const hasLine=make&&cars.some(c=>c.make===make&&c.line)
+  header(line||make||'Garage',line?()=>garage(make):make?()=>garage():null)
+  const trail=makeGrid('trail')
+  const credits=document.createElement('a')
+  credits.textContent='Model credits '+String.fromCharCode(8599)
+  credits.href=game+'/credits.md'
+  credits.target='_blank'
+  credits.rel='noopener'
+  if(make)trail.append(button('All cars',()=>garage()))
+  if(line)trail.append(button(make,()=>garage(make)))
+  const info=document.createElement('span')
+  const stock=cars.filter(c=>(!make||c.make===make)&&(!line||c.line===line))
+  info.textContent=stock.length+(stock.length===1?' car':' cars')
+  const exhibit=button('Rail exhibit',async()=>{
+    const resume=()=>garage(make,line)
+    header('Transperth A-Series',resume)
+    const box=makeGrid('exhibit')
+    box.textContent='Loading gallery…'
+    try{
+      const {openRail}=await import('./rail/gallery.js')
+      if(box.isConnected&&editor.open){
+        box.replaceChildren()
+        openRail(box,resume)
+      }
+    }catch{box.textContent='Gallery unavailable. Go back to try again.'}
+  })
+  exhibit.id='railEntry'
+  trail.append(info,exhibit,credits)
+  const list=makeGrid('models')
+  const done=new Set()
+  for(const c of stock){
+    const dir=!make?c.make:!line&&hasLine&&c.line?c.line:null
+    if(dir&&done.has(dir))continue
+    if(dir)done.add(dir)
+    const subset=dir?stock.filter(x=>!make?x.make===dir:x.line===dir):[c]
+    const folder=subset.length>1
+    const hot=subset.includes(chosen)
+    const b=button('',()=>{
+      if(folder)return make?garage(make,c.line):garage(c.make)
+      update({car:c.id})
+      closeEditor()
+    })
+    if(folder)b.dataset.folder=dir
+    else b.dataset.car=c.id
+    selected(b,hot)
+    const img=new Image()
+    img.alt=''
+    img.loading=hot?'eager':'lazy'
+    img.src=(hot?chosen:c).photo
+    const title=document.createElement('b'),sub=document.createElement('span')
+    title.textContent=folder?dir:!make?c.make:c.name
+    sub.textContent=folder?subset.length+' cars':!make?c.name:c.sub
+    b.append(img,title,sub)
+    if(folder)b.insertAdjacentHTML('beforeend',icon('arrow'))
+    list.append(b)
+  }
+  focusCurrent()
+}
+function circuits(){
+  header('Circuits')
+  const grid=makeGrid('routes')
+  for(const v of tracks){
+    const b=button('',()=>{update({circuit:v.id});closeEditor()})
+    b.dataset.course=v.id
+    selected(b,v===track)
+    const img=new Image()
+    img.src='circuits/'+v.id+'.webp'
+    img.loading=v===track?'eager':'lazy'
+    img.alt=''
+    const label=document.createElement('span'),title=document.createElement('b')
+    title.textContent=v.name
+    label.textContent=v.country+'   /   '+v.km.toFixed(3)+' km'+(v.open?'   /   Stage':'')
+    b.append(img,title,label,route(v))
+    grid.append(b)
+  }
+  focusCurrent()
+}
+function setup(){
+  header('Race setup')
+  const content=makeGrid('fields')
+  for(const [key,title] of Object.entries({size:'Grid',laps:'Distance',difficulty:'Difficulty',assist:'Steering assist',view:'Camera',quality:'Graphics'})){
+    if((key==='size'||key==='laps')&&(mode!=='gp'||track.open))continue
+    const field=document.createElement('fieldset')
+    const legend=document.createElement('legend')
+    legend.textContent=title
+    field.append(legend)
+    for(const [id,name] of Object.entries(options[key])){
+      if(id==='onboard'&&chosen.key!=='f1')continue
+      const b=button(name,()=>{
+        update({[key]:typeof state[key]==='number'?Number(id):id})
+        for(const cell of field.querySelectorAll('button'))selected(cell,cell===b)
+      })
+      b.dataset[key]=id
+      selected(b,String(state[key])===id)
+      field.append(b)
+    }
+    content.append(field)
+  }
+  const done=button('Done',closeEditor)
+  done.className='done'
+  content.append(done)
+}
+function controls(){
+  header('Controls')
+  const content=makeGrid('keys')
+  const practice=button('Start driving tutorial',()=>{closeEditor();start(true)})
+  practice.className='practice'
+  const help=document.createElement('p')
+  help.textContent='Practice at Spa in daylight with steering assist. Your race setup stays saved.'
+  content.append(practice,help)
+  const items=matchMedia('(pointer:coarse)').matches
+    ?[['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Race','Set up a race']]
+    :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Multiplayer']]
+  for(const [binding,text] of items){
+    const k=document.createElement('kbd'),desc=document.createElement('span')
+    k.textContent=binding
+    desc.textContent=text
+    content.append(k,desc)
+  }
+  const home=document.createElement('p')
+  home.textContent='Select the top-left race badge to return to World GP.'
+  content.append(home)
+}
+function openEditor(key){
+  if(active||!state)return
+  page=key
+  panelReturn=document.activeElement
+  editor.showModal()
+  if(key==='garage')cars.some(c=>c!==chosen&&c.make===chosen.make)?garage(chosen.make,chosen.line):garage()
+  if(key==='circuits')circuits()
+  if(key==='setup')setup()
+  if(key==='controls')controls()
+}
+function finish(car){
+  clearTimeout(timeout)
+  active?.remove()
+  active=null
+  hub.inert=false
+  $('loading').hidden=true
+  if(teaching&&car)dismissTutorial()
+  if(!teaching&&cars.some(c=>c.id===car))update({car})
+  teaching=false
+  $('launch').focus({preventScroll:true})
+}
+function failed(){
+  clearTimeout(timeout)
+  $('loading').hidden=false
+  $('loading').classList.add('stalled')
+  $('loadingLabel').textContent='Session unavailable'
+  $('loadingText').textContent='Check your connection and WebGL support, then try again.'
+}
+function start(training=false){
+  if(!state||active||editor.open)return
+  teaching=training
+  const session=training?{...state,circuit:'spa',mode:'trial',difficulty:'easy',assist:'high',view:'chase',weather:'day'}:state
+  const venue=training?tracks.find(t=>t.id==='spa'):track
+  hub.inert=true
+  const curtain=$('loading')
+  curtain.classList.remove('stalled')
+  curtain.hidden=false
+  $('loadingLabel').textContent=training?'Driving tutorial':track.name
+  $('loadingText').textContent='Preparing '+chosen.name+'…'
+  const f=document.createElement('iframe')
+  f.title='World GP race'
+  f.allow='fullscreen; autoplay; clipboard-write; gamepad'
+  const launchURL=new URL(gameLink(session,venue,game,session.mode==='multi'?invitation:''))
+  if(training)launchURL.searchParams.set('tutorial','')
+  f.src=launchURL.href
+  active=f
+  document.body.append(f)
+  $('cancel').focus()
+  timeout=setTimeout(failed,110000)
+}
+window.addEventListener('message',e=>{
+  if(!active||e.origin!==game||e.source!==active.contentWindow)return
+  switch(e.data?.type){
+    case 'worldgp:ready':
+      clearTimeout(timeout)
+      $('loading').hidden=true
+      active.focus()
+      break
+    case 'worldgp:error':failed();break
+    case 'worldgp:home':finish(e.data.car);break
+  }
+})
+$('cancel').onclick=()=>finish()
+$('launch').onclick=()=>start()
+$('learn').onclick=()=>start(true)
+$('skipIntro').onclick=()=>{dismissTutorial();$('launch').focus()}
+$('dismiss').onclick=closeEditor
+editor.oncancel=e=>{e.preventDefault();back()}
+editor.onclick=e=>{if(e.target===editor)closeEditor()}
+for(const b of document.querySelectorAll('[data-page]'))b.onclick=()=>openEditor(b.dataset.page)
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+  if(state)update({mode:b.dataset.mode})
+}
+if(!document.fullscreenEnabled)$('fullscreen').hidden=true
+$('fullscreen').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen()
+}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||e.repeat||!state)return
+  if(active){
+    if(e.key==='Escape'&&!$('loading').hidden)finish()
+    return
+  }
+  if(editor.open){
+    const cell=document.activeElement,grid=cell?.closest('.routes,.models')
+    if(grid&&e.key.startsWith('Arrow')){
+      const n=getComputedStyle(grid).gridTemplateColumns.split(' ').length
+      const step={ArrowUp:-n,ArrowDown:n,ArrowLeft:-1,ArrowRight:1}[e.key]
+      e.preventDefault()
+      grid.children[Array.from(grid.children).indexOf(cell)+step]?.focus()
+    }
+    return
+  }
+  if(e.target===document.body&&e.key==='Enter'){e.preventDefault();start()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    const next=(formats.indexOf(mode)+(e.key==='ArrowRight'?1:-1)+formats.length)%formats.length
+    update({mode:formats[next]})
+    document.querySelector('[data-mode="'+mode+'"]').focus()
+  }
+  if(e.key.toLowerCase()==='m')openEditor('garage')
+  if(e.key.toLowerCase()==='g')openEditor('setup')
+})
+async function boot(){
+  const [fleet,venues]=await Promise.all([load('fleet.json'),load('circuits/venues.json')])
+  cars=fleet
+  tracks=venues
+  const data=initialState(location.href,stored(pref),stored('rj-car-edition'),cars,tracks)
+  state=data.state
+  invitation=data.invitation
+  for(const [id,[name,symbol]] of Object.entries(conditions)){
+    const b=button('',()=>update({weather:id}),name)
+    b.innerHTML=icon(symbol)+'<span>'+name+'</span>'
+    b.value=id
+    $('weather').append(b)
+  }
+  update()
+}
+boot().catch(e=>{
+  console.error(e)
+  $('summary').textContent='The grid could not load. Reload to retry.'
+  $('launch').disabled=false
+  $('launch').firstElementChild.textContent='Reload'
+  $('launch').onclick=()=>location.reload()
+})

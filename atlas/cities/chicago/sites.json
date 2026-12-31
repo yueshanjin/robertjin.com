@@ -21,7 +21,10 @@
     "dusable": [-87.624383,41.888844,1.656,1.13,10.42,1.67],
     "grant-park": [-87.62292,41.87597,0.43,51,98,8.1],
     "streeterville": [-87.62310,41.89882,1.45,57,93,13],
-    "lake-michigan": [-87.60923,41.89172,1.82,37,93,13.2]
+    "lake-michigan": [-87.60923,41.89172,1.82,37,93,13.2],
+    "wacker-arcade": [-87.62875814,41.88718965,-1.971873,0.405,3.475838,0.503],
+    "river-theater": [-87.63182311,41.88725253,-2.329306,1.112,5.786225,0.68],
+    "cove": [-87.63051986,41.88725254,1.6502895,0.42,5.91869,0.46]
   },
-  "names": ["Michigan Skyline","Willis Tower","Marina Towers","State Street","DuSable Bridge","Grant Park","Streeterville","Lake Michigan"]
+  "names": ["Michigan Skyline","Willis Tower","Marina Towers","State Street","DuSable Bridge","Grant Park","Streeterville","Lake Michigan","Wacker Arcade","River Theater","The Cove"]
 }

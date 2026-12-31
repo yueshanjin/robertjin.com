@@ -25,7 +25,7 @@ section{padding-block:34px 39px;border-top:1px solid var(--line);display:grid;gr
 small{color:#936111}h2{font-size:26px;margin:0 0 14px;line-height:1.4;letter-spacing:-.03em}
 ol{padding-left:22px;margin:0}li{padding-left:6px;margin:0 0 10px}li::marker{font-weight:700;color:#936111}
 kbd{font:700 14px/1.4 ui-monospace,monospace;background:white;border:1px solid #c7d0d8;border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
-figure{margin:24px 0 0}figcaption{font-size:14px;color:var(--dim);margin-top:7px}
+figure{margin:24px 0 0}figure a{display:block}figure img[width]{aspect-ratio:auto;height:auto}figcaption{font-size:14px;color:var(--dim);margin-top:7px}
 .quick{padding:15px 20px;background:#f6ebd5;color:var(--ink);border-radius:0 12px 12px 0}.quick a{font-weight:700}aside{font-size:15px;color:#364d62;border-left:3px solid #ddac5d;padding-left:15px;margin-top:21px}
 dl{margin:0;display:grid;grid-template-columns:minmax(115px,auto) 1fr;gap:14px 24px}
 dt{margin-top:5px;font-size:14px;letter-spacing:.01em}dd{margin:0}
@@ -56,8 +56,8 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <h2>选一架飞机，认清四个读数</h2>
 <ol>
 <li>要练完整流程，先选 Easy、Medium 或 Hard，点对应的练习入口，保持 <b>Flight tutorial</b> 勾选。先选位置，再选 <b>747-8 → Air China</b>，选好涂装就会进入场景。第一次建议从 <b>Runway 09L</b> 开始。</li>
-<li>左上角的 <b>THR</b> 是油门百分比，<b>KT</b> 是游戏中的速度（节），<b>PITCH</b> 是机头俯仰角，<b>FT AFE</b> 是相对机场标高的高度（英尺）。</li>
-<li>点喇叭打开声音。教程会跟着操作前进。用 Back 和 Next 翻页，点 Live 回到当前步骤。关闭后按 <kbd>I</kbd>，选 Start tutorial 重新打开。</li>
+<li>看左上角的面板。<b>Thrust</b> 显示油门百分比，<b>Speed · kt</b> 是地速（节），<b>Pitch</b> 是俯仰角，<b>Ft AFE</b> 是高于机场道面的高度（英尺）。</li>
+<li>点右上角的喇叭打开声音，听机组报数。教程会跟着操作前进。用 Back 和 Next 翻页，点 Live 回到当前步骤。关闭后按 <kbd>I</kbd>，选 Start tutorial 重新打开。</li>
 </ol>
 <aside>想从廊桥开始，可以改选 Stand。Easy 的位置菜单在选择 0% 后出现。停稳时按 <kbd>J</kbd> 接上或撤回可用的廊桥，按 <kbd>K</kbd> 启动发动机，等启动完成再按 <kbd>R</kbd> 推出并滑向跑道。途中先别打方向，等飞机对正。<kbd>Shift</kbd> + <kbd>R</kbd> 可从机位滑向交叉跑道。</aside>
 </div></section>
@@ -65,13 +65,15 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <h2>沿中线加速，看到 Rotate 再抬头</h2>
 <ol>
 <li data-for="easy">在跑道上按 <kbd>3</kbd> 选 100% 推力，按 <kbd>Enter</kbd> 开始滑跑。<kbd>1</kbd> 是 20%，<kbd>2</kbd> 是 70%。</li>
-<li data-for="medium">按 <kbd>Enter</kbd> 启动辅助起飞。观察 THR 逐渐升高。试着按住 <kbd>W</kbd> 或 <kbd>S</kbd> 接管油门，松开片刻后辅助会重新参与调节。</li>
-<li data-for="hard">按 <kbd>Enter</kbd> 进入起飞准备，速度应保持为零。按住 <kbd>W</kbd> 推到 100%，松手确认 THR 不变。已对正时也可直接按 W 开始滑跑。<kbd>S</kbd> 收油，<kbd>A</kbd> 微减，<kbd>D</kbd> 微增。</li>
+<li data-for="medium hard">试一次襟翼操作。停稳后按两次 <kbd>]</kbd>，看国航 747-8 的 <b>Flaps</b> 从 UP 经 1 选到 5。下方细线指示实际行程，到位后会听到 “Flaps five”。按 <kbd>[</kbd> 收一档。触屏用面板上的 − 和 +。</li>
+<li data-for="medium">按 <kbd>Enter</kbd> 启动辅助起飞。观察油门读数逐渐升高。试着按住 <kbd>W</kbd> 或 <kbd>S</kbd> 接管油门，松开片刻后辅助会重新参与调节。</li>
+<li data-for="hard">按 <kbd>Enter</kbd> 进入起飞准备，速度应保持为零。按住 <kbd>W</kbd> 推到 100%，松手确认油门读数不变。已对正时也可直接按 W 开始滑跑。<kbd>S</kbd> 收油，<kbd>A</kbd> 微减，<kbd>D</kbd> 微增。</li>
 <li>看速度逐渐接近本机型的抬轮速度。747-8 的提示值是 <b>164 kt</b>。需要取消起飞时，在抬头前按 <kbd>X</kbd> 中止。</li>
 <li data-for="easy">出现 Rotate 时按住 <kbd>↓</kbd> 或 <kbd>S</kbd>，等飞机离地并开始上升。错过提示太久会自动中止起飞。</li>
 <li data-for="medium">到提示速度后，轻按 <kbd>↓</kbd> 抬头。也可以让辅助完成抬轮和初始爬升。<kbd>↑</kbd> 用来压低机头。</li>
 <li data-for="hard">到提示速度后按住 <kbd>↓</kbd>，接近 +7° 时松开。只加油门会继续在地面滑跑。观察高度持续增加后再收轮。</li>
 <li>按 <kbd>G</kbd> 收起起落架。确认高度仍在上升。留足高度再转弯。</li>
+<li data-for="medium hard">随着速度增加，按 <kbd>[</kbd> 逐档收回襟翼，直到显示 UP。速度过高时，游戏会阻止继续放出，必要时自动收回部分襟翼。听到 “Check flap speed” 时，检查速度和当前档位。</li>
 </ol>
 <figure><img src="notes/school-climb.jpg" loading="lazy" alt="从 Follow 视角观察离地后的仪表与引导"><figcaption>跟随视角下同时观察速度、俯仰和机场相对高度。</figcaption></figure>
 </div></section>
@@ -83,32 +85,42 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <li data-for="medium hard">用方向键单独调姿态。按住 W/S 每秒改变约 24 个油门百分点，A/D 每秒约 6 个百分点。试着把推力减到 60%，观察速度如何逐渐变化。</li>
 <li data-for="hard">松开俯仰键后，机头姿态会稳定在新的角度。收轮后先试着用 <kbd>↑</kbd> 把俯仰调到约 +1°，再根据高度趋势微调。低速时要及时增加推力。</li>
 <li>按 <kbd>V</kbd> 再连续按两次 <kbd>1</kbd> 进入驾驶舱。拖动环顾，滚轮缩放，按住 Shift 精调，双击回正。V 后选 0 回到 Follow，1 是塔台，2 是机鼻，3–4 是起落架，5–10 是左右舷窗。</li>
+<li data-for="medium hard">在有足够高度、油门适中时试试扰流板。看 <b>Spoilers</b>，从 DOWN 开始按 <kbd>/</kbd> 进入 ARM（预位），再按一次到 FLIGHT（空中部分展开）。观察速度和下降率，再按一次收回到 DOWN。触屏直接点 Spoilers。</li>
 <li>按 <kbd>N</kbd> 切换白天、雨天、晚霞和夜间。<kbd>Shift</kbd> + <kbd>N</kbd> 切换湿机坪。<kbd>H</kbd> 隐藏界面，再按一次恢复。</li>
 </ol>
-<figure><img src="notes/school-deck.jpg" loading="lazy" alt="在国航 747-8 左座观察地平仪和航向"><figcaption>左座主飞行显示器显示姿态，旁边的导航显示器给出航向和位置。</figcaption></figure>
+<aside>在地面试一次读图。进入 747-8 左座，点击主飞行显示器右侧的导航屏（ND）拉近视角。再点屏幕，滑行时的量程会按 0.5、0.25、1 海里循环。双击视窗外景回正。点侧面的电子飞行包（EFB）放大，点顶部 FIELD 看全场、TAXI 看滑行道、STAND 看机位。ND 随航向旋转，EFB 始终上北下南。</aside>
+<figure><a href="notes/rj25-map.jpg"><img src="notes/rj25-map.jpg" width="1440" height="850" loading="lazy" alt="747-8 导航屏上，黄色飞机正沿洋红色路线滑行"></a><figcaption>右上角显示到目的地的剩余路程。下方 L 表示左转，R 表示右转，X 表示穿越跑道，后面标出距离。点图查看细节。</figcaption></figure>
 </div></section>
 <section><small>04 &nbsp; ARRIVAL</small><div>
 <h2>进近、拉平、接地</h2>
 <ol data-for="easy medium">
 <li>按 <kbd>L</kbd> 请求引导返场。<kbd>Shift</kbd> + <kbd>L</kbd> 选择 18 / 36。让操纵回中，观察飞机转入最后进近。</li>
+<li data-for="medium">引导进近会预位扰流板，并在放轮、速度合适后选择襟翼档位。手动操作过的系统由你继续控制。减速后按 <kbd>]</kbd> 逐档放襟翼。如果扰流板显示 DOWN，按一次 <kbd>/</kbd> 预位，确认显示 ARM。</li>
 <li>看起落架放下，留意接近跑道时的高度报数。引导会处理减速和拉平。想再飞一次，在引导进近中按 <kbd>Space</kbd> 复飞。</li>
-<li>主轮接地后等前轮落下，等飞机减速，再使用地面按钮。</li>
+<li data-for="medium">引导落地会自动刹车。接地后确认油门归零，可以手动开启反推。</li>
+<li data-for="easy">主轮接地后等前轮落下，等飞机减速，再使用地面按钮。</li>
 </ol>
 <ol data-for="hard">
 <li>先练最后一段。在选机页选 <b>Hard → Runway 09L → Start on final</b>，再选国航 747-8。进入时已放轮，约 340 ft、161 kt、40% 油门。按 G 会收轮。</li>
-<li>短按 <kbd>S</kbd>，先试约 30% 油门，用 A/D 微调。逐渐接近提示的 <b>152 kt</b>。看 On path、High 和 Low 用小幅俯仰修正下滑。低了就少下降一些，高了就稍压机头。</li>
+<li>看扰流板是否显示 ARM。若显示 DOWN，按一次 <kbd>/</kbd> 预位。想练习襟翼时，先减速，再按 <kbd>]</kbd> 逐档放出。</li>
+<li>短按 <kbd>S</kbd>，用 A/D 微调油门。放襟翼会增加阻力，随时检查速度，逐渐接近提示的 <b>152 kt</b>。看 On path、High 和 Low 用小幅俯仰修正下滑。低了就少下降一些，高了就稍压机头。</li>
 <li>这次练习可在约 60 ft 开始收油到零。接近 30 ft 时短按 <kbd>↓</kbd>，向 +2° 左右轻轻带起机头，让下降率减小。拉得太多会重新爬升。</li>
-<li>接地后确认油门归零，按住 <kbd>Space</kbd> 刹车，用 <kbd>←</kbd> 和 <kbd>→</kbd> 保持在跑道上，直到速度归零。</li>
+<li>主轮接地后，确认油门已归零，按 <kbd>Z</kbd> 开反推，按住 <kbd>Space</kbd> 刹车。用 <kbd>←</kbd> 和 <kbd>→</kbd> 保持在跑道上。</li>
 </ol>
+<aside data-for="medium hard"><b>接地后试反推。</b> 主轮接地、油门收至怠速后，已预位的扰流板会在高速滑跑时展开，显示 UP。此时按 <kbd>Z</kbd> 或点 Reverse，等 DEPLOY 变成 ON，听 “Reverse normal”。再按一次可收回。中止起飞后也可用反推。空中按键不会预存指令。</aside>
+<p data-for="medium hard">在游戏里，发动机须就绪、起落架着地、油门归零，且地速高于 32 节才能开启反推。减到 30 节或加油时反推自动收回。等 STOW 变成 OFF，再使用自动滑行。<kbd>Q</kbd> 是慢速倒车，与反推分开。</p>
+<figure data-for="medium hard"><a href="notes/rj25-reverse.jpg"><img src="notes/rj25-reverse.jpg" width="1440" height="850" loading="lazy" alt="Hard 着陆滑跑，左上角显示扰流板 UP 和反推 ON"></a><figcaption>着陆滑跑时读左上角面板。Spoilers 的 UP 表示扰流板展开，Reverse 的 ON 表示反推开启。这里的数值和动作逻辑用于游戏练习。</figcaption></figure>
 <aside data-for="hard">从自由飞行返回时，按 <kbd>L</kbd> 查看跑道、航向和参考速度，Shift + L 可选交叉跑道。自行转入进近，提前收油，检查起落架，未放轮时按 G。需要复飞就加推力、抬头并确认正爬升。Hard 不会自动截获下滑道。</aside>
 <figure><img src="notes/school-flare.jpg" loading="lazy" alt="09L 跑道入口上空手动拉平"><figcaption>手动进近时注意跑道位置和高度变化。速度参考值随游戏机型变化。</figcaption></figure>
 </div></section>
 <section><small>05 &nbsp; AT THE GATE</small><div>
 <h2>滑回机位，回看刚才的着陆</h2>
 <ol>
-<li>停稳后按 <kbd>T</kbd> 滑回机位。想手动接管就给方向输入。停好后按 <kbd>K</kbd> 关车，按 <kbd>J</kbd> 操作廊桥。</li>
+<li>停稳后按 <kbd>T</kbd> 自动滑回机位，按 <kbd>R</kbd> 自动滑向跑道。想手动接管就给方向输入。停好后按 <kbd>K</kbd> 关车，按 <kbd>J</kbd> 操作廊桥。</li>
 <li data-for="easy">手动滑行时，用 W 前进、S 刹车、Q 倒车，A/D 转向。</li>
-<li data-for="medium hard">手动滑行时，小幅加油门，用左右箭头转向，Space 刹车。油门归零后可按 Q 倒车。使用 T 或 R 前先收油到零。</li>
+<li data-for="medium hard">手动滑行时，小幅加油门，用左右箭头转向，<kbd>Space</kbd> 刹车。油门归零后可按 <kbd>Q</kbd> 倒车。</li>
+<li data-for="medium">请求自动滑行前，先收油到 0%。</li>
+<li data-for="hard">Hard 也能自动滑行。找到路线后，系统会先收油。途中按方向键、调油门或踩刹车可接管。对正跑道后保持怠速，等你按 <kbd>W</kbd> 加速。</li>
 <li>按 <kbd>B</kbd> 进入最近两分钟的回放。按 Space 暂停，左右箭头跳 5 秒，按住 Shift 改为 1 秒。上下箭头调播放速度，V 换镜头。B 或 Esc 回到实时飞行。</li>
 </ol>
 </div></section>
@@ -119,18 +131,19 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <dt>M / Shift + V</dt><dd>打开载具列表，或在停稳时切换下一架飞机。</dd>
 <dt>C / Enter</dt><dd>切换飞机和汽车。靠近可进入的地点时，按 Enter 打开介绍。</dd>
 <dt>F</dt><dd>协和式和 Overture 在起飞或手飞阶段可切换加力。</dd>
-<dt>小地图</dt><dd>点开地图，选择跑道或机位重新开始。左上角站标带你回到首页。</dd>
+<dt>选择起点</dt><dd>点开小地图，切到 Airport。点蓝色跑道号对正起飞，或点航站楼、再选金色机位，按 K 启动发动机。放大镜可以直接查找起点。</dd>
+<dt>探索外岛</dt><dd>切到 World。拖动平移，滚轮或双指缩放。点 Inner islands 进入内圈，点 City islands 看城市。四角按钮回到全图，准星定位自己的飞机。试试在 Easy 选 Lamplight Point，找找海岸边的红白灯塔。左上角站标带你回到首页。</dd>
 <dt>触屏</dt><dd>左摇杆向下拉起、向上压低，左右转向。右侧上下按钮增减推力，Gear 收放起落架。独立油门模式下用 Brake 刹车。点相机换视角或进入回放，双指缩放。</dd>
 <dt>垂直起降</dt><dd>垂直起降机保留独立操作。W/S 前后，A/D 平移，左右键转向，E/Q 升降，L 降落。</dd>
 </dl>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="/airport/#school">查看本次更新</a><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div></footer>
+<footer><div class="wrap"><a href="/airport/#archipelago">查看本次更新</a><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div></footer>
 <script>
 const descriptions={
  easy:'Easy 保留原来的操作。选好起飞推力后，按提示拉杆，返场可以用 L 引导。',
  medium:'Medium 把油门和俯仰分开。松开对应按键后，系统会逐渐辅助控制推力和姿态。',
- hard:'Hard 使用独立油门和手动俯仰。起飞加速、抬轮、减速和拉平都由你负责。'
+ hard:'Hard 可以在地面自动滑行。起飞加速、抬轮、返场减速和拉平由你手动控制。'
 }
 function select(mode){
  if(!Object.hasOwn(descriptions,mode))mode='easy'

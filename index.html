@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-MTAivHxo.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BiotW5CB.css">
+  <script type="module" crossorigin src="/assets/index-CTch7one.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Bw954zdG.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -201,8 +201,19 @@
   <!-- Landing guidance -->
   <aside id="pilot-card" aria-label="Flight instruments" hidden>
     <div class="pilot-head"><strong id="pilot-mode"></strong><span id="pilot-cue"></span></div>
-    <div class="pilot-values"><span>THR<b></b></span><span>KT<b></b></span><span>PITCH<b></b></span><span>FT AFE<b></b></span></div>
-    <div class="lever-rail"><i id="lever-fill"></i></div>
+    <div class="pilot-values">
+      <span>Thrust<b></b><i class="lever-rail"><i id="lever-fill"></i></i></span>
+      <span>Speed · kt<b></b></span><span>Pitch<b></b></span><span>Ft AFE<b></b></span>
+    </div>
+    <div id="flight-systems" role="group" aria-label="High lift and deceleration" hidden>
+      <div class="flap-control">
+        <button type="button" data-system="less" aria-label="Retract flaps one step" aria-keyshortcuts="[" title="Retract flaps [">−</button>
+        <span>Flaps<strong id="flap-state">UP</strong></span>
+        <button type="button" data-system="more" aria-label="Extend flaps one step" aria-keyshortcuts="]" title="Extend flaps ]">+</button>
+      </div>
+      <button type="button" data-system="spoiler" aria-keyshortcuts="/" title="Speed brakes /"><span>Spoilers</span><strong id="spoiler-state">DOWN</strong></button>
+      <button type="button" data-system="reverse" aria-keyshortcuts="Z" title="Reverse thrust Z"><span>Reverse</span><strong id="reverse-state">OFF</strong></button>
+    </div>
     <section id="quick-lesson" aria-label="First flight tutorial" hidden>
       <div class="lesson-bar">First flight <span id="quick-count"></span><button type="button" id="exit-quick">Skip</button></div>
       <progress id="quick-progress" aria-label="Completed actions" max="5" value="0"></progress>
@@ -270,7 +281,7 @@
       <button class="menu-land" data-action="land" data-cross>Land on 18 / 36 <span>Shift + L</span></button>
       <p class="menu-kicker">The archipelago <span id="menu-stamps"></span></p>
       <ul class="menu-cities" id="menu-cities"></ul>
-      <p class="menu-kicker">Northern mainland <span id="region-count"></span></p>
+      <p class="menu-kicker">Regions <span id="region-count"></span></p>
       <ul class="menu-cities" id="menu-regions"></ul>
       <p class="menu-kicker">Logbook</p>
       <ul class="menu-log" id="menu-log"></ul>

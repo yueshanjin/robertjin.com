@@ -1,5 +1,5 @@
 import {cities} from './cities.js?atlas=1'
-import {initialState, gameLink, conditions, formats, options, circuitType} from './session.js?atlas=1'
+import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=2'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -8,11 +8,19 @@ const production=location.hostname==='worldgp.robertjin.com'||location.hostname.
 const game=production?'https://robertjin.com':location.origin
 const pref='worldgp.v1'
 const lessonKey='worldgp.driving.v1'
+const assistKey='rj-track-assist'
 let learnt=!!stored(lessonKey),teaching=false
-function dismissTutorial(){
+function selectAssist(assist){
+  if(!Object.hasOwn(options.assist,assist))return
+  try{localStorage.setItem(assistKey,assist)}catch{}
+  if(state)update({assist})
+}
+function dismissTutorial(result='seen'){
+  const first=!learnt
   learnt=true
   $('training').hidden=true
-  try{localStorage.setItem(lessonKey,'seen')}catch{}
+  if(first||result==='completed')try{localStorage.setItem(lessonKey,result)}catch{}
+  if(first&&result==='skipped')selectAssist('off')
 }
 function stored(key){
   try{return localStorage.getItem(key)}catch{return null}
@@ -97,26 +105,54 @@ const remember=()=>{
   }
   if(url.href!==location.href)history.replaceState(history.state,'',url)
 }
+// The photograph follows conditions. The driver's circuit, city and car stay put.
+const covers={day:'spielberg',rain:'gp',sunset:'monaco',midnight:'yas'}
+let incoming
+function presentWeather(weather){
+  if(incoming?.dataset.weather===weather)return
+  const wrap=$('panorama')
+  if(wrap.lastElementChild?.dataset.weather===weather){
+    incoming=null
+    return
+  }
+  if(!wrap.firstElementChild)hub.dataset.weather=weather
+  const img=new Image()
+  incoming=img
+  img.dataset.weather=weather
+  img.alt=''
+  img.fetchPriority='high'
+  img.onload=()=>{
+    if(incoming!==img)return
+    incoming=null
+    const previous=wrap.lastElementChild
+    while(wrap.childElementCount>1)wrap.firstElementChild.remove()
+    hub.dataset.weather=weather
+    wrap.append(img)
+    if(previous){
+      const clear=()=>previous.remove()
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)clear()
+      else{
+        img.addEventListener('animationend',clear,{once:true})
+        img.addEventListener('animationcancel',clear,{once:true})
+      }
+    }
+  }
+  img.onerror=()=>{
+    if(incoming!==img)return
+    incoming=null
+    if(!wrap.firstElementChild&&weather!=='rain')presentWeather('rain')
+  }
+  img.src='art/'+covers[weather]+'.webp'
+}
+
 function update(changes={}){
   Object.assign(state,changes)
   chosen=cars.find(c=>c.id===state.car)
   const explore=state.mode==='explore'
   track=explore?cities.find(c=>c.id===state.city):tracks.find(c=>c.id===state.circuit)
   if(chosen.key!=='f1'&&state.view==='onboard')state.view='cockpit'
-  if(mode!==state.mode){
-    mode=state.mode
-    const wrap=$('panorama')
-    if(!wrap.lastElementChild.src.endsWith('/'+mode+'.webp')){
-      const img=new Image()
-      img.alt=''
-      img.onload=()=>{
-        if(mode!==state.mode||!img.src.endsWith('/'+mode+'.webp'))return
-        wrap.replaceChildren(img)
-        img.classList.add('reveal')
-      }
-      img.src='art/'+mode+'.webp'
-    }
-  }
+  mode=state.mode
+  presentWeather(state.weather)
   for(const b of document.querySelectorAll('[data-mode]'))selected(b,b.dataset.mode===mode)
   const online=mode==='multi',solo=mode==='trial',stage=track.open
   const field=online?'2–6 drivers':stage?'Timed stage':state.size+' cars'
@@ -316,7 +352,8 @@ function setup(){
     for(const [id,name] of Object.entries(options[key])){
       if(id==='onboard'&&chosen.key!=='f1')continue
       const b=button(name,()=>{
-        update({[key]:typeof state[key]==='number'?Number(id):id})
+        if(key==='assist')selectAssist(id)
+        else update({[key]:typeof state[key]==='number'?Number(id):id})
         for(const cell of field.querySelectorAll('button'))selected(cell,cell===b)
       })
       b.dataset[key]=id
@@ -338,8 +375,8 @@ function controls(){
   help.textContent='Practice at Spa in daylight with steering assist. Your race setup stays saved.'
   content.append(practice,help)
   const items=matchMedia('(pointer:coarse)').matches
-    ?[['Wheel','Steering and calibration'],['Tilt','Turn your phone left or right'],['Right half','Hold to accelerate in Tilt'],['Left half','Hold to brake in Tilt'],['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Race','Set up a race']]
-    :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Parking brake'],['U','Multiplayer']]
+    ?[['Wheel','Steering and calibration'],['Tilt','Turn your phone left or right'],['Right half','Hold to accelerate in Tilt'],['Left half','Hold to brake in Tilt'],['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Assist','Cycle Off / Light / High'],['Race','Set up a race']]
+    :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Pause or resume solo driving'],['B','Parking brake'],['Y','Circuit assist · Off / Light / High'],['I','Driving controls'],['U','Multiplayer']]
   for(const [binding,text] of items){
     const k=document.createElement('kbd'),desc=document.createElement('span')
     k.textContent=binding
@@ -360,13 +397,13 @@ function openEditor(key){
   if(key==='setup')setup()
   if(key==='controls')controls()
 }
-function finish(car){
+function finish(car,lesson){
   clearTimeout(timeout)
   active?.remove()
   active=null
   hub.inert=false
   $('loading').hidden=true
-  if(teaching&&car)dismissTutorial()
+  if(teaching&&car)dismissTutorial(lesson)
   if(!teaching&&cars.some(c=>c.id===car))update({car})
   teaching=false
   $('launch').focus({preventScroll:true})
@@ -409,13 +446,14 @@ window.addEventListener('message',e=>{
       active.focus()
       break
     case 'worldgp:error':failed();break
-    case 'worldgp:home':finish(e.data.car);break
+    case 'worldgp:assist':if(!teaching)selectAssist(e.data.assist);break
+    case 'worldgp:home':finish(e.data.car,e.data.lesson);break
   }
 })
 $('cancel').onclick=()=>finish()
 $('launch').onclick=()=>start()
 $('learn').onclick=()=>start(true)
-$('skipIntro').onclick=()=>{dismissTutorial();$('launch').focus()}
+$('skipIntro').onclick=()=>{dismissTutorial('skipped');$('launch').focus()}
 $('dismiss').onclick=closeEditor
 editor.oncancel=e=>{e.preventDefault();back()}
 editor.onclick=e=>{if(e.target===editor)closeEditor()}
@@ -454,10 +492,12 @@ addEventListener('keydown',e=>{
   if(e.key.toLowerCase()==='g')openEditor('setup')
 })
 async function boot(){
+  const saved=stored(pref)
+  presentWeather(initialWeather(location.href,saved))
   const [fleet,venues]=await Promise.all([load('fleet.json'),load('circuits/venues.json')])
   cars=fleet
   tracks=venues
-  const data=initialState(location.href,stored(pref),stored('rj-car-edition'),cars,tracks)
+  const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey))
   state=data.state
   invitation=data.invitation
   for(const [id,[name,symbol]] of Object.entries(conditions)){

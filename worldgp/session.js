@@ -9,7 +9,14 @@ export const options={
   quality:{auto:'Auto',low:'Low'}
 }
 
-export function initialState(href,saved,lastCar,cars,tracks){
+// Start the right cover request while the vehicle and circuit lists load.
+export function initialWeather(href,saved){
+  let prior
+  try{prior=JSON.parse(saved)?.weather}catch{}
+  return [new URL(href).searchParams.get('weather'),prior].find(k=>Object.hasOwn(conditions,k))??'rain'
+}
+
+export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist){
   const url=new URL(href),q=url.searchParams
   const invitation=/^#race=([A-Z2-9]{8})$/i.exec(url.hash)?.[1].toUpperCase()
   let s
@@ -23,12 +30,17 @@ export function initialState(href,saved,lastCar,cars,tracks){
     city:known(cities,q.get('city'),s?.city,'pittsburgh'),
     car:known(cars,q.get('car'),s?.car,lastCar,'rb19-oracle'),
     circuit:known(tracks,q.get('circuit'),s?.circuit,'spa'),
-    weather:read('weather',Object.keys(conditions),'rain')
+    weather:initialWeather(href,saved)
   }
   for(const [key,defaultValue] of Object.entries({size:20,laps:3,view:'chase',difficulty:'hard',assist:'high',quality:'auto'})){
     const candidate=q.get(key==='size'?'grid':key)??s?.[key]
     const value=Object.hasOwn(options[key],candidate)?candidate:defaultValue
     state[key]=typeof defaultValue==='number'?Number(value):value
+  }
+  // A skipped lesson on the original homepage can leave an older menu
+  // snapshot at High. An explicit link or a later driver choice wins.
+  if(lesson==='skipped'&&!Object.hasOwn(options.assist,q.get('assist'))){
+    state.assist=Object.hasOwn(options.assist,manualAssist)?manualAssist:'off'
   }
   return {state,invitation}
 }

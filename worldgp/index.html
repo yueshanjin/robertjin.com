@@ -18,9 +18,8 @@
       location.replace('https://robertjin.com/worldgp/'+location.search+location.hash)
     }
   </script>
-  <link rel="preload" href="art/gp.webp" as="image">
-  <link rel="stylesheet" href="grid.css?atlas=1">
-  <script type="module" src="grid.js?atlas=1"></script>
+  <link rel="stylesheet" href="grid.css?season=2">
+  <script type="module" src="grid.js?season=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -42,7 +41,7 @@
     <symbol id="start" viewBox="0 0 30 24"><path stroke-width="3" d="m2 4 8 8-8 8m9-16 8 8-8 8m9-16 8 8-8 8"/></symbol>
   </svg>
   <main id="hub">
-    <div id="panorama" aria-hidden="true"><img src="art/gp.webp" fetchpriority="high" alt=""></div>
+    <div id="panorama" aria-hidden="true"></div>
     <header>
       <img class="word" src="wordmark.svg" alt="World GP">
       <nav aria-label="Race mode">

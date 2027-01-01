@@ -14,10 +14,8 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 #hub{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--edge) max(5vh,env(safe-area-inset-bottom));overflow:hidden}
 #panorama,#panorama:after,#panorama img{position:absolute;inset:0;width:100%;height:100%}
 #panorama{z-index:-1;overflow:hidden}
-#panorama img{object-fit:cover;object-position:61% 52%;animation:enter 1s var(--ease) backwards}
-#panorama img.reveal{animation:enter .48s var(--ease) backwards}
+#panorama img{object-fit:cover;object-position:61% 52%;animation:change-scene .38s var(--ease) backwards}
 #panorama:after{content:"";background:linear-gradient(180deg,#060910c9,transparent 23%,transparent 62%,#06090dd9 90%,#06090dfa),linear-gradient(96deg,#060a11c9 0%,#080d168a 27%,transparent 59%)}
-@keyframes enter{from{opacity:.28;transform:scale(1.035)}to{opacity:1;transform:none}}
 header,.tools,nav,nav button,.actions,.tools a,.tools button,.actions button,.caption,.bar,.trail{display:flex;align-items:center}
 header{padding-top:env(safe-area-inset-top);height:clamp(76px,11vh,114px);position:relative;border-bottom:1px solid #ebf1ff42;justify-content:space-between}
 .word{width:clamp(144px,13.2vw,242px);display:block}
@@ -286,3 +284,99 @@ iframe,#loading{position:fixed;inset:0;border:0;width:100%;height:100%;backgroun
 @media (max-width:480px){nav{gap:4px} nav button{font-size:clamp(10.5px,3.23vw,14px)}#map-source{font-size:9px}}
 @media (orientation:landscape) and (max-height:585px){#map-source{font-size:8px;bottom:0}#hub{padding-bottom:14px}nav button{font-size:clamp(10px,1.7vw,12px)}}
 @media (orientation:landscape) and (max-width:670px){.tools a,.tools a svg{display:none}.word{width:88px}nav{gap:9px}}
+
+/* Frame the car and landmark independently of the selected race format. */
+@keyframes change-scene{from{opacity:0;transform:scale(1.013)}}
+#panorama img[data-weather=day]{object-position:0 80%}
+#panorama img[data-weather=sunset]{object-position:32% 60%}
+#panorama img[data-weather=midnight]{object-position:81% 53%}
+#hub[data-weather=day] #panorama:after{
+  background:linear-gradient(180deg,#040910d6,transparent 22%,transparent 75%,#090c10 100%),
+    linear-gradient(270deg,#030912d9 0%,#080d1870 30%,transparent 57%)
+}
+#hub[data-weather=sunset] #panorama:after{
+  background:linear-gradient(180deg,#080912df,transparent 28%,transparent 68%,#090c10 100%),
+    radial-gradient(ellipse at 4% 27%,#090b12d6,transparent 40%),
+    radial-gradient(ellipse at 92% 71%,#0b090ede,transparent 41%)
+}
+#hub[data-weather=midnight] #panorama:after{
+  background:linear-gradient(#03040acf,transparent 23%,transparent 67%,#060911e0 94%),
+    linear-gradient(100deg,#070712cc,#07071269 33%,transparent 56%)
+}
+#hub #event{text-shadow:0 1px 5px #030407c2}
+#hub[data-weather=day] #event{justify-self:end;text-align:right}
+#hub[data-weather=day] :is(#local,.actions,#training){justify-content:flex-end}
+#hub[data-weather=day] h1{transform-origin:right}
+#hub[data-weather=day] .actions{flex-direction:row-reverse;justify-content:flex-start}
+#hub[data-weather=day] .launch{clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);padding-inline:26px 19px}
+#hub[data-weather=sunset] #event{justify-self:stretch;align-self:stretch;display:flex;flex-direction:column;align-items:start;padding:clamp(15px,5.8vh,68px) 0 clamp(12px,4vh,44px)}
+#hub[data-weather=sunset] .actions{align-self:end;margin-top:auto;padding-top:14px}
+#hub[data-weather=sunset] #training{align-self:end}
+#hub[data-weather=midnight] #event{padding-top:0}
+#hub[data-weather=midnight] h1{text-transform:uppercase;font-size:clamp(47px,4.9vw,94px);letter-spacing:-.035em;transform:scaleX(1.03)}
+#hub[data-weather=midnight] .actions{border-left:3px solid #fa3139;padding-left:5px}
+#hub[data-weather=midnight] .launch{background:#f3f6ff;color:#0a0d15}
+#hub[data-weather=midnight] .launch:hover{background:#dfe6ff}
+#hub[data-weather=midnight] .launch:focus-visible{outline-color:#12131c}
+@media (min-width:716px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:585px){
+  #hub[data-weather=day] #panorama{
+    grid-row:1/3;height:113%;width:min(100%,165dvh);
+    mask-image:linear-gradient(90deg,#000 68%,transparent 100%)
+  }
+  #hub[data-weather=day] #event{padding-bottom:0}
+  #hub:is([data-weather=sunset],[data-weather=midnight]) #panorama{grid-row:1/3;height:117%}
+  #hub[data-weather=midnight] #panorama img{object-position:82% 93%}
+  #hub[data-weather=sunset] #panorama img{object-position:32% 85%}
+  #hub[data-weather=midnight] #event{text-shadow:0 1px 8px #000}
+}
+@media (orientation:portrait), (max-width:715px) and (min-height:586px){
+  #hub[data-weather]{grid-template-rows:auto minmax(118px,1fr) auto auto}
+  #hub[data-weather] #event{grid-row:3;align-self:end;padding:0 0 18px}
+  #hub[data-weather] #paddock{grid-row:4}
+  #hub[data-weather] #panorama{grid-row:1/3;height:calc(100% + 72px);width:100%;mask-image:none}
+  #hub[data-weather] #panorama:after{background:linear-gradient(#030713f2,#05091483 94px,transparent 140px,transparent 61%,#090c10 99%)}
+  #panorama img[data-weather=day]{object-position:6% 50%}
+  #panorama img[data-weather=midnight]{object-position:88% 54%}
+  #panorama img[data-weather=sunset]{object-position:15% 56%}
+  #hub[data-weather=sunset] :is(.actions,#training){align-self:center}
+  #hub[data-weather=sunset] .actions{padding-top:16px}
+  #hub[data-weather=midnight] h1{font-size:clamp(35px,8.6vw,62px)}
+  #hub[data-weather=day] .launch{padding-inline:18px 12px}
+}
+@media (orientation:landscape) and (max-height:585px){
+  #hub[data-weather=sunset] #event{padding-block:3vh}
+  #hub[data-weather=day] #panorama{width:min(100%,144dvh)}
+  #hub[data-weather=day] #panorama:after{background:linear-gradient(#050914f0,transparent 31%,transparent 72%,#090c10dc 97%)}
+  #hub[data-weather=day] #event,#hub[data-weather=sunset] #event{text-shadow:0 1px 5px #000,0 2px 18px #000}
+  #hub[data-weather=midnight] h1{font-size:clamp(26px,7.7vh,48px)}
+  #hub[data-weather=day] .launch{padding-inline:18px 10px}
+}
+
+@media (orientation:portrait) and (max-height:700px){
+  #hub[data-weather]{grid-template-rows:auto minmax(88px,1fr) auto auto}
+  #hub header{padding-top:max(5px,env(safe-area-inset-top));row-gap:1px}
+  #hub nav button{height:34px}
+  #hub[data-weather] #event{padding-bottom:9px}
+  #hub .actions{margin-top:9px}
+  #hub[data-weather=sunset] .actions{margin-top:0;padding-top:9px}
+  #hub .launch{height:40px}
+  #hub h1{margin-block:3px;font-size:34px}
+  #hub #training{margin-top:1px}
+  #hub #paddock>button{padding-block:6px}
+  #hub #paddock .name{margin:2px 0;font-size:15px}
+  #hub #map svg{max-height:50px}
+  #conditions{padding-block:3px}
+  #weather button{padding-block:4px}
+}
+@media (orientation:landscape) and (max-height:350px){
+  #hub[data-weather]{min-height:320px}
+  #hub header{height:44px}
+  #hub #event{padding-block:3px}
+  #hub #paddock>button,#hub #conditions{padding:6px 8px}
+  #hub #weather button{gap:3px;padding-block:4px}
+  #hub #weather button svg{width:17px;height:17px}
+  #hub #weather button{font-size:10px}
+  #hub #weather{gap:1px}
+  #hub #training button{min-height:24px}
+  #hub[data-weather=sunset] .actions{padding-top:6px}
+}

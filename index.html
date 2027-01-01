@@ -20,8 +20,8 @@
    "email":"mailto:robertjin@cmu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},
    "sameAs":["https://academics.robertjin.com/","https://atlas.robertjin.com/","https://www.linkedin.com/in/robert-yueshan-jin","https://github.com/yueshanjin"]}
   </script>
-  <script type="module" crossorigin src="/assets/index-B2doz3o-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-B1Abj2E8.css">
+  <script type="module" crossorigin src="/assets/index-BcSj_Dgw.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DAkM2vxN.css">
 </head>
 <body>
   <a class="skip" href="#lite">Skip to content</a>
@@ -115,9 +115,26 @@
       <button class="chip icon on" id="btn-petals" aria-label="Falling petals on" title="Falling petals">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4-2.5-6-5.6-6-9 0-3 2.6-5 6-6.5 3.4 1.5 6 3.5 6 6.5 0 3.4-2 6.5-6 9z"/><path class="w" d="M12 19.5V8"/></svg>
       </button>
-      <button class="chip icon" id="btn-sound" aria-label="Sound off" title="Sound">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>
-      </button>
+      <div class="sound-controls">
+        <button type="button" class="chip icon" id="btn-sound" aria-label="Unmute" title="Unmute">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="sound-wave outer" d="M18 6a8.5 8.5 0 0 1 0 12"/><path class="sound-cross" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button type="button" class="chip icon" id="btn-volume" aria-label="Adjust volume" title="Adjust volume" aria-expanded="false" aria-controls="volume-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div id="volume-panel" role="group" aria-label="Game volume" hidden>
+          <div class="volume-caption">
+            <label for="volume-level">Volume</label>
+            <span id="volume-muted">Muted</span>
+            <output for="volume-level">100%</output>
+          </div>
+          <div class="volume-row">
+            <button type="button" aria-label="Decrease volume" data-step="-5">−</button>
+            <input type="range" id="volume-level" min="0" max="100" step="1" value="100">
+            <button type="button" aria-label="Increase volume" data-step="5">+</button>
+          </div>
+        </div>
+      </div>
       <button class="chip" id="btn-lite">Read</button>
     </nav>
   </header>

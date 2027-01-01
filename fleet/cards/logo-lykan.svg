@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 132">
+  <title>W Motors</title>
+  <defs>
+    <linearGradient id="chrome" x2=".9" y2=".55"><stop stop-color="#8d9096"/><stop offset=".48" stop-color="#f5f6fa"/><stop offset="1" stop-color="#c0c3c7"/></linearGradient>
+    <linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#454b52"/><stop offset=".62" stop-color="#9b9fa4"/><stop offset="1" stop-color="#fcfcfc"/></linearGradient>
+  </defs>
+  <path fill="url(#chrome)" d="M5 27Q14 18 24 13L26 103 12 83ZM36 6Q57 -2 78 6L80 112 65 127Q66 79 57 70Q48 83 49 127L34 112ZM90 13Q100 18 109 27L102 83 88 103Z"/>
+  <path fill="url(#edge)" d="M24 13L34 71V112L26 103ZM90 13L80 71V112L88 103ZM57 2L52.8 77 57 70 61.2 77Z"/>
+  <path d="M24 13L26 103M57 3V70M90 13L88 103" stroke="#fff" opacity=".7"/>
+</svg>

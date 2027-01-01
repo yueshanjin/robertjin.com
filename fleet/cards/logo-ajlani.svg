@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 160">
+  <title>Ajlani</title>
+  <defs>
+    <linearGradient id="gold" x2=".25" y2="1">
+      <stop stop-color="#d69464"/><stop offset=".14" stop-color="#fbe7c5"/><stop offset=".32" stop-color="#ad592f"/><stop offset=".48" stop-color="#ffdfa9"/><stop offset=".62" stop-color="#ae6137"/><stop offset=".76" stop-color="#f9d3a7"/><stop offset="1" stop-color="#ba734d"/>
+    </linearGradient>
+    <radialGradient id="scale" cx=".32" cy=".42" r=".7">
+      <stop stop-color="#3b3734"/><stop offset=".75" stop-color="#111115"/><stop offset="1" stop-color="#030405"/>
+    </radialGradient>
+  </defs>
+  <path fill="none" stroke="url(#gold)" stroke-width="6" d="M36 129C-12 159 7 110 28 115M96 100Q112 107 118 123M43 145Q46 158 70 151Q59 159 47 155"/>
+  <g fill="url(#gold)" stroke="#ffe0ae" stroke-width=".7" stroke-linejoin="round">
+    <path d="M64 33C22 56 41 8 41 7Q41 5 43 7Q42 -2 35 6L28 9L30 11L22 30L5 54L4 50Q2 80 24 100Q15 83 16 70L21 90L20 64L26 66Q25 57 35 60L44 66L64 44Z"/>
+    <path transform="translate(126) scale(-1 1)" d="M64 33C22 56 41 8 41 7Q41 5 43 7Q42 -2 35 6L28 9L30 11L22 30L5 54L4 50Q2 80 24 100Q15 83 16 70L21 90L20 64L26 66Q25 57 35 60L44 66L64 44Z"/>
+    <path d="M53 38L54 32L58 32L58 29L63 25L68 29L68 32L72 32L73 38L69 39L66 48H60L57 39Z"/>
+  </g>
+  <path fill="#643620" opacity=".85" d="M33 14Q8 48 10 78Q11 56 33 14M33 21Q21 49 22 62L27 56ZM93 14Q118 48 116 78Q115 56 93 14M93 21Q105 49 104 62L99 56Z"/>
+  <path fill="url(#scale)" stroke="url(#gold)" stroke-width="1.6" d="M63 47C34 50 14 116 34 135C50 152 76 152 92 135C112 116 92 50 63 47Z"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="1.35" d="M26 117L39 82L50 61L67 102L83 137M100 117L87 82L76 61L59 102L43 137M37 126L62 64L66 47M89 126L64 64L60 47M36 78L62 144M90 78L64 144M49 61L33 83L26 107M77 61L93 83L100 107"/>
+  <path stroke="#784729" stroke-width="2" fill="none" d="M13 140Q55 126 88 142"/>
+  <path fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="5" d="M10 139Q29 122 85 142Q100 149 105 138Q64 130 48 140Q37 145 47 152"/>
+  <path fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="12" d="M8 140C7 93 136 169 117 122"/>
+  <path fill="none" stroke="#ffe2b0" stroke-width="1.7" d="M8 140C7 93 136 169 117 122"/>
+</svg>

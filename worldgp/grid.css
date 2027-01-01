@@ -455,3 +455,19 @@ iframe:not(.live){opacity:0;pointer-events:none}
   #hub #training button{min-height:24px}
   #hub[data-weather=sunset] .actions{padding-top:6px}
 }
+
+.garage .models.brands{grid-template-columns:repeat(auto-fill,minmax(min(100%,136px),1fr));gap:8px}
+.garage .brands button{align-items:center;text-align:center;padding-bottom:7px}
+.garage .brands img{height:clamp(48px,6.6vh,68px);padding:7px 15% 3px;background:none}
+.garage .brands b{font-size:14px;margin:4px 0 1px;padding:0 4px}
+.garage .brands span{font-size:11px}
+.garage .brands [aria-pressed=true]::before{content:none}
+@media(max-width:500px){
+  .garage .models.brands{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .garage .brands b{font-size:12px}
+}
+@media(max-height:540px){
+  .panel:has(.garage) .bar{padding-block:7px}
+  #detail.garage{padding:8px 14px}
+  .garage .trail,.garage .garage-search{margin-bottom:8px}
+}

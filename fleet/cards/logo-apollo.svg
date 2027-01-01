@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 116">
+  <title>Apollo</title>
+  <defs>
+    <linearGradient id="alloy" x2=".2" y2="1"><stop stop-color="#6f7884"/><stop offset=".18" stop-color="#fdfdfc"/><stop offset=".54" stop-color="#bcc6d0"/><stop offset=".74" stop-color="#9099a2"/><stop offset="1" stop-color="#eeeff1"/></linearGradient>
+    <linearGradient id="enamel" x2=".25" y2="1"><stop stop-color="#41474d"/><stop offset=".6" stop-color="#11161e"/><stop offset="1" stop-color="#05080c"/></linearGradient>
+  </defs>
+  <path d="M3 8Q50 -3 97 8L96 47Q94 98 50 113Q6 98 4 47Z" fill="url(#enamel)" stroke="url(#alloy)" stroke-width="3"/>
+  <path d="M50 16L65 46Q77 44 86 38Q81 45 68 52L81 78 62 55Q50 59 38 55L19 78 32 52Q19 45 14 38Q23 44 35 46Z M50 36L42 47Q50 48.5 58 47Z" fill="url(#alloy)" fill-rule="evenodd"/>
+</svg>

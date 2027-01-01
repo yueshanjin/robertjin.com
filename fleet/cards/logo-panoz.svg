@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 166">
+  <title>Panoz</title>
+  <defs>
+    <linearGradient id="rim" x2=".85" y2=".93"><stop stop-color="#fafbfc"/><stop offset=".33" stop-color="#a5a8ae"/><stop offset=".53" stop-color="#e0dad2"/><stop offset=".8" stop-color="#75777e"/><stop offset="1" stop-color="#f2f3f4"/></linearGradient>
+  </defs>
+  <path fill="url(#rim)" stroke="#61646b" d="M65 1C108 1 129 28 129 67C129 110 92 151 65 165C38 151 1 110 1 67C1 28 22 1 65 1Z"/>
+  <path fill="#f2f4f6" d="M9 49C13 26 35 6 65 6C95 6 123 24 120 54Q116 72 98 89C108 36 46 12 9 49ZM35 75C24 92 37 128 71 136Q87 140 100 132Q80 153 65 158C34 148 -3 107 35 75Z"/>
+  <path fill="#162d6a" d="M13 96Q-5 38 49 37Q92 37 94 73C75 48 26 58 13 96Z"/>
+  <path fill="#a10e23" d="M40 97C75 124 108 97 123 61Q119 116 79 129C58 135 41 109 40 97Z"/>
+  <path fill="#05683e" d="M65 71C52 64 50 76 59 76Q66 79 62 82C51 76 46 84 50 88C49 97 59 97 60 90Q65 78 70 90C72 97 82 97 80 88C85 84 79 76 68 82Q64 79 71 76C80 76 78 64 65 71Z"/>
+  <ellipse cx="65" cy="95" rx="2.3" ry="3.2" fill="#05683e"/>
+  <path fill="none" stroke="#555960" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" d="M28 31Q49 5 53 12C57 16 47 22 41 20M70 16C62 12 50 24 60 22L70 16Q58 27 77 18L72 23Q88 14 83 23Q77 27 85 27C91 21 99 26 94 29Q85 31 85 27M95 26L105 38L91 35Q102 44 105 52"/>
+</svg>

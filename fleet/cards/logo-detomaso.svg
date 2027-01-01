@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 136">
+  <title>De Tomaso</title>
+  <defs>
+    <linearGradient id="rim" x2=".76" y2="1"><stop stop-color="#a2a6ac"/><stop offset=".3" stop-color="#fff"/><stop offset=".57" stop-color="#b7bcc2"/><stop offset="1" stop-color="#e8e8e8"/></linearGradient>
+  </defs>
+  <path fill="#75b5de" stroke="url(#rim)" stroke-width="3" d="M2 2H98V101C98 115 87 120 50 134C13 120 2 115 2 101Z"/>
+  <path fill="#fcfcfa" d="M4 39H96V93H4Z"/>
+  <path fill="#171a1e" d="M8 52H43Q48 52 50 56Q52 52 57 52H92V66H84V59H62C52 59 52 73 62 73H75V80H58Q53 80 50 75Q47 80 42 80H25V73H38C48 73 48 59 38 59H16V66H8Z"/>
+</svg>

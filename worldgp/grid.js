@@ -233,11 +233,11 @@ function garage(make,line){
   credits.href=game+'/credits.md'
   credits.target='_blank'
   credits.rel='noopener'
-  if(make)trail.append(button('All cars',()=>garage()))
+  if(make)trail.append(button('All brands',()=>garage()))
   if(line)trail.append(button(make,()=>garage(make)))
   const info=document.createElement('span')
   const stock=cars.filter(c=>(!make||c.make===make)&&(!line||c.line===line))
-  info.textContent=stock.length+(stock.length===1?' car':' cars')
+  info.textContent=make?stock.length+(stock.length===1?' car':' cars'):distinct(stock.map(c=>c.make)).length+' brands'
   const exhibit=button('Rail exhibit',async()=>{
     const resume=()=>garage(make,line)
     header('Transperth A-Series',resume)
@@ -268,7 +268,8 @@ function garage(make,line){
   const byName=c=>fold([c.make,c.name,c.line,c.sub,c.category,c.id].join(' '))
   function results(){
     const terms=query.value.split(/\s+/).map(fold).filter(Boolean)
-    const searching=terms.length>0
+    const searching=terms.length>0,brands=!make&&!searching
+    list.classList.toggle('brands',brands)
     $('heading').textContent=searching?'Search results':line||make||'Garage'
     trail.hidden=searching
     const available=searching?cars.filter(c=>{const name=byName(c);return terms.every(word=>name.includes(word))}):stock
@@ -279,7 +280,7 @@ function garage(make,line){
       if(dir&&done.has(dir))continue
       if(dir)done.add(dir)
       const subset=dir?stock.filter(x=>!make?x.make===dir:x.line===dir):[c]
-      const folder=subset.length>1
+      const folder=!!dir
       const hot=subset.includes(chosen)
       const b=button('',()=>{
         if(folder)return make?garage(make,c.line):garage(c.make)
@@ -291,15 +292,16 @@ function garage(make,line){
       selected(b,hot)
       const img=new Image()
       img.alt=''
-      img.loading=hot?'eager':'lazy'
+      img.loading=hot||brands?'eager':'lazy'
       img.decoding='async'
-      img.src=(hot?chosen:c).photo
+      img.onerror=()=>{img.remove()}
+      img.src=brands?c.badge:(hot?chosen:c).photo
       const title=document.createElement('b'),sub=document.createElement('span')
-      title.textContent=folder?dir:!make&&!searching?c.make:c.name
-      sub.textContent=folder?subset.length+' cars':searching?c.make+' · '+c.sub:!make?c.name:c.sub
+      title.textContent=folder?dir:c.name
+      sub.textContent=folder?(subset.length===1?'1 car':subset.length+' cars'):searching?c.make+' · '+c.sub:c.sub
       b.append(img,title,sub)
-      if(folder)b.insertAdjacentHTML('beforeend',icon('arrow'))
-      else{
+      if(folder&&!brands)b.insertAdjacentHTML('beforeend',icon('arrow'))
+      if(!folder){
         const tag=document.createElement('small')
         tag.textContent=c.category
         b.append(tag)
@@ -428,7 +430,7 @@ function openEditor(key){
   page=key
   panelReturn=document.activeElement
   editor.showModal()
-  if(key==='garage')cars.some(c=>c!==chosen&&c.make===chosen.make)?garage(chosen.make,chosen.line):garage()
+  if(key==='garage')garage(chosen.make,chosen.line)
   if(key==='circuits')circuits()
   if(key==='setup')setup()
   if(key==='controls')controls()
@@ -599,7 +601,7 @@ addEventListener('keydown',e=>{
 async function boot(){
   const saved=stored(pref)
   presentWeather(initialWeather(location.href,saved))
-  const [fleet,venues]=await Promise.all([load('fleet.json?v=37'),load('circuits/venues.json')])
+  const [fleet,venues]=await Promise.all([load('fleet.json?v=38'),load('circuits/venues.json')])
   cars=fleet
   tracks=venues
   const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey))

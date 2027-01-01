@@ -6,8 +6,8 @@ Data supplied by OpenFreeMap https://openfreemap.org/
 Vector schema by OpenMapTiles https://openmaptiles.org/
 https://creativecommons.org/licenses/by/4.0/
 
-The adapted map databases for Monza, Suzuka, Interlagos, Mugello and
-the Nordschleife listed below are available under ODbL 1.0.
+The adapted OpenStreetMap databases listed below are available under
+ODbL 1.0, including the water masks extracted from the land grids.
 https://opendatacommons.org/licenses/odbl/1-0/
 Map release OpenFreeMap 20261227_080001_pt, zoom 14.
 https://tiles.openfreemap.org/planet/20261227_080001_pt/14/{x}/{y}.pbf
@@ -19,8 +19,8 @@ https://registry.opendata.aws/terrain-tiles/
 https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
 
-Italy, Japan and Brazil
------------------------
+Italy, Japan, Brazil, Australia, China, Singapore, Canada and the USA
+-------------------------------------------------------------------
 Circuit centreline data copyright (c) 2019-2025 Tomislav Bacinger, MIT.
 https://github.com/bacinger/f1-circuits
 https://robertjin.com/spa-license.txt
@@ -33,6 +33,12 @@ https://robertjin.com/atlas/racing/monza/land.json
 https://robertjin.com/atlas/racing/suzuka/land.json
 https://robertjin.com/atlas/racing/interlagos/land.json
 https://robertjin.com/atlas/racing/mugello/land.json
+https://robertjin.com/atlas/racing/melbourne/land.json
+https://robertjin.com/atlas/racing/shanghai-gp/land.json
+https://robertjin.com/atlas/racing/singapore/land.json
+https://robertjin.com/atlas/racing/montreal/land.json
+https://robertjin.com/atlas/racing/miami/land.json
+https://robertjin.com/atlas/racing/las-vegas/land.json
 https://robertjin.com/atlas/racing/pack-gp-settings.py.txt
 https://robertjin.com/atlas/racing/regions.json
 
@@ -44,6 +50,12 @@ take each high nibble as class, low nibble plus one as repetition count.
 Scan from NW to SE in rows. Classes from 0 are background, trees, grass,
 sand, fields, tracks, roads, water and buildings. This simulation adapts
 the local context and uses authored architecture and landscape details.
+
+Albert Park, Shanghai, Marina Bay, Montréal, Miami and Las Vegas use
+the same land format. Their shoreline masks select class 7. Their circuit
+IDs in f1-circuits are au-1953, cn-2004, sg-2008, ca-1978, us-2022 and
+us-2023 respectively. The geometry is reoriented for driving, with
+modelled timing lines, vertical profiles and architectural details.
 
 Germany
 -------

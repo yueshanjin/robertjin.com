@@ -161,35 +161,83 @@ function garage(make,line){
   })
   exhibit.id='railEntry'
   trail.append(info,exhibit,credits)
+  const search=makeGrid('garage-search')
+  const query=document.createElement('input')
+  query.type='search'
+  query.spellcheck=false
+  query.autocomplete='off'
+  query.placeholder='Find any car, marque or class'
+  query.setAttribute('aria-label','Search all cars')
+  const count=document.createElement('output')
+  count.setAttribute('aria-live','polite')
+  search.append(query,count)
   const list=makeGrid('models')
-  const done=new Set()
-  for(const c of stock){
-    const dir=!make?c.make:!line&&hasLine&&c.line?c.line:null
-    if(dir&&done.has(dir))continue
-    if(dir)done.add(dir)
-    const subset=dir?stock.filter(x=>!make?x.make===dir:x.line===dir):[c]
-    const folder=subset.length>1
-    const hot=subset.includes(chosen)
-    const b=button('',()=>{
-      if(folder)return make?garage(make,c.line):garage(c.make)
-      update({car:c.id})
-      closeEditor()
-    })
-    if(folder)b.dataset.folder=dir
-    else b.dataset.car=c.id
-    selected(b,hot)
-    const img=new Image()
-    img.alt=''
-    img.loading=hot?'eager':'lazy'
-    img.src=(hot?chosen:c).photo
-    const title=document.createElement('b'),sub=document.createElement('span')
-    title.textContent=folder?dir:!make?c.make:c.name
-    sub.textContent=folder?subset.length+' cars':!make?c.name:c.sub
-    b.append(img,title,sub)
-    if(folder)b.insertAdjacentHTML('beforeend',icon('arrow'))
-    list.append(b)
+  const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')
+  const byName=c=>fold([c.make,c.name,c.line,c.sub,c.category,c.id].join(' '))
+  function results(){
+    const terms=query.value.split(/\s+/).map(fold).filter(Boolean)
+    const searching=terms.length>0
+    $('heading').textContent=searching?'Search results':line||make||'Garage'
+    trail.hidden=searching
+    const available=searching?cars.filter(c=>{const name=byName(c);return terms.every(word=>name.includes(word))}):stock
+    const done=new Set(),fragment=document.createDocumentFragment()
+    count.textContent=searching?(available.length===1?'1 match':available.length+' matches'):cars.length+' cars'
+    for(const c of available){
+      const dir=searching?null:!make?c.make:!line&&hasLine&&c.line?c.line:null
+      if(dir&&done.has(dir))continue
+      if(dir)done.add(dir)
+      const subset=dir?stock.filter(x=>!make?x.make===dir:x.line===dir):[c]
+      const folder=subset.length>1
+      const hot=subset.includes(chosen)
+      const b=button('',()=>{
+        if(folder)return make?garage(make,c.line):garage(c.make)
+        update({car:c.id})
+        closeEditor()
+      })
+      if(folder)b.dataset.folder=dir
+      else b.dataset.car=c.id
+      selected(b,hot)
+      const img=new Image()
+      img.alt=''
+      img.loading=hot?'eager':'lazy'
+      img.decoding='async'
+      img.src=(hot?chosen:c).photo
+      const title=document.createElement('b'),sub=document.createElement('span')
+      title.textContent=folder?dir:!make&&!searching?c.make:c.name
+      sub.textContent=folder?subset.length+' cars':searching?c.make+' · '+c.sub:!make?c.name:c.sub
+      b.append(img,title,sub)
+      if(folder)b.insertAdjacentHTML('beforeend',icon('arrow'))
+      else{
+        const tag=document.createElement('small')
+        tag.textContent=c.category
+        b.append(tag)
+      }
+      fragment.append(b)
+    }
+    if(!available.length){
+      const empty=document.createElement('p')
+      empty.textContent='No matching cars. Try a shorter name.'
+      fragment.append(empty)
+    }
+    list.replaceChildren(fragment)
   }
-  focusCurrent()
+  query.oninput=()=>{results();detail.scrollTop=0}
+  query.onkeydown=e=>{
+    if(e.key==='Escape'&&query.value){
+      e.preventDefault()
+      query.value=''
+      results()
+    }else if(e.key==='ArrowDown'||e.key==='Enter'){
+      e.preventDefault()
+      list.querySelector('button')?.focus()
+    }
+  }
+  results()
+  const selectedCar=list.querySelector('[aria-pressed=true]')
+  if(selectedCar){
+    selectedCar.focus({preventScroll:true})
+    if(selectedCar.offsetTop>detail.clientHeight*.78)selectedCar.scrollIntoView({block:'center'})
+  }
 }
 function circuits(){
   header('Circuits')
@@ -245,7 +293,7 @@ function controls(){
   content.append(practice,help)
   const items=matchMedia('(pointer:coarse)').matches
     ?[['Wheel','Steering and calibration'],['Tilt','Turn your phone left or right'],['Right half','Hold to accelerate in Tilt'],['Left half','Hold to brake in Tilt'],['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Race','Set up a race']]
-    :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Multiplayer']]
+    :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Parking brake'],['U','Multiplayer']]
   for(const [binding,text] of items){
     const k=document.createElement('kbd'),desc=document.createElement('span')
     k.textContent=binding

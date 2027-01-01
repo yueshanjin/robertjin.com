@@ -16,7 +16,7 @@ export function initialWeather(href,saved){
   return [new URL(href).searchParams.get('weather'),prior].find(k=>Object.hasOwn(conditions,k))??'rain'
 }
 
-export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist){
+export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist,touch=false){
   const url=new URL(href),q=url.searchParams
   const invitation=/^#race=([A-Z2-9]{8})$/i.exec(url.hash)?.[1].toUpperCase()
   let s
@@ -34,7 +34,7 @@ export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist)
     car:known(cars,q.get('car'),s?.car,lastCar,'rb19-oracle'),
     circuit:known(tracks,q.get('circuit'),s?.circuit,'spa'),
     weather:initialWeather(href,saved),
-    quality:read('quality',Object.keys(options.quality),'high')
+    quality:read('quality',Object.keys(options.quality),touch?'auto':'high')
   }
   for(const [key,defaultValue] of Object.entries({size:20,laps:3,view:'chase',difficulty:'hard',assist:'high'})){
     const candidate=q.get(key==='size'?'grid':key)??s?.[key]

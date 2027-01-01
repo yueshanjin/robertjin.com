@@ -1,5 +1,5 @@
 import {cities} from './cities.js?atlas=1'
-import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=5'
+import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=7'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -87,6 +87,7 @@ function route(venue){
 
 let cars,tracks,chosen,state,track,mode,page,invitation,active
 let panelReturn=null
+const touch=matchMedia('(pointer: coarse)').matches
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const cues=new WeakMap()
 function cue(el,x=12){
@@ -162,7 +163,7 @@ function update(changes={}){
   track=explore?cities.find(c=>c.id===state.city):tracks.find(c=>c.id===state.circuit)
   if(chosen.key!=='f1'&&state.view==='onboard')state.view='cockpit'
   mode=state.mode
-  presentWeather(state.weather)
+  if(!hub.hidden)presentWeather(state.weather)
   for(const b of document.querySelectorAll('[data-mode]'))selected(b,b.dataset.mode===mode)
   const online=mode==='multi',solo=mode==='trial',stage=track.open
   const field=online?'2–6 drivers':stage?'Timed stage':state.size+' cars'
@@ -181,10 +182,10 @@ function update(changes={}){
   $('launch').firstElementChild.textContent=explore?'Start driving':online?'Open lobby':solo?'Start session':stage?'Start stage':'Start race'
   $('car').textContent=chosen.name
   $('model').textContent=chosen.sub
-  if(lastCar!==chosen)$('carPic').src=chosen.photo
+  if(!hub.hidden&&(lastCar!==chosen||!$('carPic').hasAttribute('src')))$('carPic').src=chosen.photo
   $('track').textContent=track.name
   $('distance').textContent=explore?track.street:track.country+'   /   '+track.km.toFixed(3)+' km'
-  if(lastTrack!==track)$('map').replaceChildren(route(track))
+  if(!hub.hidden&&(lastTrack!==track||!$('map').firstChild))$('map').replaceChildren(route(track))
   if(lastMode&&lastMode!==mode)cue($('event'),formats.indexOf(mode)>formats.indexOf(lastMode)?16:-16)
   if(lastTrack&&lastTrack!==track)cue($('venue'))
   if(lastCar&&lastCar!==chosen)cue($('vehicle'))
@@ -195,8 +196,11 @@ function update(changes={}){
 
 function closeEditor(){
   editor.close()
+  detail.replaceChildren()
+  $('previous').onclick=null
   page=null
   if(panelReturn?.isConnected)panelReturn.focus({preventScroll:true})
+  panelReturn=null
 }
 function header(text,prev){
   if(detail.childElementCount)cue(detail)
@@ -460,7 +464,9 @@ async function enter(){
   s.frame.classList.add('live')
   $('cancel').disabled=true
   await motion('out')
+  if(s.phase!=='revealing')return
   curtain.hidden=true
+  $('loadingMap').replaceChildren()
   s.phase='driving'
   s.frame.inert=false
   s.frame.focus()
@@ -475,8 +481,11 @@ async function finish(car,lesson){
   if(home)await cover('home')
   else await s.covered
   s.frame.remove()
+  hub.hidden=false
   if(teaching&&car)dismissTutorial(lesson)
-  if(!teaching&&cars.some(c=>c.id===car))update({car})
+  update(!teaching&&cars.some(c=>c.id===car)?{car}:{})
+  $('retry').hidden=true
+  $('loadingMap').replaceChildren()
   teaching=false
   $('cancel').disabled=true
   await motion('out')
@@ -485,15 +494,24 @@ async function finish(car,lesson){
   active=null
   $('launch').focus({preventScroll:true})
 }
-function failed(){
-  if(!active||active.phase!=='loading')return
-  clearTimeout(active.timeout)
+function failed(lost=false){
+  const s=active
+  if(!s||s.phase==='leaving'||s.phase==='failed')return
+  clearTimeout(s.timeout)
+  if(curtain.hidden||s.phase==='revealing')s.covered=cover('start')
+  s.phase='failed'
+  s.frame.remove()
   curtain.classList.add('stalled')
-  $('loadingLabel').textContent='Session unavailable'
-  $('loadingText').textContent='Check your connection and WebGL support, then try again.'
+  $('loadingLabel').textContent=lost?'Graphics interrupted':'Session unavailable'
+  $('loadingText').textContent=lost?'Restart this session with reduced graphics. Your saved settings will stay the same.':'Check your connection and WebGL support, then try again.'
+  $('cancel').disabled=false
+  $('retry').hidden=false
+  $('retry').focus({preventScroll:true})
 }
-function start(training=false){
-  if(!state||active||hub.inert||editor.open)return
+function start(training=false,retry=false){
+  if(!state||editor.open)return
+  if(retry?active?.phase!=='failed':active||hub.inert)return
+  $('retry').hidden=true
   teaching=training
   const session=training?{...state,circuit:'spa',mode:'trial',difficulty:'easy',assist:'high',view:'chase',weather:'day'}:state
   const venue=training?tracks.find(t=>t.id==='spa'):track
@@ -514,8 +532,22 @@ function start(training=false){
   f.allow='fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope'
   const launchURL=new URL(gameLink(session,venue,game,session.mode==='multi'?invitation:''))
   if(training)launchURL.searchParams.set('tutorial','')
+  // This retry is session-only. Keep the driver's saved graphics preference.
+  if(retry){
+    launchURL.searchParams.set('quality','low')
+    launchURL.searchParams.set('low','')
+  }
   f.src=launchURL.href
   active={frame:f,phase:'loading',covered:cover('start'),timeout:setTimeout(failed,110000)}
+  const s=active
+  if(touch)s.covered.then(()=>{
+    if(active!==s||s.phase==='leaving')return
+    hub.hidden=true
+    incoming=null
+    $('panorama').replaceChildren()
+    $('carPic').removeAttribute('src')
+    $('map').replaceChildren()
+  })
   document.body.append(f)
   $('cancel').disabled=false
   $('cancel').focus({preventScroll:true})
@@ -525,6 +557,7 @@ window.addEventListener('message',e=>{
   switch(e.data?.type){
     case 'worldgp:ready':enter();break
     case 'worldgp:error':failed();break
+    case 'worldgp:lost':failed(true);break
     case 'worldgp:assist':if(!teaching)selectAssist(e.data.assist);break
     case 'worldgp:home':finish(e.data.car,e.data.lesson);break
   }
@@ -548,6 +581,7 @@ document.querySelector('.tools a').onclick=async e=>{
   location.assign(target)
 }
 $('cancel').onclick=()=>finish()
+$('retry').onclick=()=>start(teaching,true)
 $('launch').onclick=()=>start()
 $('learn').onclick=()=>start(true)
 $('skipIntro').onclick=()=>{dismissTutorial('skipped');$('launch').focus()}
@@ -604,7 +638,7 @@ async function boot(){
   const [fleet,venues]=await Promise.all([load('fleet.json?v=38'),load('circuits/venues.json')])
   cars=fleet
   tracks=venues
-  const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey))
+  const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey),touch)
   state=data.state
   invitation=data.invitation
   for(const [id,[name,symbol]] of Object.entries(conditions)){

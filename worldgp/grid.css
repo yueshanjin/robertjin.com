@@ -158,6 +158,8 @@ iframe:not(.live){opacity:0;pointer-events:none}
 .meter:before{content:'';display:block;width:43%;height:100%;background:linear-gradient(90deg,#ff343a, #ff343a 84%,transparent 84% 86%,#ff4f56 86% 94%,transparent 94% 96%,#fff 96%);animation:load 1.35s ease-in-out infinite}
 .stalled .meter:before{animation:none;background:var(--red)}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(240%)}}
+#retry{background:var(--red);color:#fff;font-weight:675;font-size:14px;min-height:44px;padding:0 16px;margin-right:18px}
+#retry:hover{background:#d82230}
 #cancel{display:inline-flex;align-items:center;gap:9px;font-weight:585;font-size:14px;min-height:44px;color:#d7dfec}
 #cancel svg{width:18px}
 #cancel:hover{color:white}

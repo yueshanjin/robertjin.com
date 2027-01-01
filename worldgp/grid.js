@@ -244,7 +244,7 @@ function controls(){
   help.textContent='Practice at Spa in daylight with steering assist. Your race setup stays saved.'
   content.append(practice,help)
   const items=matchMedia('(pointer:coarse)').matches
-    ?[['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Race','Set up a race']]
+    ?[['Wheel','Steering and calibration'],['Tilt','Turn your phone left or right'],['Right half','Hold to accelerate in Tilt'],['Left half','Hold to brake in Tilt'],['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Race','Set up a race']]
     :[['W / ↑','Accelerate'],['Space','Brake'],['S / ↓','Slow down or reverse'],['A D / ← →','Steer'],['R','Rejoin nearby'],['V','Camera views'],['M','Switch vehicle'],['L','Headlights'],['N','Weather'],['G','Race menu'],['P','Multiplayer']]
   for(const [binding,text] of items){
     const k=document.createElement('kbd'),desc=document.createElement('span')
@@ -297,7 +297,7 @@ function start(training=false){
   $('loadingText').textContent='Preparing '+chosen.name+'…'
   const f=document.createElement('iframe')
   f.title='World GP race'
-  f.allow='fullscreen; autoplay; clipboard-write; gamepad'
+  f.allow='fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope'
   const launchURL=new URL(gameLink(session,venue,game,session.mode==='multi'?invitation:''))
   if(training)launchURL.searchParams.set('tutorial','')
   f.src=launchURL.href

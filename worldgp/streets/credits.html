@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1524">
+<title>Street maps · World GP</title>
+<link rel="icon" href="../mark.svg">
+<style>
+@font-face{font-family:Saira;src:url(../../fonts/saira-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body{margin:0;background:#0b111b;color:#dbe4ee;font:16px/1.55 Saira,Arial,sans-serif}
+header{background:linear-gradient(90deg,#080f1b 4%,#070d17ba 65%),url(pittsburgh.svg) center 48%/cover}
+main,section{max-width:720px;margin:auto;padding:32px max(22px,5vw) 52px}
+header img{width:154px}
+h1{margin:54px 0 0;color:#fff;font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-.04em}
+h2{font-size:20px;color:white;margin:24px 0 6px}
+h2:first-child{margin-top:0}
+p{margin:.4em 0 1em}
+a{color:white;text-decoration-color:#ff5058;text-underline-offset:4px}
+a:hover{color:#ff7278}
+summary{cursor:pointer;font-weight:620;padding:13px 0}
+details{border-top:1px solid #354050}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#bdcde1}
+</style>
+<header><section><a href="../?mode=explore"><img src="../wordmark.svg" alt="World GP"></a><h1>Street maps</h1></section></header>
+<main>
+<h2>Cartography &amp; routing</h2>
+<p>World GP adapts <a href="https://anvaka.github.io/city-roads/">City Roads</a> and the <a href="https://anvaka.github.io/ngraph.path.demo/#?graph=amsterdam-roads">ngraph.path demo</a> by <strong>Andrei Kashcha (anvaka)</strong>. Both projects are available under the MIT license.</p>
+<p>We adapted the street projection and SVG export to our own tile grid. The red dot marks your starting lane. The red line is a preview of nearby connected streets, computed with ngraph.graph and ngraph.path at build time. In Free Drive you can take any turn.</p>
+<h2>Map data</h2>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Vector tiles provided by <a href="https://openfreemap.org/">OpenFreeMap</a> using <a href="https://openmaptiles.org/">OpenMapTiles</a>.</p>
+<h2>Source &amp; licenses</h2>
+<details><summary>city-roads · a665d397</summary>
+<a href="https://github.com/anvaka/city-roads/tree/a665d3977796578c79b1561f48f142665f1abcf8">Source on GitHub ↗</a>
+<pre>MIT License
+
+Copyright (c) 2020-2026 Andrei Kashcha
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<details><summary>ngraph.path.demo · 9dee8451</summary>
+<a href="https://github.com/anvaka/ngraph.path.demo/tree/9dee8451d0070cc50563f056bcf2ce9391ce6fa8">Source on GitHub ↗</a>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2017-2025 Andrei Kashcha
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<details><summary>ngraph.path · 1.6.1</summary>
+<a href="https://github.com/anvaka/ngraph.path">Source on GitHub ↗</a>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2017-2025 Andrei Kashcha
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<details><summary>ngraph.graph · 20.1.2</summary>
+<a href="https://github.com/anvaka/ngraph.graph">Source on GitHub ↗</a>
+<pre>Copyright (c) 2013 - 2026, Andrei Kashcha
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+  Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+  Redistributions in binary form must reproduce the above copyright notice, this
+  list of conditions and the following disclaimer in the documentation and/or
+  other materials provided with the distribution.
+
+  Neither the name of the Andrei Kashcha nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details>
+<details><summary>ngraph.events · 1.4.0</summary>
+<a href="https://github.com/anvaka/ngraph.events">Source on GitHub ↗</a>
+<pre>Copyright (c) 2013-2025 Andrei Kashcha
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+  Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+  Redistributions in binary form must reproduce the above copyright notice, this
+  list of conditions and the following disclaimer in the documentation and/or
+  other materials provided with the distribution.
+
+  Neither the name of the Andrei Kashcha nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details>
+</main>
+</html>

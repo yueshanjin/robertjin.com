@@ -1,5 +1,5 @@
-import {cities} from './cities.js'
-import {initialState, gameLink, conditions, formats, options, circuitType} from './session.js'
+import {cities} from './cities.js?atlas=1'
+import {initialState, gameLink, conditions, formats, options, circuitType} from './session.js?atlas=1'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -32,25 +32,39 @@ function button(text,action,label){
 }
 const selected=(b,isSelected)=>b.setAttribute('aria-pressed',isSelected)
 const distinct=a=>Array.from(new Set(a))
+// Each city uses a full-width, lazy SVG plate. Keeping the three dense
+// street layers in an image lets the browser reuse them while the pin and
+// departure trace move independently at the display's native resolution.
+function streetPlan(city,selectedCard){
+  const plate=document.createElement('span')
+  plate.className='street-plan'
+  plate.setAttribute('aria-hidden','true')
+  const img=new Image()
+  img.alt=''
+  img.loading=selectedCard===false?'lazy':'eager'
+  img.decoding='async'
+  img.src='streets/'+city.id+'.svg'
+  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  overlay.setAttribute('viewBox','0 0 3200 1800')
+  if(selectedCard===undefined)overlay.setAttribute('preserveAspectRatio','xMidYMid slice')
+  const trace=document.createElementNS(overlay.namespaceURI,'path')
+  trace.setAttribute('d',city.routes[0])
+  trace.setAttribute('pathLength','1')
+  const pin=document.createElementNS(overlay.namespaceURI,'circle')
+  pin.setAttribute('cx',city.start[0])
+  pin.setAttribute('cy',city.start[1])
+  pin.setAttribute('r',selectedCard===undefined?'86':'44')
+  overlay.append(trace,pin)
+  plate.append(img,overlay)
+  return plate
+}
+
 function route(venue){
+  if(venue.routes)return streetPlan(venue)
   const map=document.createElementNS('http://www.w3.org/2000/svg','svg')
   map.setAttribute('viewBox','0 0 200 130')
   map.setAttribute('aria-hidden','true')
   map.classList.add('path')
-  if(venue.routes){
-    map.classList.add('streets')
-    for(const d of venue.routes){
-      const segment=document.createElementNS(map.namespaceURI,'path')
-      segment.setAttribute('d',d)
-      map.append(segment)
-    }
-    const pin=document.createElementNS(map.namespaceURI,'circle')
-    pin.setAttribute('cx','100')
-    pin.setAttribute('cy','65')
-    pin.setAttribute('r','8')
-    map.append(pin)
-    return map
-  }
   const line=document.createElementNS(map.namespaceURI,'path')
   line.setAttribute('d',venue.path)
   map.append(line)
@@ -274,14 +288,18 @@ function circuits(){
     const b=button('',()=>{update(explore?{city:v.id}:{circuit:v.id});closeEditor()})
     b.dataset[explore?'city':'course']=v.id
     selected(b,v===track)
-    const img=new Image()
-    img.src=explore?game+'/'+v.photo:'circuits/'+v.id+'.webp'
-    img.loading=v===track?'eager':'lazy'
-    img.alt=''
+    if(explore)b.append(streetPlan(v,v===track))
+    else{
+      const img=new Image()
+      img.src='circuits/'+v.id+'.webp'
+      img.loading=v===track?'eager':'lazy'
+      img.alt=''
+      b.append(img,route(v))
+    }
     const label=document.createElement('span'),title=document.createElement('b')
     title.textContent=v.name
     label.textContent=explore?v.street:v.country+'   /   '+v.km.toFixed(3)+' km'+(v.open?'   /   Stage':'')
-    b.append(img,title,label,route(v))
+    b.append(title,label)
     grid.append(b)
   }
   focusCurrent()

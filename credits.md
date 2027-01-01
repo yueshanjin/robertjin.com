@@ -444,3 +444,9 @@ The models below were scaled and aligned, fitted with moving wheels, adapted for
 - `zr1-25` · [2025 Chevrolet Corvette ZR1](https://sketchfab.com/3d-models/2025-chevrolet-corvette-zr1-9df7e489a49c4820b09d3fdde7271e78) by [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - `mac26` · [2026 Cadillac MAC-26](https://sketchfab.com/3d-models/2026-cadillac-mac-26-95bcd37aa7c649779efc33b90b6c023e) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 - `sf26` · [2026 Ferrari SF-26](https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7) by [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) · [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## World GP street maps
+
+The 13 city plates and driving maps adapt [City Roads](https://github.com/anvaka/city-roads/tree/a665d3977796578c79b1561f48f142665f1abcf8) and the [ngraph.path demo](https://github.com/anvaka/ngraph.path.demo/tree/9dee8451d0070cc50563f056bcf2ce9391ce6fa8) by Andrei Kashcha (anvaka), both MIT. The offline compiler walks the local projected ways, clips the tile overlap, exports SVG layers, and finds a connected departure preview using [ngraph.path](https://github.com/anvaka/ngraph.path) (MIT) and [ngraph.graph](https://github.com/anvaka/ngraph.graph) (BSD-3-Clause).
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, via [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/). [Full copyright notices and licenses](https://robertjin.com/worldgp/streets/credits.html).

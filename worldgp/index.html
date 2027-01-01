@@ -19,8 +19,8 @@
     }
   </script>
   <link rel="preload" href="art/gp.webp" as="image">
-  <link rel="stylesheet" href="grid.css">
-  <script type="module" src="grid.js"></script>
+  <link rel="stylesheet" href="grid.css?atlas=1">
+  <script type="module" src="grid.js?atlas=1"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -82,13 +82,17 @@
       </button>
       <div id="conditions"><span class="caption" id="weatherTitle">Conditions</span><div id="weather" role="group" aria-label="Conditions"></div></div>
     </section>
-    <a href="https://www.openstreetmap.org/copyright" id="map-source" target="_blank" rel="noopener" hidden>OpenFreeMap · © OpenStreetMap contributors</a>
+    <div id="map-source" hidden><a href="streets/credits.html" target="_blank" rel="noopener">Map credits</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
   </main>
   <dialog id="editor" aria-labelledby="heading">
     <section class="panel">
       <div class="bar"><button id="previous" aria-label="Back"><svg><use href="#back"/></svg></button><h2 id="heading"></h2>
       <button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
       <div id="detail"></div>
+      <footer class="street-source">
+        <a href="streets/credits.html" target="_blank" rel="noopener">City Roads &amp; ngraph.path · Andrei Kashcha</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </footer>
     </section>
   </dialog>
   <div id="loading" role="status" hidden>

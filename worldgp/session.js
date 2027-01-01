@@ -1,4 +1,4 @@
-import {cities} from './cities.js'
+import {cities} from './cities.js?atlas=1'
 export const formats=['gp','trial','multi','explore']
 export const conditions={day:['Day','sun'],rain:['Rain','rain'],sunset:['Sunset','sunset'],midnight:['Night','night']}
 export const options={

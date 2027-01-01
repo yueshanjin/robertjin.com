@@ -340,20 +340,35 @@ function circuits(){
   }
   focusCurrent()
 }
+const assistHints={
+  off:'Manual steering and braking',
+  light:'Gentle guidance · later braking',
+  high:'Line guidance · stronger braking',
+}
 function setup(){
   header($('setupLabel').textContent)
   const content=makeGrid('fields')
-  for(const [key,title] of Object.entries({size:'Grid',laps:'Distance',difficulty:'Difficulty',assist:'Steering assist',view:'Camera',quality:'Graphics'})){
+  for(const [key,title] of Object.entries({size:'Grid',laps:'Distance',difficulty:'Difficulty',assist:'Circuit assist',view:'Camera',quality:'Graphics'})){
     if((key==='size'||key==='laps')&&(mode!=='gp'||track.open))continue
     const field=document.createElement('fieldset')
     const legend=document.createElement('legend')
     legend.textContent=title
     field.append(legend)
+    let hint
+    if(key==='assist'){
+      legend.className='assist-label'
+      hint=document.createElement('span')
+      hint.setAttribute('aria-live','polite')
+      hint.textContent=assistHints[state.assist]
+      legend.append(hint)
+    }
     for(const [id,name] of Object.entries(options[key])){
       if(id==='onboard'&&chosen.key!=='f1')continue
       const b=button(name,()=>{
-        if(key==='assist')selectAssist(id)
-        else update({[key]:typeof state[key]==='number'?Number(id):id})
+        if(key==='assist'){
+          selectAssist(id)
+          hint.textContent=assistHints[id]
+        }else update({[key]:typeof state[key]==='number'?Number(id):id})
         for(const cell of field.querySelectorAll('button'))selected(cell,cell===b)
       })
       b.dataset[key]=id
@@ -372,7 +387,7 @@ function controls(){
   const practice=button('Start driving tutorial',()=>{closeEditor();start(true)})
   practice.className='practice'
   const help=document.createElement('p')
-  help.textContent='Practice at Spa in daylight with steering assist. Your race setup stays saved.'
+  help.textContent='Practice at Spa in daylight with circuit assist on High. Your race setup stays saved.'
   content.append(practice,help)
   const items=matchMedia('(pointer:coarse)').matches
     ?[['Wheel','Steering and calibration'],['Tilt','Turn your phone left or right'],['Right half','Hold to accelerate in Tilt'],['Left half','Hold to brake in Tilt'],['↑','Accelerate'],['↓','Brake or reverse'],['Left stick','Steer'],['Rejoin','Return to the track'],['Camera','Change view'],['Vehicles','Switch car'],['Assist','Cycle Off / Light / High'],['Race','Set up a race']]

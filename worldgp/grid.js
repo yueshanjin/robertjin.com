@@ -1,3 +1,4 @@
+import {cities} from './cities.js'
 import {initialState, gameLink, conditions, formats, options, circuitType} from './session.js'
 
 const $=id=>document.getElementById(id)
@@ -36,6 +37,20 @@ function route(venue){
   map.setAttribute('viewBox','0 0 200 130')
   map.setAttribute('aria-hidden','true')
   map.classList.add('path')
+  if(venue.routes){
+    map.classList.add('streets')
+    for(const d of venue.routes){
+      const segment=document.createElementNS(map.namespaceURI,'path')
+      segment.setAttribute('d',d)
+      map.append(segment)
+    }
+    const pin=document.createElementNS(map.namespaceURI,'circle')
+    pin.setAttribute('cx','100')
+    pin.setAttribute('cy','65')
+    pin.setAttribute('r','8')
+    map.append(pin)
+    return map
+  }
   const line=document.createElementNS(map.namespaceURI,'path')
   line.setAttribute('d',venue.path)
   map.append(line)
@@ -58,12 +73,21 @@ const remember=()=>{
     const key=field==='size'?'grid':field
     if(url.searchParams.has(key))url.searchParams.set(key,value)
   }
+  if(mode==='explore'){
+    url.searchParams.delete('circuit')
+    url.searchParams.set('city',state.city)
+    url.searchParams.set('mode',mode)
+  }else if(url.searchParams.has('city')){
+    url.searchParams.delete('city')
+    url.searchParams.set('circuit',state.circuit)
+  }
   if(url.href!==location.href)history.replaceState(history.state,'',url)
 }
 function update(changes={}){
   Object.assign(state,changes)
   chosen=cars.find(c=>c.id===state.car)
-  track=tracks.find(c=>c.id===state.circuit)
+  const explore=state.mode==='explore'
+  track=explore?cities.find(c=>c.id===state.city):tracks.find(c=>c.id===state.circuit)
   if(chosen.key!=='f1'&&state.view==='onboard')state.view='cockpit'
   if(mode!==state.mode){
     mode=state.mode
@@ -83,19 +107,22 @@ function update(changes={}){
   const online=mode==='multi',solo=mode==='trial',stage=track.open
   const field=online?'2–6 drivers':stage?'Timed stage':state.size+' cars'
   $('training').hidden=online||learnt
-  $('kind').textContent=online?'Private room':solo?'Solo session':stage?'Point to point':'Single player'
+  $('kind').textContent=explore?'Open world':online?'Private room':solo?'Solo session':stage?'Point to point':'Single player'
   $('headline').textContent=circuitType(state,track)
-  $('summary').textContent=[
+  $('summary').textContent=explore?[track.name,conditions[state.weather][0],options.view[state.view]].join('   /   '):[
     online?invitation?'Invite · '+invitation:field:solo?stage?'One run':'Flying laps':field,
     !online&&!solo&&!stage&&state.laps+(state.laps===1?' lap':' laps'),
     online?'Host sets distance':!solo&&!stage?options.difficulty[state.difficulty]:options.view[state.view]
   ].filter(Boolean).join('   /   ')
-  $('launch').firstElementChild.textContent=online?'Open lobby':solo?'Start session':stage?'Start stage':'Start race'
+  $('setupLabel').textContent=explore?'Drive setup':'Race setup'
+  $('destination').textContent=explore?'City':'Circuit'
+  $('map-source').hidden=!explore
+  $('launch').firstElementChild.textContent=explore?'Start driving':online?'Open lobby':solo?'Start session':stage?'Start stage':'Start race'
   $('car').textContent=chosen.name
   $('model').textContent=chosen.sub
   $('carPic').src=chosen.photo
   $('track').textContent=track.name
-  $('distance').textContent=track.country+'   /   '+track.km.toFixed(3)+' km'
+  $('distance').textContent=explore?track.street:track.country+'   /   '+track.km.toFixed(3)+' km'
   $('map').replaceChildren(route(track))
   for(const b of $('weather').children)selected(b,b.value===state.weather)
   $('launch').disabled=false
@@ -240,26 +267,27 @@ function garage(make,line){
   }
 }
 function circuits(){
-  header('Circuits')
-  const grid=makeGrid('routes')
-  for(const v of tracks){
-    const b=button('',()=>{update({circuit:v.id});closeEditor()})
-    b.dataset.course=v.id
+  const explore=mode==='explore'
+  header(explore?'City streets':'Circuits')
+  const grid=makeGrid(explore?'routes street-grid':'routes')
+  for(const v of explore?cities:tracks){
+    const b=button('',()=>{update(explore?{city:v.id}:{circuit:v.id});closeEditor()})
+    b.dataset[explore?'city':'course']=v.id
     selected(b,v===track)
     const img=new Image()
-    img.src='circuits/'+v.id+'.webp'
+    img.src=explore?game+'/'+v.photo:'circuits/'+v.id+'.webp'
     img.loading=v===track?'eager':'lazy'
     img.alt=''
     const label=document.createElement('span'),title=document.createElement('b')
     title.textContent=v.name
-    label.textContent=v.country+'   /   '+v.km.toFixed(3)+' km'+(v.open?'   /   Stage':'')
+    label.textContent=explore?v.street:v.country+'   /   '+v.km.toFixed(3)+' km'+(v.open?'   /   Stage':'')
     b.append(img,title,label,route(v))
     grid.append(b)
   }
   focusCurrent()
 }
 function setup(){
-  header('Race setup')
+  header($('setupLabel').textContent)
   const content=makeGrid('fields')
   for(const [key,title] of Object.entries({size:'Grid',laps:'Distance',difficulty:'Difficulty',assist:'Steering assist',view:'Camera',quality:'Graphics'})){
     if((key==='size'||key==='laps')&&(mode!=='gp'||track.open))continue
@@ -344,7 +372,7 @@ function start(training=false){
   $('loadingLabel').textContent=training?'Driving tutorial':track.name
   $('loadingText').textContent='Preparing '+chosen.name+'…'
   const f=document.createElement('iframe')
-  f.title='World GP race'
+  f.title=session.mode==='explore'?'World GP Free Drive':'World GP race'
   f.allow='fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope'
   const launchURL=new URL(gameLink(session,venue,game,session.mode==='multi'?invitation:''))
   if(training)launchURL.searchParams.set('tutorial','')

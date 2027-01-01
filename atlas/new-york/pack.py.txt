@@ -53,6 +53,9 @@ def render(i,j):
     polygons('landcover',tex,lambda k:dict(wood=2,grass=1,rock=6,sand=7,wetland=2).get(k))
     water=Image.new('L',(N,N))
     polygons('water',water,lambda k:1)
+    # Keep the same road axes as the surface raster, in native tile coordinates.
+    # Bridges have independent decks. Do not project a tunnel onto the street.
+    axes=bytearray()
     draw=ImageDraw.Draw(tex)
     for layer in (0,1,2):
         for f in feats('transportation'):
@@ -61,6 +64,9 @@ def render(i,j):
             width,color=rules[p['class']]
             if layer==2 and color!=8:continue
             for line in parts(f,'LineString'):
+                if layer==0 and color<=10 and len(line)>1:
+                    axes.extend(struct.pack('<HH',len(line),width))
+                    for x,z in line:axes.extend(struct.pack('<hh',round(x),round(z)))
                 w=round(width*N/pitch)
                 draw.line(scale(line),fill=(13 if layer==0 else 14 if layer==2 else color),
                           width=1 if layer==2 else w+3 if layer==0 else w,joint='curve')
@@ -110,7 +116,7 @@ def render(i,j):
             blocks.extend(struct.pack('<HHHH',len(ring),round(min_h*10),round(h*10),seed))
             for a,b in ring:blocks.extend(struct.pack('<hh',int(a),int(b)))
             tot+=1
-    body=struct.pack('<I',tot)+g.tobytes()+blocks
+    body=struct.pack('<I',tot)+g.tobytes()+blocks+axes+struct.pack('<I',len(axes))
     (out/f'{i}-{j}.bin').write_bytes(zlib.compress(body,8))
     return tot
 

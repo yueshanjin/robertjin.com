@@ -1,4 +1,5 @@
-export const formats=['gp','trial','multi']
+import {cities} from './cities.js'
+export const formats=['gp','trial','multi','explore']
 export const conditions={day:['Day','sun'],rain:['Rain','rain'],sunset:['Sunset','sunset'],midnight:['Night','night']}
 export const options={
   size:{5:'5 cars',20:'20 cars'},laps:{1:'1 lap',3:'3 laps',5:'5 laps'},
@@ -16,7 +17,10 @@ export function initialState(href,saved,lastCar,cars,tracks){
   const known=(items,...ids)=>ids.find(id=>items.some(c=>c.id===id))||items[0].id
   const read=(key,values,fallback)=>[q.get(key),s?.[key]].find(k=>values.includes(k))??fallback
   const state={
-    mode:invitation||q.has('race')?'multi':read('mode',formats,'gp'),
+    mode:invitation||q.has('race')?'multi':
+      q.has('city')&&!q.has('mode')&&!q.has('circuit')?'explore':
+      q.has('circuit')&&!q.has('mode')&&s?.mode==='explore'?'gp':read('mode',formats,'gp'),
+    city:known(cities,q.get('city'),s?.city,'pittsburgh'),
     car:known(cars,q.get('car'),s?.car,lastCar,'rb19-oracle'),
     circuit:known(tracks,q.get('circuit'),s?.circuit,'spa'),
     weather:read('weather',Object.keys(conditions),'rain')
@@ -28,13 +32,17 @@ export function initialState(href,saved,lastCar,cars,tracks){
   }
   return {state,invitation}
 }
-export const circuitType=(s,t)=>s.mode==='multi'?'Multiplayer':s.mode==='trial'?'Time Trial':t.open?'Rally Stage':'Grand Prix'
+export const circuitType=(s,t)=>s.mode==='explore'?'Free Drive':s.mode==='multi'?'Multiplayer':s.mode==='trial'?'Time Trial':t.open?'Rally Stage':'Grand Prix'
 
 export function gameLink(state,track,origin,invitation){
   const {car,circuit,weather,view,difficulty,assist,mode,quality,laps,size}=state
   const url=new URL('/',origin)
   url.search=new URLSearchParams({fly:'',worldgp:'',circuit,car,weather,view,difficulty,assist})
   if(quality==='low')url.searchParams.set('low','')
+  if(mode==='explore'){
+    url.searchParams.delete('circuit')
+    url.searchParams.set('city',state.city)
+  }
   if(mode==='gp'){
     url.searchParams.set('grid',size)
     url.searchParams.set('laps',track.open?1:laps)

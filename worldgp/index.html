@@ -4,13 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090c10">
-  <meta name="description" content="World GP by Robert Jin. Drive a time trial, line up on a 20-car grid or race with friends across 14 courses.">
+  <meta name="description" content="World GP by Robert Jin. Drive a time trial, line up on a 20-car grid or race with friends across 14 courses. Explore 13 cities in Free Drive.">
   <title>World GP · Robert Jin</title>
   <link rel="canonical" href="https://worldgp.robertjin.com/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:title" content="World GP">
   <meta property="og:description" content="From Spa to the streets of Monaco. Pick a car and take the grid.">
   <meta property="og:image" content="https://robertjin.com/worldgp/art/gp.webp">
+  <script>
+    // Motion sensors need a secure top-level document, including on older
+    // plain HTTP links to the standalone menu. Keep the setup and room code.
+    if(location.hostname==='worldgp.robertjin.com'&&location.protocol==='http:'){
+      location.replace('https://robertjin.com/worldgp/'+location.search+location.hash)
+    }
+  </script>
   <link rel="preload" href="art/gp.webp" as="image">
   <link rel="stylesheet" href="grid.css">
   <script type="module" src="grid.js"></script>
@@ -19,6 +26,7 @@
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
     <symbol id="race" viewBox="0 0 24 24"><path d="M3 21 7 3h15l-3 13H4"/><path stroke="none" fill="currentColor" d="M7 3h5l-1 4.4H6Zm4 4.4h5l-1 4.3h-5Zm6-4.4h5l-1 4.4h-5ZM5 11.7h5l-1 4.3H4Zm10 0h5L19 16h-5Z"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m16.7 7.3-3 6.4-6.4 3 3-6.4z"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.4"/><path d="M9 2h6M12 2v3m6 2 2-2m-8 5v4l3 2"/></symbol>
     <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.8"/><path d="M2 20q0-5.5 7-5.5t7 5.5M16 4.5a3.6 3.6 0 0 1 0 7M18 15q4 .7 4 5"/></symbol>
     <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
@@ -41,6 +49,7 @@
         <button data-mode="gp" aria-pressed="true"><svg><use href="#race"/></svg>Grand Prix</button>
         <button data-mode="trial"><svg><use href="#clock"/></svg>Time Trial</button>
         <button data-mode="multi"><svg><use href="#people"/></svg>Multiplayer</button>
+        <button data-mode="explore"><svg><use href="#compass"/></svg>Free Drive</button>
       </nav>
       <div class="tools">
         <button data-page="controls" aria-label="Controls" title="Controls"><svg><use href="#keys"/></svg></button>
@@ -54,25 +63,26 @@
       <p id="summary">Preparing the grid…</p>
       <div class="actions">
         <button id="launch" class="launch" disabled><span>Start race</span><svg><use href="#start"/></svg></button>
-        <button id="configure" data-page="setup"><svg><use href="#tune"/></svg>Race setup</button>
+        <button id="configure" data-page="setup"><svg><use href="#tune"/></svg><span id="setupLabel">Race setup</span></button>
       </div>
       <div id="training" hidden>
         <button id="learn"><svg><use href="#arrow"/></svg>Driving tutorial</button>
         <button id="skipIntro">Skip</button>
       </div>
     </section>
-    <section id="paddock" aria-label="Race selection">
+    <section id="paddock" aria-label="Driving setup">
       <button id="vehicle" data-page="garage">
         <span class="caption">Garage <svg><use href="#arrow"/></svg></span>
         <span class="name" id="car"></span>
         <span class="note" id="model"></span><img id="carPic" alt="">
       </button>
       <button id="venue" data-page="circuits">
-        <span class="caption">Circuit <svg><use href="#arrow"/></svg></span>
+        <span class="caption"><span id="destination">Circuit</span> <svg><use href="#arrow"/></svg></span>
         <span class="name" id="track"></span><span class="note" id="distance"></span><span id="map"></span>
       </button>
       <div id="conditions"><span class="caption" id="weatherTitle">Conditions</span><div id="weather" role="group" aria-label="Conditions"></div></div>
     </section>
+    <a href="https://www.openstreetmap.org/copyright" id="map-source" target="_blank" rel="noopener" hidden>OpenFreeMap · © OpenStreetMap contributors</a>
   </main>
   <dialog id="editor" aria-labelledby="heading">
     <section class="panel">

@@ -6,7 +6,7 @@ export const options={
   difficulty:{easy:'Easy',medium:'Medium',hard:'Hard'},
   assist:{off:'Off',light:'Light',high:'High'},
   view:{chase:'Chase',cockpit:'Cockpit',onboard:'T-cam',bumper:'Bumper'},
-  quality:{auto:'Auto',low:'Low'}
+  quality:{high:'High',auto:'Auto',low:'Low'}
 }
 
 // Start the right cover request while the vehicle and circuit lists load.
@@ -21,6 +21,9 @@ export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist)
   const invitation=/^#race=([A-Z2-9]{8})$/i.exec(url.hash)?.[1].toUpperCase()
   let s
   try{s=JSON.parse(saved)}catch{}
+  // The original menu saved Auto even if Graphics was never opened.
+  // Keep legacy Low, explicit links, and every choice from the new menu.
+  if(s?.quality==='auto'&&s.qualityVersion!==2)delete s.quality
   const known=(items,...ids)=>ids.find(id=>items.some(c=>c.id===id))||items[0].id
   const read=(key,values,fallback)=>[q.get(key),s?.[key]].find(k=>values.includes(k))??fallback
   const state={
@@ -30,9 +33,10 @@ export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist)
     city:known(cities,q.get('city'),s?.city,'pittsburgh'),
     car:known(cars,q.get('car'),s?.car,lastCar,'rb19-oracle'),
     circuit:known(tracks,q.get('circuit'),s?.circuit,'spa'),
-    weather:initialWeather(href,saved)
+    weather:initialWeather(href,saved),
+    quality:read('quality',Object.keys(options.quality),'high')
   }
-  for(const [key,defaultValue] of Object.entries({size:20,laps:3,view:'chase',difficulty:'hard',assist:'high',quality:'auto'})){
+  for(const [key,defaultValue] of Object.entries({size:20,laps:3,view:'chase',difficulty:'hard',assist:'high'})){
     const candidate=q.get(key==='size'?'grid':key)??s?.[key]
     const value=Object.hasOwn(options[key],candidate)?candidate:defaultValue
     state[key]=typeof defaultValue==='number'?Number(value):value
@@ -47,9 +51,9 @@ export function initialState(href,saved,lastCar,cars,tracks,lesson,manualAssist)
 export const circuitType=(s,t)=>s.mode==='explore'?'Free Drive':s.mode==='multi'?'Multiplayer':s.mode==='trial'?'Time Trial':t.open?'Rally Stage':'Grand Prix'
 
 export function gameLink(state,track,origin,invitation){
-  const {car,circuit,weather,view,difficulty,assist,mode,quality,laps,size}=state
+  const {car,circuit,weather,view,difficulty,assist,mode,quality='high',laps,size}=state
   const url=new URL('/',origin)
-  url.search=new URLSearchParams({fly:'',worldgp:'',circuit,car,weather,view,difficulty,assist})
+  url.search=new URLSearchParams({fly:'',worldgp:'',circuit,car,weather,view,difficulty,assist,quality})
   if(quality==='low')url.searchParams.set('low','')
   if(mode==='explore'){
     url.searchParams.delete('circuit')

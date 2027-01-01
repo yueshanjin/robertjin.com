@@ -1,5 +1,5 @@
 import {cities} from './cities.js?atlas=1'
-import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=2'
+import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=4'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -88,7 +88,7 @@ function route(venue){
 let cars,tracks,chosen,state,track,mode,page,invitation,active,timeout
 let panelReturn=null
 const remember=()=>{
-  try{localStorage.setItem(pref,JSON.stringify(state))}catch{}
+  try{localStorage.setItem(pref,JSON.stringify({...state,qualityVersion:2}))}catch{}
   // Keep a bookmarked setup in sync when the driver changes its car or course.
   const url=new URL(location.href)
   for(const [field,value] of Object.entries(state)){
@@ -142,7 +142,7 @@ function presentWeather(weather){
     incoming=null
     if(!wrap.firstElementChild&&weather!=='rain')presentWeather('rain')
   }
-  img.src='art/'+covers[weather]+'.webp'
+  img.src='art/'+covers[weather]+'.webp'+(weather==='rain'?'':'?v=2')
 }
 
 function update(changes={}){
@@ -340,10 +340,17 @@ function circuits(){
   }
   focusCurrent()
 }
-const assistHints={
-  off:'Manual steering and braking',
-  light:'Gentle guidance · later braking',
-  high:'Line guidance · stronger braking',
+const setupHints={
+  difficulty:{
+    easy:'Adaptive steering · +35% braking',
+    medium:'Adaptive steering · +16% braking',
+    hard:'Manual steering and braking',
+  },
+  assist:{
+    off:'',
+    light:'Gentle guidance · later braking',
+    high:'Line guidance · stronger braking',
+  },
 }
 function setup(){
   header($('setupLabel').textContent)
@@ -355,20 +362,19 @@ function setup(){
     legend.textContent=title
     field.append(legend)
     let hint
-    if(key==='assist'){
-      legend.className='assist-label'
+    if(setupHints[key]){
+      legend.className='setup-label'
       hint=document.createElement('span')
       hint.setAttribute('aria-live','polite')
-      hint.textContent=assistHints[state.assist]
+      hint.textContent=setupHints[key][state[key]]
       legend.append(hint)
     }
     for(const [id,name] of Object.entries(options[key])){
       if(id==='onboard'&&chosen.key!=='f1')continue
       const b=button(name,()=>{
-        if(key==='assist'){
-          selectAssist(id)
-          hint.textContent=assistHints[id]
-        }else update({[key]:typeof state[key]==='number'?Number(id):id})
+        if(key==='assist')selectAssist(id)
+        else update({[key]:typeof state[key]==='number'?Number(id):id})
+        if(hint)hint.textContent=setupHints[key][id]
         for(const cell of field.querySelectorAll('button'))selected(cell,cell===b)
       })
       b.dataset[key]=id
@@ -509,7 +515,7 @@ addEventListener('keydown',e=>{
 async function boot(){
   const saved=stored(pref)
   presentWeather(initialWeather(location.href,saved))
-  const [fleet,venues]=await Promise.all([load('fleet.json'),load('circuits/venues.json')])
+  const [fleet,venues]=await Promise.all([load('fleet.json?v=36'),load('circuits/venues.json')])
   cars=fleet
   tracks=venues
   const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey))

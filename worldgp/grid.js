@@ -1,5 +1,5 @@
 import {cities} from './cities.js?atlas=1'
-import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=4'
+import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=5'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -85,8 +85,16 @@ function route(venue){
   return map
 }
 
-let cars,tracks,chosen,state,track,mode,page,invitation,active,timeout
+let cars,tracks,chosen,state,track,mode,page,invitation,active
 let panelReturn=null
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const cues=new WeakMap()
+function cue(el,x=12){
+  cues.get(el)?.cancel()
+  if(reducedMotion.matches||!el.animate)return
+  cues.set(el,el.animate([{opacity:.38,translate:x+'px 0'},{opacity:1,translate:'0 0'}],
+    {duration:230,easing:'cubic-bezier(.2,.75,.25,1)'}))
+}
 const remember=()=>{
   try{localStorage.setItem(pref,JSON.stringify({...state,qualityVersion:2}))}catch{}
   // Keep a bookmarked setup in sync when the driver changes its car or course.
@@ -130,7 +138,8 @@ function presentWeather(weather){
     wrap.append(img)
     if(previous){
       const clear=()=>previous.remove()
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)clear()
+      cue($('event'),weather==='day'?18:-18)
+      if(reducedMotion.matches)clear()
       else{
         img.addEventListener('animationend',clear,{once:true})
         img.addEventListener('animationcancel',clear,{once:true})
@@ -146,6 +155,7 @@ function presentWeather(weather){
 }
 
 function update(changes={}){
+  const lastMode=mode,lastTrack=track,lastCar=chosen
   Object.assign(state,changes)
   chosen=cars.find(c=>c.id===state.car)
   const explore=state.mode==='explore'
@@ -167,13 +177,17 @@ function update(changes={}){
   $('setupLabel').textContent=explore?'Drive setup':'Race setup'
   $('destination').textContent=explore?'City':'Circuit'
   $('map-source').hidden=!explore
+  $('map-source').open=false
   $('launch').firstElementChild.textContent=explore?'Start driving':online?'Open lobby':solo?'Start session':stage?'Start stage':'Start race'
   $('car').textContent=chosen.name
   $('model').textContent=chosen.sub
-  $('carPic').src=chosen.photo
+  if(lastCar!==chosen)$('carPic').src=chosen.photo
   $('track').textContent=track.name
   $('distance').textContent=explore?track.street:track.country+'   /   '+track.km.toFixed(3)+' km'
-  $('map').replaceChildren(route(track))
+  if(lastTrack!==track)$('map').replaceChildren(route(track))
+  if(lastMode&&lastMode!==mode)cue($('event'),formats.indexOf(mode)>formats.indexOf(lastMode)?16:-16)
+  if(lastTrack&&lastTrack!==track)cue($('venue'))
+  if(lastCar&&lastCar!==chosen)cue($('vehicle'))
   for(const b of $('weather').children)selected(b,b.value===state.weather)
   $('launch').disabled=false
   remember()
@@ -185,6 +199,7 @@ function closeEditor(){
   if(panelReturn?.isConnected)panelReturn.focus({preventScroll:true})
 }
 function header(text,prev){
+  if(detail.childElementCount)cue(detail)
   $('heading').textContent=text
   $('previous').hidden=!prev
   $('previous').onclick=prev||null
@@ -409,7 +424,7 @@ function controls(){
   content.append(home)
 }
 function openEditor(key){
-  if(active||!state)return
+  if(active||!state||hub.inert||editor.open)return
   page=key
   panelReturn=document.activeElement
   editor.showModal()
@@ -418,59 +433,118 @@ function openEditor(key){
   if(key==='setup')setup()
   if(key==='controls')controls()
 }
-function finish(car,lesson){
-  clearTimeout(timeout)
-  active?.remove()
-  active=null
-  hub.inert=false
-  $('loading').hidden=true
+const curtain=$('loading')
+function motion(phase){
+  curtain.dataset.phase=phase
+  // Only wait for the opaque screen, never for the repeating meter.
+  const moving=$('shutter').getAnimations()
+  return Promise.allSettled(moving.map(a=>a.finished))
+}
+function cover(scene){
+  hub.inert=true
+  curtain.classList.remove('stalled')
+  curtain.dataset.scene=scene
+  curtain.hidden=false
+  return motion('in')
+}
+async function enter(){
+  const s=active
+  if(s.phase!=='loading')return
+  clearTimeout(s.timeout)
+  s.phase='ready'
+  await s.covered
+  if(s.phase!=='ready')return
+  s.phase='revealing'
+  s.frame.classList.add('live')
+  $('cancel').disabled=true
+  await motion('out')
+  curtain.hidden=true
+  s.phase='driving'
+  s.frame.inert=false
+  s.frame.focus()
+}
+async function finish(car,lesson){
+  const s=active
+  if(!s||s.phase==='leaving'||s.phase==='revealing')return
+  const home=s.phase==='driving'
+  clearTimeout(s.timeout)
+  s.phase='leaving'
+  s.frame.inert=true
+  if(home)await cover('home')
+  else await s.covered
+  s.frame.remove()
   if(teaching&&car)dismissTutorial(lesson)
   if(!teaching&&cars.some(c=>c.id===car))update({car})
   teaching=false
+  $('cancel').disabled=true
+  await motion('out')
+  curtain.hidden=true
+  hub.inert=false
+  active=null
   $('launch').focus({preventScroll:true})
 }
 function failed(){
-  clearTimeout(timeout)
-  $('loading').hidden=false
-  $('loading').classList.add('stalled')
+  if(!active||active.phase!=='loading')return
+  clearTimeout(active.timeout)
+  curtain.classList.add('stalled')
   $('loadingLabel').textContent='Session unavailable'
   $('loadingText').textContent='Check your connection and WebGL support, then try again.'
 }
 function start(training=false){
-  if(!state||active||editor.open)return
+  if(!state||active||hub.inert||editor.open)return
   teaching=training
   const session=training?{...state,circuit:'spa',mode:'trial',difficulty:'easy',assist:'high',view:'chase',weather:'day'}:state
   const venue=training?tracks.find(t=>t.id==='spa'):track
-  hub.inert=true
-  const curtain=$('loading')
-  curtain.classList.remove('stalled')
-  curtain.hidden=false
-  $('loadingLabel').textContent=training?'Driving tutorial':track.name
+  $('loadingMode').textContent=(training?'Driving tutorial':circuitType(session,venue))+'   /   '+conditions[session.weather][0]
+  $('loadingLabel').textContent=venue.name
   $('loadingText').textContent='Preparing '+chosen.name+'…'
+  const map=route(venue)
+  if(!venue.routes){
+    const lap=map.firstElementChild.cloneNode()
+    lap.setAttribute('pathLength','1')
+    lap.classList.add('lap')
+    map.firstElementChild.after(lap)
+  }
+  $('loadingMap').replaceChildren(map)
   const f=document.createElement('iframe')
+  f.inert=true
   f.title=session.mode==='explore'?'World GP Free Drive':'World GP race'
   f.allow='fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope'
   const launchURL=new URL(gameLink(session,venue,game,session.mode==='multi'?invitation:''))
   if(training)launchURL.searchParams.set('tutorial','')
   f.src=launchURL.href
-  active=f
+  active={frame:f,phase:'loading',covered:cover('start'),timeout:setTimeout(failed,110000)}
   document.body.append(f)
-  $('cancel').focus()
-  timeout=setTimeout(failed,110000)
+  $('cancel').disabled=false
+  $('cancel').focus({preventScroll:true})
 }
 window.addEventListener('message',e=>{
-  if(!active||e.origin!==game||e.source!==active.contentWindow)return
+  if(!active||e.origin!==game||e.source!==active.frame.contentWindow||active.phase==='leaving')return
   switch(e.data?.type){
-    case 'worldgp:ready':
-      clearTimeout(timeout)
-      $('loading').hidden=true
-      active.focus()
-      break
+    case 'worldgp:ready':enter();break
     case 'worldgp:error':failed();break
     case 'worldgp:assist':if(!teaching)selectAssist(e.data.assist);break
     case 'worldgp:home':finish(e.data.car,e.data.lesson);break
   }
 })
+// Preserve modified clicks and the real link target. A cancelled page
+// navigation or a restored tab must never resume under the shutter.
+document.querySelector('.tools a').onclick=async e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reducedMotion.matches)return
+  e.preventDefault()
+  if(hub.inert)return
+  const target=e.currentTarget.href
+  await cover('site')
+  const restore=()=>{
+    clearTimeout(timer)
+    window.removeEventListener('pageshow',restore)
+    curtain.hidden=true
+    hub.inert=false
+  }
+  const timer=setTimeout(restore,3000)
+  window.addEventListener('pageshow',restore)
+  location.assign(target)
+}
 $('cancel').onclick=()=>finish()
 $('launch').onclick=()=>start()
 $('learn').onclick=()=>start(true)
@@ -483,6 +557,10 @@ for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
   if(state)update({mode:b.dataset.mode})
 }
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true
+$('map-models').href=game+'/credits.md'
+addEventListener('pointerdown',e=>{
+  if($('map-source').open&&!$('map-source').contains(e.target))$('map-source').open=false
+})
 $('fullscreen').onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen()
   else await document.documentElement.requestFullscreen()
@@ -490,7 +568,13 @@ $('fullscreen').onclick=async()=>{
 addEventListener('keydown',e=>{
   if(e.metaKey||e.altKey||e.ctrlKey||e.repeat||!state)return
   if(active){
-    if(e.key==='Escape'&&!$('loading').hidden)finish()
+    if(e.key==='Escape'&&!curtain.hidden)finish()
+    return
+  }
+  if(hub.inert)return
+  if(e.key==='Escape'&&$('map-source').open){
+    $('map-source').open=false
+    $('map-source').querySelector('summary').focus()
     return
   }
   if(editor.open){
@@ -515,7 +599,7 @@ addEventListener('keydown',e=>{
 async function boot(){
   const saved=stored(pref)
   presentWeather(initialWeather(location.href,saved))
-  const [fleet,venues]=await Promise.all([load('fleet.json?v=36'),load('circuits/venues.json')])
+  const [fleet,venues]=await Promise.all([load('fleet.json?v=37'),load('circuits/venues.json')])
   cars=fleet
   tracks=venues
   const data=initialState(location.href,saved,stored('rj-car-edition'),cars,tracks,stored(lessonKey),stored(assistKey))

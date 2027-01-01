@@ -18,8 +18,8 @@
       location.replace('https://robertjin.com/worldgp/'+location.search+location.hash)
     }
   </script>
-  <link rel="stylesheet" href="grid.css?season=4">
-  <script type="module" src="grid.js?season=4"></script>
+  <link rel="stylesheet" href="grid.css?season=5">
+  <script type="module" src="grid.js?season=5"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -79,9 +79,16 @@
         <span class="caption"><span id="destination">Circuit</span> <svg><use href="#arrow"/></svg></span>
         <span class="name" id="track"></span><span class="note" id="distance"></span><span id="map"></span>
       </button>
+      <details id="map-source" hidden>
+        <summary aria-label="Map credits" title="Map credits"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M10 10h1v5m-1 0h2m-1-8v.2"/></svg></summary>
+        <div>
+          <a href="streets/credits.html" target="_blank" rel="noopener">Map credits</a>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+          <a id="map-models" href="https://robertjin.com/credits.md" target="_blank" rel="noopener">Model Credits ↗</a>
+        </div>
+      </details>
       <div id="conditions"><span class="caption" id="weatherTitle">Conditions</span><div id="weather" role="group" aria-label="Conditions"></div></div>
     </section>
-    <div id="map-source" hidden><a href="streets/credits.html" target="_blank" rel="noopener">Map credits</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
   </main>
   <dialog id="editor" aria-labelledby="heading">
     <section class="panel">
@@ -94,10 +101,21 @@
       </footer>
     </section>
   </dialog>
-  <div id="loading" role="status" hidden>
-    <img class="word" src="wordmark.svg" alt="World GP">
-    <h2 id="loadingLabel"></h2><div class="meter"></div><p id="loadingText"></p>
-    <button id="cancel">Back to menu</button>
+  <div id="loading" hidden>
+    <div id="shutter" aria-hidden="true"></div>
+    <div id="briefing">
+      <img class="word" src="wordmark.svg" alt="World GP">
+      <div class="session">
+        <div id="loadingMap" aria-hidden="true"></div>
+        <div role="status">
+          <div id="loadingMode"></div>
+          <h2 id="loadingLabel"></h2>
+          <p id="loadingText"></p>
+        </div>
+        <div class="meter"></div>
+        <button id="cancel"><svg aria-hidden="true"><use href="#back"/></svg>Back to menu</button>
+      </div>
+    </div>
   </div>
   <noscript>Enable JavaScript to race. <a href="https://robertjin.com/">Robert Jin</a></noscript>
 </body>

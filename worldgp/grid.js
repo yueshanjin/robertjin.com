@@ -1,5 +1,5 @@
 import {cities} from './cities.js?atlas=1'
-import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=7'
+import {initialWeather, initialState, gameLink, conditions, formats, options, circuitType} from './session.js?season=8'
 
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'

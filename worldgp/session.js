@@ -5,7 +5,7 @@ export const options={
   size:{5:'5 cars',20:'20 cars'},laps:{1:'1 lap',3:'3 laps',5:'5 laps'},
   difficulty:{easy:'Easy',medium:'Medium',hard:'Hard'},
   assist:{off:'Off',light:'Light',high:'High'},
-  view:{chase:'Chase',cockpit:'Cockpit',onboard:'T-cam',bumper:'Bumper'},
+  view:{chase:'Follow',cockpit:'Interior',bumper:'Road',onboard:'T-cam'},
   quality:{high:'High',auto:'Auto',low:'Low'}
 }
 
